@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週のインサイト 2026-11-15</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+  }
+  :root[data-theme="dark"]{
+    --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+    --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+  }
+  /* Phone-first. Body text sits at 16px (never below -- iOS zooms on focus under 16px and
+     small type is the main complaint on a handset), the column is capped just above a
+     comfortable measure, and side padding stays generous so text never touches the edge. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;
+    padding:1.5rem 1.15rem 4rem;min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.5rem}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);
+    text-transform:uppercase;margin:0 0 .5rem}
+  h1{font-size:1.4rem;font-weight:700;letter-spacing:-.01em;line-height:1.45;
+    margin:0;text-wrap:balance}
+  .lede{font-size:1rem;color:var(--muted);margin:1.1rem 0 0;line-height:1.95}
+  .picks{display:flex;flex-direction:column;gap:1.15rem}
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.2rem 1.1rem;position:relative}
+  .n{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:.35rem}
+  .pick h2{font-size:1.12rem;font-weight:700;line-height:1.6;margin:0 0 .7rem;
+    letter-spacing:-.005em;text-wrap:balance}
+  /* No justify: on a narrow screen it opens rivers of white space between Japanese runs. */
+  .sum{font-size:1rem;color:var(--ink)}
+  .sum p{margin:0 0 .95rem}
+  .sum p:last-child{margin-bottom:0}
+  .sum .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;
+    flex-direction:column;gap:.5rem}
+  /* 本文中の小見出し: 長い解説を拾い読みできるようにする */
+  .sum .sh{font-size:.94rem;font-weight:700;color:var(--ink);margin:1.5rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sum .sh:first-child{margin-top:0}
+  .sum .blist li{position:relative;padding-left:1.1rem;line-height:1.85}
+  .sum .blist li::before{content:"";position:absolute;left:.2rem;top:.75em;
+    width:.32rem;height:.32rem;border-radius:50%;background:var(--accent)}
+  /* 図解の崩れ防止: 長い語も枠内で折り返し、幅が足りなければ横スクロールさせる */
+  .fig *{overflow-wrap:anywhere;word-break:normal;min-width:0}
+  /* 図解: CSS で組む（SVGだと縮小して読めなくなる）。縦積みなので幅の狭い画面でも崩れない */
+  .fig{margin:.9rem 0 1rem;padding:.9rem .85rem;border:1px solid var(--line);
+    border-radius:12px;background:var(--ground)}
+  .fig-t{font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--accent);
+    margin-bottom:.7rem}
+  .fig-c{font-size:.78rem;color:var(--muted);margin-top:.7rem;line-height:1.7}
+  .flow{display:flex;flex-direction:column;align-items:stretch;gap:.3rem}
+  .flow .step{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .7rem;text-align:center}
+  .flow .step b{display:block;font-size:.9rem;font-weight:700}
+  .flow .step span{display:block;font-size:.78rem;color:var(--muted);margin-top:.15rem;
+    line-height:1.6}
+  .flow .arr{text-align:center;color:var(--accent);font-size:.9rem;line-height:1}
+  /* 2x2 マトリクス: 経営フレームの定番。軸ラベルを外側に置いて象限を読ませる */
+  .mtx{display:flex;flex-direction:column;gap:.3rem}
+  .mtx .ylab{font-size:.72rem;color:var(--muted);text-align:center}
+  .mtx .grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+  .mtx .mcell{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .6rem;min-height:3.6rem;display:flex;flex-direction:column;
+    justify-content:center}
+  .mtx .mcell.empty{background:transparent;border-style:dashed;opacity:.5}
+  .mtx .mcell b{font-size:.86rem;font-weight:700;line-height:1.5}
+  .mtx .mcell span{font-size:.76rem;color:var(--muted);margin-top:.2rem;line-height:1.55}
+  .mtx .xlabs{display:flex;justify-content:space-between;font-size:.72rem;
+    color:var(--muted);padding:0 .2rem}
+  /* 横棒: 研究の効果量・前後差を数字で見せる */
+  .bars{display:flex;flex-direction:column;gap:.5rem}
+  .brow{display:flex;flex-direction:column;gap:.2rem}
+  .blab{font-size:.84rem;font-weight:600}
+  .blab .bnote{font-weight:400;color:var(--muted);font-size:.76rem;margin-left:.4rem}
+  /* grid: the bar track takes the leftover width and the number never wraps under it.
+     A percentage width inside a flex row was being resolved against the wrong box, which is
+     what made the bars overflow on a phone. */
+  .btrack{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.55rem;
+    align-items:center}
+  .bwrap{background:var(--line);border-radius:5px;height:1.35rem;overflow:hidden;width:100%}
+  .bbar{height:100%;background:var(--accent);border-radius:5px;opacity:.9}
+  .bval{font-size:.82rem;font-weight:700;color:var(--accent);
+    font-variant-numeric:tabular-nums}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+  .cmp .col{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .65rem}
+  .cmp .ch{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;
+    padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  .cmp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+  .cmp li{font-size:.86rem;line-height:1.6;padding-left:.75rem;position:relative}
+  .cmp li::before{content:"・";position:absolute;left:0;color:var(--faint)}
+  .rel{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+  .rel .hub{background:var(--accent);color:var(--card);border-radius:999px;
+    padding:.5rem 1.1rem;font-size:.9rem;font-weight:700}
+  .rel .sats{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+  .rel .sat{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:.35rem .75rem;font-size:.84rem}
+  @media (max-width:380px){ .cmp{grid-template-columns:1fr} }
+  /* Tap target: a bare inline link is hard to hit on a phone, so give it real height. */
+  .src{display:inline-block;margin-top:1rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  /* 今週の論文: 定義リストで「問い／検証／結果／含意／留意」を固定の型に見せる */
+  .papers{margin-top:2.2rem}
+  .sec{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:0 0 .9rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.1rem 1.05rem;margin-bottom:1rem}
+  .paper h3{font-size:1.02rem;font-weight:700;line-height:1.6;margin:0 0 .3rem;
+    text-wrap:balance}
+  .paper .auth{font-size:.78rem;color:var(--faint);margin-bottom:.75rem}
+  .paper dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);
+    gap:.5rem .8rem;align-items:start}
+  .paper dt{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.08em;
+    padding-top:.15rem;white-space:nowrap}
+  .paper dd{margin:0;font-size:.9rem;line-height:1.8;text-align:justify}
+  .paper .finds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+    gap:.35rem}
+  .paper .finds li{position:relative;padding-left:1rem;line-height:1.75}
+  .paper .finds li::before{content:"";position:absolute;left:.2rem;top:.72em;width:.3rem;
+    height:.3rem;border-radius:50%;background:var(--accent)}
+  @media (max-width:420px){ .paper dl{grid-template-columns:1fr;gap:.15rem .8rem}
+    .paper dt{margin-top:.5rem} }
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <header>
+    <p class="eyebrow">Weekly Insight</p>
+    <h1>今週のインサイト <span style="color:var(--faint);font-weight:500">2026-11-15</span></h1>
+    <p class="lede">今週は、AIの話題の重心が「AIに何ができるか」から「AIが人と組織に何をしてしまうか」へ移ったことがはっきり見えた一週間でした。HBRの論考は、AIは仕事を奪わなくても「自分は頼られている」という実感を奪う、と指摘しています。MITの研究群は、道具を入れただけの企業の多くがまだ成果の出ない谷にいることをデータで示しました。去年までは「とにかく導入を」という論調が中心でした。今年は、研修や業務の組み替え、「AIに聞くか人に聞くか」の線引きといった、使い方の設計に関心が移っています。もう一つの軸は人選びです。面接で光る候補者ほど現場を壊しやすいという指摘と、「代えのきかない創業者」は神話だという論考は、どちらも人の印象に経営判断を預ける危うさを突いています。古典の再掲も三本並びました。二つの物差しで報いるボーナス制度、市場シェアと収益性の関係、社員の熱意のピラミッドです。データは古いものの、評価と報酬の設計を見直す材料として今も読めます。読む順は、まずAIと「頼られている実感」の話、次にMITの導入研究で全体像をつかみ、その後に採用と承継の二本、最後に古典三本をおすすめします。</p>
+    <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/weekly-insight/2026-11-15.html" data-title="週次インサイト 2026-11-15" data-kind="insight" data-date="2026-11-15" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  </header>
+  <div class="picks">
+    <article class="pick">
+      <div class="n">1</div>
+      <h2>AIは仕事より先に「頼られている実感」を奪う</h2>
+      <div class="fig"><div class="fig-t">重要感が失われる道筋</div><div class="flow"><div class="step"><b>AIに聞く</b><span>同僚・上司への相談が減る</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>やり取りが消える</b><span>調子に気づく機会がなくなる</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>重要感が下がる</b><span>気づかれず頼られない</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>意欲が落ちる</b><span>燃え尽き・業績低下へ</span></div></div><div class="fig-c">左から右へ、本人も気づかないうちに進む</div></div>
+      <div class="sum"><h3 class="sh">「もう誰も私に聞かなくなった」</h3><p>筆者が建材会社の管理職チームと話していたとき、ある管理職がこう漏らした。「もう誰も私に何も聞いてこない。みんなCopilotに聞く。自分の存在意義は何だろうと思う」。</p><p>筆者はこれまで多くの組織のAI導入計画を見てきて、ある偏りに気づいた。リーダーは「AIが人のために何をしてくれるか」には時間をかける。だが「AIが人に何をしてしまうか」はほとんど考えていない。</p><h3 class="sh">仕事は残っても「重要感」は消える</h3><p>AIは仕事そのものを消さなくても、「自分はここで大事にされている」と感じる要素を消すことがある。たとえば次のような変化だ。</p><ul class="blist"><li>同僚や上司に相談する代わりに、AIに聞くようになる</li><li>「あの人に聞けば分かる」という専門性が、誰でも手に入るものになる</li><li>自分の技能で作っていた仕事が、AIの出力を確認・承認する仕事に変わる</li></ul><p>研究によれば、職場で自分は取るに足りないと感じると、エンゲージメントや満足度が下がる。燃え尽きや業績の低下にもつながる。</p><h3 class="sh">当事者の証言とデータ</h3><p>筆者は、AIが働き手に与えた影響について、当事者自身が語った1000件超の体験談を集めた研究を紹介している。ある学校職員は児童書の物語と絵を手がけていた。ところが1週間病欠している間に、上司が絵をAI画像に差し替え、彼女抜きで本を仕上げていた。「帰り道ずっと泣いていた」と彼女は書いている。</p><p>痛みの中心は、AIが仕事を仕上げたことではない。上司が時間を省くために、本人に相談せずAIを選んだことだ。彼女が注いだ時間と創意は、無かったことにされた。</p><p>もっと静かに進む変化もある。あるグラフィックデザイナーは「職を失ったというより、職務内容が一晩で書き換えられた感じ」と語った。あるエンジニアは「一日中Enterを押すだけ。魂が吸い取られる」と言う。どちらも、作り出す仕事から確認する仕事への移行だ。</p><p>データも出始めている。</p><ul class="blist"><li>6000人超の調査で、44%が「自分の技能が不要になる」と心配している</li><li>ピュー・リサーチ・センターの調査では、半数が「AIで意味のある人間関係を築きにくくなる」と考えている</li><li>同僚同士ではなくAIに頼るようになると、「自分は大事にされている」と感じる確率がほぼ半分になるという新しい研究もある</li></ul><h3 class="sh">「大事にされている実感」の3つの源</h3><p>筆者は自著のための研究から、職場で重要感を生む体験を3つに整理している。</p><ul class="blist"><li>気づかれる：見てもらえる、話を聞いてもらえる</li><li>認められる：自分ならではの強みが役に立っていると分かる</li><li>頼られる：自分と自分の仕事が当てにされている</li></ul><p>AIを入れるときは、この3つがそれぞれどう変わるかを問うべきだという。</p><h3 class="sh">「気づかれる」機会を守る2つの手</h3><p>1つ目は、消えていくやり取りの棚卸しだ。部下が上司に意見を求めに来る場面は、上司が部下の調子や悩みに気づく時間でもある。こうした合間のつながりが、関係と文化をつくる。AIで消えるなら、その時間をどう作り直すかを先に決めておく。</p><p>2つ目は、「AIに聞く／人に聞く」の線引きを決めることだ。建材会社のチームは、その共通ルールがないままAIを入れていたことに気づいた。線引きの例は次の通り。</p><ul class="blist"><li>情報を探して要約するのはAIに任せる</li><li>他の人に影響する厄介な問題は、人に相談する</li><li>戦略の議論では、まず各自の考えを出し、その後にAIで広げる</li><li>難しい問題は、AIより先に詳しい人に聞く</li></ul><p>アトラシアンの研究チームは、チームが「AI優先」と「人優先」を選び分けるための枠組みを作った。社内の実験では、こうした取り決めがAIへの不安を減らし、AIを使う自信を高めたという。</p><p>美容室に置き換えてみる。若手が施術の迷いを先輩でなくAIに聞くようになれば、先輩が若手のつまずきに気づく機会は減る。先輩が頼られていると感じる機会も減る。何をAIに任せ、何は先輩に聞くかを決めておく意味はここにある。</p><h3 class="sh">誤解しやすい点と限界</h3><p>筆者は、重要感を守るために仕事をわざと人に残せと言っているわけではない。問うべきは、AIで人が「しなくて済むこと」だけでなく、人が「感じなくなること」は何か、だという。</p><p>取得できた本文は「認められる」の途中で終わっている。残り2つの体験を守る具体策は確認できていない。</p></div>
+      <a class="src" href="http://hbr.org/2026/11/how-ai-erodes-peoples-sense-of-value-at-work" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">2</div>
+      <h2>AI導入は見出しほど進んでいない：MIT研究の実像</h2>
+      <div class="fig"><div class="fig-t">AI導入の深さ</div><div class="bars"><div class="brow"><div class="blab">S&amp;P500 深く組込</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:22.0%"></div></div><span class="bval">11%</span></div></div><div class="brow"><div class="blab">S&amp;P500 試行中</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:90.0%"></div></div><span class="bval">45%</span></div></div><div class="brow"><div class="blab">テック 深く組込</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">50%</span></div></div><div class="brow"><div class="blab">金融 深く組込<span class="bnote">試行は68%</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:8.0%"></div></div><span class="bval">4%</span></div></div></div><div class="fig-c">試行は多いが、深く組み込めた企業は一握り</div></div>
+      <div class="sum"><h3 class="sh">見出しほどAIは浸透していない</h3><p>MITデジタル経済イニシアチブ（IDE）が、2026年時点の企業のAI導入に関する研究をまとめた。中心にあるのは、米SECに提出される年次報告書（10-K）を読み込んだ研究だ。10-Kは記載の正確さに法的責任を負うため、宣伝文句より実態に近い。</p><p>対象はS&amp;P500の510社の10年分の報告書で、結果は次の通りだった。</p><ul class="blist"><li>2025年末時点で、AIを事業に深く組み込んでいたのは11%</li><li>深く組み込んだ企業の3分の2はテック企業</li><li>別の45%は試行段階で、その多くは本番に進まない可能性がある</li><li>テック企業は半数が深く組み込んだが、金融は約4%。金融は68%が盛んに試行しているにもかかわらず、である</li></ul><h3 class="sh">利益は「J字」で後から来る</h3><p>AI導入は「Jカーブ」をたどる。初期は利益率がいったん下がり、後から回復して上回る。深く組み込んだテック企業は最終的に利益率が3%改善した。AIを製品づくりやサービス提供に使う非テック企業は5%改善した。ただし、生産性の伸びはまだ表れていない。</p><p>研究者は理由として、組織の摩擦、ほかの工程のボトルネック、効果が出るまでの時間差を挙げる。ジョン・ホートンらの理論研究によれば、AIの品質が少し上がっても、最初はほとんど何も変わらない。</p><p>品質がある水準を超えると、AIは長い一連の手順をまとめてこなせるようになる。そこで仕事の最適な組み方が一気に変わる。だから成果はなだらかに伸びず、段差のように跳ねる。</p><h3 class="sh">道具は研修とセットで根づいた</h3><p>OpenAI社内では、AIエージェント「Codex」が脇役から標準の道具になった。その転換は、全社的な研修と定期的なフィードバックの時期と重なっていた。</p><ul class="blist"><li>2025年8月：平均的な社員のAI出力のうち、Codexは10%未満</li><li>2026年6月：99.8%に</li><li>法務・採用チームも、ほぼゼロから約5カ月で90%近くに</li></ul><p>マッキンゼーの調査では、売上10億ドル超の大企業のうち、AIエージェントを拡大しているのは40%だった。前年は27%だった。論文の著者は、既存の業務にAIを差し込むだけでなく、仕事の流れ・役割・確認の仕方まで組み替えた企業が最大の成果を得ると述べる。</p><h3 class="sh">AIが取るのは専門の仕事か、定型の仕事か</h3><p>デビッド・オーターとニール・トンプソンは、米国303職種の40年分の自動化を調べた。</p><ul class="blist"><li>自動化が専門的な作業を担った職種：賃金は下がり、雇用は増えた。専門性の低い人も入れるようになったためだ</li><li>自動化が定型作業を担った職種：残った仕事がより専門的になり、賃金は上がり、雇用は減った</li></ul><p>AIに限った分析ではない。それでも「自社でAIが担うのはどちらの仕事か」を考える手がかりになる。</p><h3 class="sh">AIを「同僚」扱いすると確認が甘くなる</h3><p>ボストン大学のエマ・ワイルズらは、AI社員を置いている組織の管理者を調べた。名前の付いたAI同僚の仕事を確認する管理者は、名前のないAIツールの場合より確認の度合いを16%下げた。責任の所在も人からAIへ移った。しかも、AIの利用は増えなかった。</p><p>ある管理者は「AIに簡単に置き換えられると社員に感じさせたいなら、組織図にAIを載せればいい」と語った。</p><p>顧客の信頼もまだ追いついていない。エージェント型AIに自分のデータを任せられると答えた人は36%にとどまる。</p><h3 class="sh">読み方と限界</h3><p>中小企業に置き換えると、ツールを契約して配っただけの状態は、まだJカーブの谷にいる可能性が高い。研修と、業務の組み替えまで進めてはじめて効く、というのがこの研究群の示唆だ。</p><p>一方で、データの多くは米国の大企業とテック企業のものだ。OpenAIの例は、自社製品を社員が使うという特殊な環境でもある。利益率の改善も相関であり、AIだけが原因とは言い切れない。</p></div>
+      <a class="src" href="https://ide.mit.edu/insights/ai-adoption-2026/" target="_blank" rel="noopener">MIT IDE ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">3</div>
+      <h2>面接で輝く人ほど危ない：有害なリーダーの見抜き方</h2>
+      <div class="fig"><div class="fig-t">見えるものと隠れるもの</div><div class="cmp"><div class="col"><div class="ch">面接で目立つ</div><ul><li>カリスマ性</li><li>筋道立った話</li><li>自信と実績</li></ul></div><div class="col"><div class="ch">着任後に出る</div><ul><li>異論を無視</li><li>手柄の横取り</li><li>批判への自己防衛</li></ul></div><div class="col"><div class="ch">見抜く質問</div><ul><li>失敗した経験</li><li>助けを借りた場面</li><li>同僚から見た自分</li></ul></div></div><div class="fig-c">左の魅力が中央の問題を隠す。右の質問で確かめる</div></div>
+      <div class="sum"><h3 class="sh">面接で一番光った人が、数カ月で現場を壊す</h3><p>成長中のマーケティング会社の創業者ジェマは、分析部門の責任者にリチャードを採用した。面接での彼はカリスマ性があり、話は筋道立っていて、自信に満ちていた。履歴書には技術面の実績と、新部門の説得力あるビジョンが並んでいた。</p><p>ところが着任から数カ月で、チームに亀裂が入った。苦情が相次ぎ、一人は異動を願い出た。調べてみると、リチャードはこう振る舞っていた。</p><ul class="blist"><li>自分の考えに合わない部下の意見を無視する</li><li>他人の仕事を自分の手柄にする</li><li>フィードバックを受けると自己防衛的に反発する</li></ul><p>解雇したときには、もう実害が出ていた。有望な社員が去り、連携はぎくしゃくし、幹部陣のジェマへの信頼も揺らいでいた。なお、この二人は筆者らが長年の助言経験をもとに合成した人物である。</p><h3 class="sh">なぜ面接では見抜けないのか</h3><p>筆者らは、評価手法の実務家とノースカロライナ大学シャーロット校の教授だ。フォーチュン500企業から小さな非営利団体まで、面接プロセスの設計を数十年にわたり助言してきた。</p><p>彼らが繰り返し見てきたのは、扱いにくい極端な性格の人ほど、まさにその性格のせいで面接では優秀に見えるという現象だ。ある研究では、ナルシストは短時間の対面のやり取りで、一貫して魅力的で好感が持てると評価される。採用面接は、まさにその短時間の対面である。</p><h3 class="sh">放置したときのコスト</h3><p>本文が挙げる研究によれば、害は職場の雰囲気だけにとどまらない。</p><ul class="blist"><li>メタ分析：有害なリーダーは、部下の満足度やコミットメントだけでなく、仕事の成果や創造性にも継続的に悪影響を与える</li><li>MITスローン誌の研究：有害な企業文化は、離職を予測する力が給与の10.4倍あり、大退職時代の最大の予測因子だった</li></ul><p>裏返せば、有害な上司の下にいる人は、給与を上げても引き留めにくいということだ。</p><h3 class="sh">特別な診断は要らない</h3><p>筆者らによれば、性格診断テストや臨床的な分析は基本的に要らない。ただし部下が多い役職や、重要な資産やリスクを預かる役職では、専門家に相談した方がよいという。</p><p>必要なのは、ほかの能力と同じように「過去の職場で対人関係の問題に建設的に対処してきたか」を面接で確かめることだ。筆者らは6つのステップを示しており、取得できたのは最初の2つである。</p><ul class="blist"><li>ステップ1：面接の前に、その役職に必要な対人面の条件を決める。将来の同僚や密に仕事をする人に話を聞き、チームワークや協働の条件、文化上の期待を洗い出す</li><li>ステップ2：質問を作る。成功や強みではなく、失敗した経験、他人の助けが必要だった場面、一緒に働いた人が自分をどう見ていたかを聞く</li></ul><p>ステップ1の例として、ジェマが後任を採る場面が描かれる。前任者と働いた人に聞くと、こんな話が出てくるかもしれない。顧客から投資効果を問われて「統計を分かっていない」と取り合わなかった。誰にも相談せずに評価基準を変え、チームに数週間分の報告を作り直させた。</p><p>そこから、この役職に要るのは「技術に詳しくない顧客に分かりやすく説明し、答えを押しつけず一緒に導く力」だと分かる。それを面接の中心に据えればよい。</p><h3 class="sh">失敗の質問が効く理由</h3><p>有害な候補者は、成功談にはすらすら答える。だが、失敗や他人の貢献を問われると詰まりやすい。自分の誤りや他人の手柄を認めることは、自分を大きく英雄的に見せたい欲求と正面からぶつかるからだ。</p><p>店長候補の面接に置き換えてみる。「売上を伸ばした話」より、「スタッフが辞めたとき、自分の何が原因だったと思うか」「誰に助けられたか」を聞く方が、着任後の姿は見えやすい。</p><h3 class="sh">限界</h3><p>事例は合成された人物で、根拠の多くは筆者らの実務経験だ。残る4つのステップは取得できていない。面接の質問だけで見抜ける保証はなく、見落としを減らす手段として読むべきだろう。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14793" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">4</div>
+      <h2>「代えのきかない創業者」は神話：承継の本当の課題</h2>
+      <div class="fig"><div class="fig-t">創業者神話と証拠</div><div class="cmp"><div class="col"><div class="ch">よくある神話</div><ul><li>創業者は代えがきかない</li><li>中退者ほど成功する</li><li>カリスマが価値を生む</li></ul></div><div class="col"><div class="ch">証拠が示すこと</div><ul><li>代わりの備えがないだけ</li><li>平均では大卒の方が好成績</li><li>カリスマは将来業績と無関係</li></ul></div></div><div class="fig-c">左の思い込みを、右の証拠で置き換える</div></div>
+      <div class="sum"><h3 class="sh">「この人がいないと会社は回らない」の正体</h3><p>創業者CEOは、ビジョンと推進力の象徴として本や記事で称賛されてきた。IMDのティム・クイグリーは、その崇拝は証拠に照らすと偏っていて、誤解を招くと言う。取締役会が次のCEOに何を求めるかまで歪めかねない。</p><p>研究では、創業者が去った後の企業は大きな困難に直面し、失敗のリスクさえ高まる。だが筆者によれば、それは創業者が代えのきかない存在だからではない。創業者が、自分の代わりが務まるようにする仕事をしていないからだ。</p><h3 class="sh">生き残った人だけを見る誤り</h3><p>最大の問題は選択バイアスだ。成功した創業者に共通する特徴を挙げるとき、同じ特徴を持ちながら失敗した人々を見落としている。</p><p>典型が「大学中退者の方が成功する」という神話だ。ザッカーバーグ、ジョブズ、ゲイツは確かに偉大な会社を作った。だがデータを見ると、平均では大卒の起業家の方が中退者より成績がよい。名前を知られずに消えた創業者まで含めれば、創業者像はずっと現実的になる。</p><h3 class="sh">神話化が生む3つの害</h3><ul class="blist"><li>会社が創業者の人格・意見・好みに結びつきすぎる。創業者が去ると注目も去り、文化や取引関係が壊れ、主要な人材が後を追って辞める</li><li>後継者は、実績ではなく人柄の評判で膨らんだ企業価値を引き継ぐ。それがしぼむと、経営の失敗として責められる。研究では、CEOの報酬と株価はカリスマ性と関係するが、将来の業績とは関係しない</li><li>在任中に大目に見られた癖や欠点の後始末が、そのまま後継者の負担になる</li></ul><p>マイクロソフトがよい例だ。2000年にゲイツがバルマーへCEOを譲ったとき、株価は利益の60倍超で、ITバブル崩壊の2カ月前だった。直後には、ゲイツ時代の独占禁止法違反で会社分割の命令まで出た。</p><p>バルマーは売上を3倍超、利益を2倍にした。それでも株価はほとんど動かず、「失われた10年」が彼の評価になった。後任ナデラの立て直し策の多くは、バルマー時代に始まっていたという。</p><p>フェデックスも似ている。創業者フレッド・スミスは買収後、重複する2つの配送網を長年そのまま動かしていた。後継のスブラマニアムは就任直後からコスト削減を迫られ、統合に4年かけてようやく市場に評価された。</p><h3 class="sh">「辞めたのに辞めない」創業者</h3><p>退任後も、特別顧問や取締役会議長として残る創業者は多い。筆者自身の研究では、前CEOが議長として残ると、後継者は縛られて前任者の路線から外れにくくなる。環境の変化に合わせて成長させる力が削がれる。</p><p>正式な役職がなくても、大株主や業界の論客として影響力を持ち続ければ、同じことが起きうる。スターバックスを世界的チェーンに育てたハワード・シュルツは、最初の14年の後に2度復帰した。彼が本当に去っていたら後継者はもっとうまくやれたのか。答えは分からないが、前任者が背後に残ることの抑制効果は現実にありうると筆者は言う。</p><h3 class="sh">反対の証拠と、正しい備え</h3><p>もちろん反例もある。ジョブズのアップル復帰は大成功だった。創業者がビジョン、実行力、人脈、情熱で優れていることも多い。筆者が否定しているのは創業者の能力ではない。会社を創業者個人に依存させることだ。</p><p>備えは、退任のずっと前に始まる。筆者が挙げるのは、ジョブズがアップル大学に投資した例だ。創業者の考え方を組織に残しながら、会社を長期の成功に備えさせた。</p><h3 class="sh">オーナー企業に置き換えると</h3><p>全店の判断と主要取引先との関係をオーナーが一手に握っている会社は、まさにこの構図にある。後継者を選ぶ前に、判断の基準や取引の経緯を、人ではなく仕組みと記録に移しておくことが先になる。退いた後も会長として口を出し続ければ、後継者は路線を変えにくくなる。</p><p>本稿の根拠は、大企業の事例と筆者の研究だ。小さな会社では創業者の人脈そのものが事業の中心であることも多く、置き換えはより難しいだろう。</p></div>
+      <a class="src" href="https://www.imd.org/ibyimd/talent/dispelling-the-myth-of-the-irreplaceable-founder/" target="_blank" rel="noopener">IMD ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">5</div>
+      <h2>社員の4割が意欲を失っても経営者が動かない理由</h2>
+      <div class="fig"><div class="fig-t">社員の意欲の分布</div><div class="bars"><div class="brow"><div class="blab">意欲が高い</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:51.2%"></div></div><span class="bval">21%</span></div></div><div class="brow"><div class="blab">どちらでもない</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">41%</span></div></div><div class="brow"><div class="blab">意欲を失っている</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:92.7%"></div></div><span class="bval">38%</span></div></div></div><div class="fig-c">意欲の高い社員より、意欲を失った社員の方が多い</div></div>
+      <div class="sum"><h3 class="sh">4割がやる気を失っているのに、誰も怒らない</h3><p>ゲイリー・ハメルはこう問いかける。救った患者より死なせた患者の方が多い医師がほとんどだったら、私たちは怒るだろう。それなのに、大半のマネジャーは社員の熱意を引き出すどころか削いでいる、というデータにはなぜ無頓着なのか。</p><p>根拠は、タワーズワトソン（旧タワーズペリン）による2007〜08年の調査だ。18カ国の9万人超を対象に、意思決定に加われるか、新しい発想が奨励されるか、技能が伸びる仕事を経験できるか、幹部が社員の幸せに関心を示すか、などを尋ねた。</p><ul class="blist"><li>会社のために全力を尽くそうという意欲の高い社員：21%</li><li>ほとんど、または完全に意欲を失っている社員：38%</li><li>どちらでもない社員：残りの約4割</li></ul><p>ハメルは毎年何千人もの経営者と話すが、社員の熱意が話題に上ることはまったくないという。</p><h3 class="sh">経営者が動かない3つの仮説</h3><ul class="blist"><li>無知：社員の大半が仕事への関心を失っていることに、本当に気づいていない</li><li>無関心：知ってはいるが、熱意は財務的に大した意味がないと考えている</li><li>無能：憂えてはいるが手立てがない。「店員や工員、コールセンターの仕事は退屈で当然」と諦めている</li></ul><p>ハメルは1つ目を退ける。大組織に皮肉や受け身の姿勢がはびこっていることは、誰でも知っているからだ。最も実情に近いのは2つ目だという。多くの経営者は、社員の熱意と財務成果のつながりをまだ掴んでいない。</p><h3 class="sh">熱意は利益に効くのか</h3><p>ハメルによれば、社員の熱意が高い企業は、収益の伸び率でも収益率でも勝っている。タワーズワトソンの調査と、ベントレー・カレッジのラジ・シソディア教授の調査が裏付けだという。</p><p>そしてこの相関は今後さらに強まるとハメルは見る。例に挙げるのがiPhoneだ。2011年第1四半期、ノキアはアップルの6倍近い台数を売ったが、利益はアップルの方が多かった。平均卸売価格は、iPhoneが638ドル、ノキアの標準機種が87ドルだった。</p><p>アップルは、標準的な部品に多くの差別化要素を効率よく加えた。教訓は、利益で首位に立つのに規模は要らないが、どこよりも差別化できていなければならない、ということだ。肝心なのは、顧客が認める価値でどれだけのシェアを取るか、そしてその価値を生むのにどれだけのコストがかかるかである。</p><p>ただし、iPhoneの独自機能も数カ月で模倣された。アップルは外部の開発者にアプリを作ってもらうことで再び差をつけたが、それもまた模倣された。差別化は一度では終わらず、作り続けるしかない。だから、あらゆる階層の社員の主体性・想像力・情熱が要る。これがハメルの論理だ。</p><h3 class="sh">仕事上の能力の6段ピラミッド</h3><p>ハメルは、マズローの欲求段階説に似た「仕事上の能力」の階層を示している。下から順に並べると次の通り。</p><ul class="blist"><li>従順：毎日出勤し、ルールと手順に従う</li><li>勤勉：途中で投げ出さず、成果に責任を持ち、骨身を惜しまない</li><li>専門性：十分な訓練を積んだ技能と、さらに伸びようとする意欲</li><li>主体性：課題や機会に気づいたら、すぐ動く</li><li>創造性：常識に挑み、よその業界からも発想を探す</li><li>情熱：仕事を使命、社会をよくする手段と捉える</li></ul><p>下の3つは欠かせない。だが今では世界中で手に入り、インドや中国なら人件費もきわめて安い。賃金差を利用する戦略はライバルも同じように使えるので、長期の優位にはならない。社員から従順・勤勉・知識しか引き出せない会社は、いずれ傾くとハメルは言う。</p><h3 class="sh">店舗に置き換えると</h3><p>ハメルが「退屈で当然と思われがちな仕事」として挙げた中には、店員が含まれている。マニュアル通りの接客（従順・勤勉）や商品知識（専門性）は、どの競合店も揃えられる。差がつくのは、お客の困りごとに気づいて自分で動く「主体性」から上の段だ。</p><h3 class="sh">割り引いて読むべき点</h3><p>原著は2012年、調査データは2007〜08年のもので古い。熱意と収益の関係も相関にすぎない。儲かっている会社だから社員が意欲的、という逆向きの因果もありうる。iPhoneの例も、社員の熱意が利益を生んだことを直接示しているわけではない。</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/15002" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">6</div>
+      <h2>利益率と成長率、2つの物差しで報いるボーナス設計</h2>
+      <div class="fig"><div class="fig-t">2軸で見る業績</div><div class="mtx"><div class="ylab top">ROA 業界以上</div><div class="grid"><div class="mcell"><b>成長不足</b><span>利益は出るがシェアを失う</span></div><div class="mcell"><b>両立</b><span>最も報われるべき成果</span></div><div class="mcell"><b>両方不足</b><span>競争で取り残される</span></div><div class="mcell"><b>収益不足</b><span>成長に利益が伴わない</span></div></div><div class="ylab bot">ROA 業界以下</div><div class="xlabs"><span>成長率 業界以下</span><span>成長率 業界以上</span></div></div><div class="fig-c">どちらの軸も業界と比べて測り、右上ほど高く報いる</div></div>
+      <div class="sum"><h3 class="sh">物差しが1つだと何が起きるか</h3><p>経営管理者に成果連動のボーナスを払う会社は珍しくない。だが、2つの目標が互いにぶつかる場合、長期と短期の成果をバランスよく達成したことに報いている会社は少ない、と筆者らは言う。</p><p>本稿が紹介するのは、成長中の先端技術企業アナログ・デバイセズ社の報酬制度だ。高い総資産利益率（ROA）を保ちながら、売上高成長率も伸ばした管理者に報いる仕組みである。筆者は同社の創業者たちだ。</p><h3 class="sh">業績は業界と比べてはじめて意味を持つ</h3><p>筆者らの出発点は、企業の業績は競争の中で相対的に決まる、という考え方だ。業界から切り離した数字には、ほとんど意味がない。</p><ul class="blist"><li>業界の平均成長率が25%なら、15%成長の企業はシェアを失っている</li><li>業界のROAが18〜20%なら、14%の自社は競争で水をあけられている</li></ul><h3 class="sh">報酬制度によくある2つの欠陥</h3><p>過去20年で、フォーチュン500社の80%が、戦略と管理者の行動を結びつけるために奨励金制度を導入した。しかし成果はまちまちだった。運営、対象者の選び方、測定の問題もあるが、それ以上に多いのは制度そのものの欠陥だという。</p><ul class="blist"><li>業界の業績と切り離されている：業界が25%成長しているのに、15%成長で高い報酬が出てしまう</li><li>物差しが1つしかない：ROAだけで報いると、長期の成長に欠かせない資産や投資を削りたくなる</li></ul><p>同社はこの2つを「ボーナス・マトリックス」で解決した。ROAと売上高成長率の2軸で評価し、業界の業績と突き合わせる手順を組み込んだ仕組みだ。</p><h3 class="sh">なぜ報酬が戦略の要なのか</h3><p>ある大手先端技術企業の社長は「何をなすべきかは分かっている。だが見渡すと、実行していない」と語ったという。筆者らは、会社の目標を管理者個人の目標に結びつける仕組みこそ、戦略を実行する最も基本的な手段だと考える。その中でも最も重要なのが、どう報いるかだ。</p><p>勤続年数で上がる基本給のように、生活水準の上昇分と業績への貢献分の区別がつかない制度もある。うまく設計されていない報酬制度は、戦略の実行をかえって妨げうる。</p><h3 class="sh">店舗経営に置き換えると</h3><p>店長のボーナスを今期の利益だけで決めれば、人の育成や設備への支出を削る動機が生まれる。売上の伸びだけで決めれば、利益を削ってでも数字を作る動機が生まれる。2つを同時に、しかも業界や地域の水準と比べて見る。これがこの論考の骨子だ。</p><h3 class="sh">限界</h3><p>取得できたのは導入部だけで、マトリックスの具体的な数値、運用の結果、管理者への聞き取りの中身は確認できていない。古い論考の再掲で、前提は当時の米国の先端技術企業である。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14417" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">7</div>
+      <h2>市場シェアと収益性の関係は揺るがない：PIMS分析</h2>
+      <div class="fig"><div class="fig-t">シェア別のROI</div><div class="bars"><div class="brow"><div class="blab">シェア10%以下<span class="bnote">基準</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:40.0%"></div></div><span class="bval">1倍</span></div></div><div class="brow"><div class="blab">シェア40%以上</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">2.5倍</span></div></div></div><div class="fig-c">シェアの高い事業ほど、平均ROIが大きく上回る</div></div>
+      <div class="sum"><h3 class="sh">シェアの高い事業は儲かる、は今も成り立つか</h3><p>市場シェアと投資収益率（ROI）の関係を実証してきたのが、PIMS（市場戦略が利益に与える影響の研究）だ。米国ケンブリッジのストラテジック・プランニング・インスティテュートが続けている調査で、参加企業は事業ごとに財務・市場・競争のデータを提出する。</p><p>本稿は、前回の分析の後に加わった事業も含めた新しいデータで、この関係を検証し直したものだ。</p><h3 class="sh">データの規模</h3><ul class="blist"><li>1980年初めの時点で約2000事業、200社以上が参加</li><li>長い事業では9年分の推移データがある</li><li>小規模な企業や、北米以外に本社を置く企業も増えた</li><li>統計モデルには、収益性に関わる要因が28個含まれる</li></ul><p>「事業」の区切り方にも基準がある。はっきり定義された市場に向けた事業か。明確な競争相手が一定数いるか。技術・生産・販売の面で他部門から自立しているか。独自の戦略を持てるか、である。</p><h3 class="sh">分かったこと</h3><p>シェアが大きいほどROIは高い。この関係は、PIMSが始まった1972年からまったく変わっていない。</p><ul class="blist"><li>シェア40%以上の事業の平均ROIは、シェア10%以下の事業の2.5倍</li><li>シェアが10%大きくなると、ROIは平均で5%増える</li><li>品質の高さ、早い参入、品ぞろえといったほかの要因の効果を差し引いても、シェアの影響は強い</li></ul><p>シェアが同じくらいでも利益率に差が出るのは、資本の集約度、垂直統合の度合い、市場の成長性など、シェア以外の要因が違うためだ。</p><h3 class="sh">戦略への含意</h3><p>市場での地位が強いほど財務的にも有利なので、多くの企業がシェア拡大を目標に掲げる。今のシェアを守るだけでよいのは市場のリーダーくらいだ。生まれたばかりの市場や急拡大中の市場を除けば、4位以下の企業はぜひともシェアを増やさなければならない、と筆者らは言う。</p><p>本稿は、長期的にシェアを左右する決め手として、新製品の売上比率や製品品質の水準を挙げ、シェアを高める戦略を提案している。ただし、その詳細は取得できなかった。</p><h3 class="sh">読み方の注意</h3><p>ここでいう市場は「はっきり定義された市場」だ。地域で店舗を営む事業なら、商圏の中でのシェアに置き換えて考えることになる。</p><p>また、これは相関の分析で、シェアを買えば利益が出るとは限らない。値下げでシェアを取りにいけば、利益の源泉そのものを削ってしまう可能性もある。データは1980年前後のものである。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14404" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+  </div>
+  
+  <footer>
+    コンサルティングファーム・ビジネススクール・調査機関の19ソースから、
+    直近7日の公開分を収集し日本語に要約したもの。判断の前に各出典を確認してください。
+  </footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
