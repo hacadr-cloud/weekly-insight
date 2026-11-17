@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週のインサイト 2026-11-18</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+  }
+  :root[data-theme="dark"]{
+    --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+    --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+  }
+  /* Phone-first. Body text sits at 16px (never below -- iOS zooms on focus under 16px and
+     small type is the main complaint on a handset), the column is capped just above a
+     comfortable measure, and side padding stays generous so text never touches the edge. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;
+    padding:1.5rem 1.15rem 4rem;min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.5rem}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);
+    text-transform:uppercase;margin:0 0 .5rem}
+  h1{font-size:1.4rem;font-weight:700;letter-spacing:-.01em;line-height:1.45;
+    margin:0;text-wrap:balance}
+  .lede{font-size:1rem;color:var(--muted);margin:1.1rem 0 0;line-height:1.95}
+  .picks{display:flex;flex-direction:column;gap:1.15rem}
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.2rem 1.1rem;position:relative}
+  .n{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:.35rem}
+  .pick h2{font-size:1.12rem;font-weight:700;line-height:1.6;margin:0 0 .7rem;
+    letter-spacing:-.005em;text-wrap:balance}
+  /* No justify: on a narrow screen it opens rivers of white space between Japanese runs. */
+  .sum{font-size:1rem;color:var(--ink)}
+  .sum p{margin:0 0 .95rem}
+  .sum p:last-child{margin-bottom:0}
+  .sum .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;
+    flex-direction:column;gap:.5rem}
+  /* 本文中の小見出し: 長い解説を拾い読みできるようにする */
+  .sum .sh{font-size:.94rem;font-weight:700;color:var(--ink);margin:1.5rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sum .sh:first-child{margin-top:0}
+  .sum .blist li{position:relative;padding-left:1.1rem;line-height:1.85}
+  .sum .blist li::before{content:"";position:absolute;left:.2rem;top:.75em;
+    width:.32rem;height:.32rem;border-radius:50%;background:var(--accent)}
+  /* 図解の崩れ防止: 長い語も枠内で折り返し、幅が足りなければ横スクロールさせる */
+  .fig *{overflow-wrap:anywhere;word-break:normal;min-width:0}
+  /* 図解: CSS で組む（SVGだと縮小して読めなくなる）。縦積みなので幅の狭い画面でも崩れない */
+  .fig{margin:.9rem 0 1rem;padding:.9rem .85rem;border:1px solid var(--line);
+    border-radius:12px;background:var(--ground)}
+  .fig-t{font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--accent);
+    margin-bottom:.7rem}
+  .fig-c{font-size:.78rem;color:var(--muted);margin-top:.7rem;line-height:1.7}
+  .flow{display:flex;flex-direction:column;align-items:stretch;gap:.3rem}
+  .flow .step{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .7rem;text-align:center}
+  .flow .step b{display:block;font-size:.9rem;font-weight:700}
+  .flow .step span{display:block;font-size:.78rem;color:var(--muted);margin-top:.15rem;
+    line-height:1.6}
+  .flow .arr{text-align:center;color:var(--accent);font-size:.9rem;line-height:1}
+  /* 2x2 マトリクス: 経営フレームの定番。軸ラベルを外側に置いて象限を読ませる */
+  .mtx{display:flex;flex-direction:column;gap:.3rem}
+  .mtx .ylab{font-size:.72rem;color:var(--muted);text-align:center}
+  .mtx .grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+  .mtx .mcell{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .6rem;min-height:3.6rem;display:flex;flex-direction:column;
+    justify-content:center}
+  .mtx .mcell.empty{background:transparent;border-style:dashed;opacity:.5}
+  .mtx .mcell b{font-size:.86rem;font-weight:700;line-height:1.5}
+  .mtx .mcell span{font-size:.76rem;color:var(--muted);margin-top:.2rem;line-height:1.55}
+  .mtx .xlabs{display:flex;justify-content:space-between;font-size:.72rem;
+    color:var(--muted);padding:0 .2rem}
+  /* 横棒: 研究の効果量・前後差を数字で見せる */
+  .bars{display:flex;flex-direction:column;gap:.5rem}
+  .brow{display:flex;flex-direction:column;gap:.2rem}
+  .blab{font-size:.84rem;font-weight:600}
+  .blab .bnote{font-weight:400;color:var(--muted);font-size:.76rem;margin-left:.4rem}
+  /* grid: the bar track takes the leftover width and the number never wraps under it.
+     A percentage width inside a flex row was being resolved against the wrong box, which is
+     what made the bars overflow on a phone. */
+  .btrack{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.55rem;
+    align-items:center}
+  .bwrap{background:var(--line);border-radius:5px;height:1.35rem;overflow:hidden;width:100%}
+  .bbar{height:100%;background:var(--accent);border-radius:5px;opacity:.9}
+  .bval{font-size:.82rem;font-weight:700;color:var(--accent);
+    font-variant-numeric:tabular-nums}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+  .cmp .col{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .65rem}
+  .cmp .ch{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;
+    padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  .cmp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+  .cmp li{font-size:.86rem;line-height:1.6;padding-left:.75rem;position:relative}
+  .cmp li::before{content:"・";position:absolute;left:0;color:var(--faint)}
+  .rel{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+  .rel .hub{background:var(--accent);color:var(--card);border-radius:999px;
+    padding:.5rem 1.1rem;font-size:.9rem;font-weight:700}
+  .rel .sats{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+  .rel .sat{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:.35rem .75rem;font-size:.84rem}
+  @media (max-width:380px){ .cmp{grid-template-columns:1fr} }
+  /* Tap target: a bare inline link is hard to hit on a phone, so give it real height. */
+  .src{display:inline-block;margin-top:1rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  /* 今週の論文: 定義リストで「問い／検証／結果／含意／留意」を固定の型に見せる */
+  .papers{margin-top:2.2rem}
+  .sec{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:0 0 .9rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.1rem 1.05rem;margin-bottom:1rem}
+  .paper h3{font-size:1.02rem;font-weight:700;line-height:1.6;margin:0 0 .3rem;
+    text-wrap:balance}
+  .paper .auth{font-size:.78rem;color:var(--faint);margin-bottom:.75rem}
+  .paper dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);
+    gap:.5rem .8rem;align-items:start}
+  .paper dt{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.08em;
+    padding-top:.15rem;white-space:nowrap}
+  .paper dd{margin:0;font-size:.9rem;line-height:1.8;text-align:justify}
+  .paper .finds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+    gap:.35rem}
+  .paper .finds li{position:relative;padding-left:1rem;line-height:1.75}
+  .paper .finds li::before{content:"";position:absolute;left:.2rem;top:.72em;width:.3rem;
+    height:.3rem;border-radius:50%;background:var(--accent)}
+  @media (max-width:420px){ .paper dl{grid-template-columns:1fr;gap:.15rem .8rem}
+    .paper dt{margin-top:.5rem} }
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <header>
+    <p class="eyebrow">Weekly Insight</p>
+    <h1>今週のインサイト <span style="color:var(--faint);font-weight:500">2026-11-18</span></h1>
+    <p class="lede">今週の論考には二つの流れが通っています。一つは、AIが誰でも使える道具になった今、何で差がつくのかという問いです。もう一つは、従業員の本音や事情を経営がどう掴むのかという問いです。AI広告の3000人調査では、AIの広告は人間の作品と見分けがつかないほどの出来でした。それでも、売る力とブランドへの貢献では人間に届きませんでした。ケア労働、社長に届かない情報、リーダーの選び方を扱った論考は、どれも「本人が言わないこと」「面接では見えないこと」をどう見えるようにするかに行き着きます。去年までのAI論は「入れるか入れないか」が中心でした。今年は、使ったうえで何を測るか、何を人に残すかに議論が移っています。読む順は、AI広告の調査、社長だけが知らない情報の話、ケア労働の順がおすすめです。余裕があれば、新しい事業の試し方と、社内行事を「儀式」に変える話も、店舗運営を考えるうえで役に立つはずです。</p>
+    <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/weekly-insight/2026-11-18.html" data-title="週次インサイト 2026-11-18" data-kind="insight" data-date="2026-11-18" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  </header>
+  <div class="picks">
+    <article class="pick">
+      <div class="n">1</div>
+      <h2>AI広告は見分けがつかないのに売れない――3000人調査</h2>
+      <div class="fig"><div class="fig-t">人間の作品と比べた低下幅</div><div class="bars"><div class="brow"><div class="blab">短期の販売促進力<span class="bnote">AI版が低い</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:82.4%"></div></div><span class="bval">14%</span></div></div><div class="brow"><div class="blab">長期のブランド貢献<span class="bnote">AI版が低い</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">17%</span></div></div></div><div class="fig-c">棒が長いほど、AIの広告が人間の作品に負けている</div></div>
+      <div class="sum"><h3 class="sh">何が問題なのか</h3><p>生成AIを使えば、広告の台本、画像、動画まで短い時間で作れます。仕上がりは洗練されていて、ブランドの雰囲気にも合っています。制作の悩みはこれで片付く、と考える経営者が出てくるのは自然です。</p><p>筆者はシラキュース大学の准教授で、本物らしく見えることと、効果があることは別だと指摘しています。世間の議論は、AIで作ったと見抜かれるかどうかに集中しています。しかし経営者が確かめるべきなのは、その広告で客がブランドを覚え、信頼し、選ぶようになるかどうかです。</p><h3 class="sh">どう調べたか</h3><p>筆者らは調査会社のイプソスと組み、次のように比べました。</p><ul class="blist"><li>対象: 米国の消費者3000人</li><li>素材: 大手ブランドの動画広告20件</li><li>内訳: 半数は人間が作った実際の広告。残りの半数はAIの作品。筆者らが元の広告から制作指示書を作り、それをもとにアイデア出しから仕上げまでをすべてAIに任せた</li></ul><p>つまり、同じ戦略を渡したとき、AIは人間と同じくらい効く仕事ができるのかを確かめる設計です。</p><h3 class="sh">分かったこと</h3><p>AIの広告は、明らかな失敗作ではありませんでした。実際に放映しても通用する出来で、消費者は人間の作品と見分けるのに苦労したほどです。それでも成果には差が出ました。</p><ul class="blist"><li>短期の販売促進力: 人間の作品より平均14％低い</li><li>長期のブランド価値への貢献: 平均17％低い</li><li>見分けやすさ: 消費者は人間の作品とほとんど区別できなかった</li></ul><p>見た目では区別できないのに、売る力と覚えてもらう力では負けていたということです。</p><h3 class="sh">なぜ差がつくのか</h3><p>筆者が挙げる例が分かりやすいです。ペット用品通販のチューイーの年末広告です。人間の作品では、ゴールデンレトリバーの「ジュニア」が子犬から老犬になるまでを追います。飼い主が子犬に頭からセーターをかぶせ、脱がせると老犬になっている場面があります。ペットと過ごす年月の速さを、一つの場面で伝える工夫です。</p><p>AIの作品も「子犬から老犬へ」という骨組みは同じでした。ただ、クリスマスツリーの周りに集まった家族のそばに犬がいる、という平凡な見せ方でした。幼い犬と老いた犬が同じ犬なのかすら、はっきりしません。成果は平均的な広告並みでしたが、心に残る感情表現の細やかさが欠けていました。</p><h3 class="sh">静かに進む「まずまず」の標準化</h3><p>筆者が最も警戒しているのは、この質の低下が誰にも気づかれずに進むことです。財務の責任者は制作費が減ったのを見ます。マーケティングの責任者は、キャンペーンを回す速さが上がったのを実感します。社長は、自社もAIを使っているという証拠を得ます。</p><p>その結果、もっと多く、もっと速く、もっと多くの媒体向けに作れという圧力がかかります。やがて「まずまずの出来」が当たり前になり、独自性より量と速さと目先の節約が評価される組織になります。制作費を節約しても、生み出す需要が減れば帳消しになります。</p><h3 class="sh">現場に置き換えると</h3><p>たとえば、店のSNS投稿、チラシ、店頭のPOPをAIで大量に作る場面です。社内のチェックは通りやすく、見た目も整っています。しかし、来店や指名につながる「この店らしさ」が薄まれば、浮いた作業時間の分は売上で取り返されてしまいます。判断の物差しは「作るのが楽になったか」ではなく、「反応や来店が増えたか」に置く必要があります。</p><h3 class="sh">限界と別の見方</h3><p>この結果は大手ブランドの動画広告で、AIが最初から最後まで作った場合の比較です。企画の核を人間が作り、仕上げにだけAIを使う分担なら、差は縮むかもしれません。筆者自身も、AIと人間の役割分担、本当の成果の測り方、透明性の確保を対策として挙げています。AIの性能は上がり続けるので、14％や17％という差の大きさは固定したものではありません。</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14857" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">2</div>
+      <h2>社長だけが知らない――情報は「関係」で止まる</h2>
+      <div class="fig"><div class="fig-t">情報が止まる流れ</div><div class="flow"><div class="step"><b>現場が事実を知る</b><span>数字・不満・問題</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>本人が損得を計算</b><span>立場や評判は守れるか</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>選んだ話だけ届く</b><span>社長が最後に知る</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>沈黙が外で噴出</b><span>通報・取締役会・報道</span></div></div><div class="fig-c">左から右へ進むほど、関係のふるいで情報が削られていく</div></div>
+      <div class="sum"><h3 class="sh">何が問題なのか</h3><p>社長に正しい情報を届けるための定番のやり方は、伝わる経路を整えることです。上司・同僚・部下から評価を集める360度評価、定期的な従業員アンケート、社長と現場との直接の対話などがあります。情報は「伝言」、組織は「途中で雑音が混じる電話線」、リーダーの仕事はその雑音を取り除くこと、という考え方です。</p><p>IMDのアナンド・ナラシムハン教授は、この考え方の元が1948年のシャノンとウィーバーの通信モデルだと指摘しています。もともとはアナログ信号の伝わり方を研究するためのモデルでした。それが人間関係にも当てはめられてきました。だから、こうした仕組みを全部そろえた社長でも、組織の中で最後に事実を知る人になってしまいます。</p><h3 class="sh">会話は二層でできている</h3><p>人と人とのやり取りは、情報を運ぶだけではありません。相手との関係に左右されます。</p><ul class="blist"><li>表の層: 数字、計画、顧客からのクレームといった、目に見える中身</li><li>裏の層: 安全か、自分の立場は守られるか、仲間でいられるかという、ほとんど無意識の計算</li></ul><p>従業員は、相手の役に立ちつつ自分の評判や立場を危うくしない範囲で何を話すかを計算しています。聞き手が自分の将来を左右する立場なら、この計算はとりわけ慎重になります。社長に届くのは、このふるいを通り抜けた話だけです。</p><h3 class="sh">会話そのものが仕事</h3><p>地位が上がるほど、重要な決定は会話で動きます。廊下での財務責任者との立ち話が、数週間後には買収の資料になっている、ということが起きます。研究者のピーター・グロンは、会話は仕事を説明するものではなく、仕事そのものの一部だと結論づけました。</p><p>安心して話せない職場では、情報が隠されます。やがてそれは「公然の秘密」になります。黙り続けるにも労力がかかり、圧力が高まると情報は外へ噴き出します。行き先は取締役会、内部通報窓口、記者などで、社長が制御できない場所と時期を選べません。2023年のBPのバーナード・ルーニー氏の退任と、2025年のネスレのローラン・フレクセ氏の解任は、長く何人もの人が知っていた問題が経営の危機に変わった例として挙げられています。</p><h3 class="sh">社長に割り振られる「役」</h3><p>組織の中の不安は、トップの人物に集まります。従業員はその不安を和らげるため、社長に「先を見通す人」「変革者」「救世主」「最後に秩序をもたらす人」といった役を割り振ります。誰かが決めたわけではありませんが、この役が、何を話して何を伏せるかを左右します。</p><p>マイクロソフトのサティア・ナデラ氏は、「何でも知っている」ことを重んじる文化から、「何でも学ぶ」ことを重んじる文化への転換を進めました。これは標語を変えただけではありません。「知らないと認めたらどうなるか」という、口にはされない思い込みを変えました。その結果、人が口にできることも変わりました。</p><h3 class="sh">身構えるか、興味を持つか</h3><p>部下から批判されたとき、説明し、訂正し、自分の判断の正しさを主張して返す社長を考えてみてください。会議が終わっても反対意見は最後まで言われず、部下がもう一度言う理由はさらに減ります。</p><p>同じ社長が興味を持って聞いていれば、批判を理解し、問題を直せたかもしれません。手元にある情報は同じでも、どれだけ表に出てくるかは社長の態度で決まります。何階層も下の従業員と直接会う「スキップレベル面談」は、現場の実情を途中のふるいなしに聞く手段の一つです。</p><h3 class="sh">現場に置き換えると</h3><p>業態も拠点も複数ある会社では、オーナーが店に顔を出すと、店長もスタッフも良い話を選んで話しがちです。巡回や面談の仕組みを増やす前に、悪い報告を受けたときの自分の第一声を振り返るほうが効きます。それが「なぜだ」なのか、「教えてくれてありがとう」なのかです。</p><h3 class="sh">限界</h3><p>この論考は、研究知見と有名企業の事例をもとにした考察で、数値による検証ではありません。BPやネスレの例も、仕組みを説明するための例として読むのが妥当です。</p></div>
+      <a class="src" href="https://www.imd.org/ibyimd/spanish-articles/lo-que-los-consejeros-delegados-no-escuchan-y-por-que-importa/" target="_blank" rel="noopener">IMD ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">3</div>
+      <h2>従業員の7割が抱える育児・介護、隠させない職場の作り方</h2>
+      <div class="fig"><div class="fig-t">ケア労働の実態</div><div class="bars"><div class="brow"><div class="blab">世界でケアを担う従業員</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">71%</span></div></div><div class="brow"><div class="blab">40代で板挟み</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:76.1%"></div></div><span class="bval">54%</span></div></div><div class="brow"><div class="blab">成人の介護者で支援なし</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:78.9%"></div></div><span class="bval">56%</span></div></div><div class="brow"><div class="blab">職場で好意的と感じる親<span class="bnote">働く親</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:31.0%"></div></div><span class="bval">22%</span></div></div></div><div class="fig-c">担い手は多いのに、職場で受け入れられていると感じる人は2割強にとどまる</div></div>
+      <div class="sum"><h3 class="sh">何が問題なのか</h3><p>育児や介護などのケア労働は、一部の人だけの問題ではありません。数字で見ると次のとおりです。</p><ul class="blist"><li>米国の全従業員の73％、世界の全従業員の71％が、自分を家族の世話の担い手だと認識している</li><li>40代の従業員の54％は、65歳以上の親を支えながら子どもも育てる「板挟み」の状態</li><li>成人を介護している働き手の56％、高齢者を介護している働き手の50％が、一貫した支援を受けていない（米国人材マネジメント協会、2025年）</li><li>家族の世話を担う働き手の18％が、5年以内に高齢者の介護が始まるか、重くなると見込んでいる</li><li>今は世話をしていない働き手の13％も、5年以内に介護を担うことになると予測している</li></ul><p>それなのに、経営者は実態をほとんど把握していません。ハーバード・ビジネス・スクールの研究では、半数以上の組織が従業員のケアの負担についてデータを集めていません。</p><h3 class="sh">なぜ見えないのか</h3><p>従業員が隠すからです。隠すのには理由があります。子どもを持つ女性は仕事への熱意が低いと見なされ、初任給を低く設定され、育休明けには昇進が止まりがちです。家庭での世話を職場で明かすことが「とても好意的に受け止められている」と感じる働く親は、わずか22％でした。</p><p>父親も同じです。子育てを話題にしたり、育休や柔軟な働き方を求めたりする父親は、軟弱だと扱われます。あるグローバル銀行の株式部門責任者は、日本に勤務していたときの経験を語っています。旅行先で妻が予定より2カ月早く出産し、子どもが助かるかも分からない状況で緊急の休暇を申請しました。上司は却下して、仕事に戻るよう命じました。訴え続けた彼は上司たちから遠ざけられ、会社からも不利な扱いを受けたといいます。</p><p>こうして、リーダーは尋ねたがらず、従業員は伝えたがらないという膠着状態に陥ります。従業員は負担を隠すことに頭と気持ちのエネルギーを使い、それが業績の低下、燃え尽き、離職につながります。</p><h3 class="sh">支援することの見返り</h3><p>127件の研究を分析した結果では、仕事と生活の両立を支えるリーダーの下で働く従業員は、心身の健康、生産性、仕事の喜びのいずれも高めでした。組織への愛着も定着率も高い結果でした。</p><p>お金の面でも見返りがあります。ギャラップの推計では、人が辞めて入れ替わるコストは次のとおりです。</p><ul class="blist"><li>リーダー・管理職: 給料の約200％</li><li>技術職: 給料の80％</li><li>現場の従業員: 給料の40％</li></ul><p>ハーバード・ビジネス・スクールのジョセフ・フラー教授の試算もあります。入れ替えコストを平均で給料の50％とすると、家族の世話を担う従業員の離職率を3％下げるだけで、支援制度への投資は100％を超える利益を生みます。</p><h3 class="sh">現場に置き換えると</h3><p>店のスタッフが急に「シフトを減らしたい」「辞めたい」と言い出す裏には、親の介護や子どもの事情があることが珍しくありません。本人が言い出せない雰囲気の職場では、経営側が気づくのは退職届が出た後になります。</p><p>まずは匿名のアンケートなどで、誰が、どんな世話を、どれくらい抱えているかを把握することが出発点です。管理職が一人辞めると給料の約2倍のコストがかかるという推計は、店長を育てる手間を考えると重い数字です。</p><h3 class="sh">限界</h3><p>数字の多くは米国中心の調査です。日本の中小企業、とくに現場で働く人の比率が高い会社にそのまま当てはまるとは限りません。投資の利益の試算も、入れ替えコストを給料の50％とした前提によって変わります。</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14827" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">4</div>
+      <h2>良いリーダーは「測れる」――チームを強くする人の見つけ方</h2>
+      <div class="fig"><div class="fig-t">リーダーの見極め方</div><div class="cmp"><div class="col"><div class="ch">よくあるやり方</div><ul><li>面接での印象</li><li>本人のやる気</li><li>学歴や経歴</li></ul></div><div class="col"><div class="ch">研究が示すこと</div><ul><li>混成チームで貢献を測る</li><li>感情を読む力と関係</li><li>志願者ほど管理職で不振</li></ul></div></div><div class="fig-c">左の手がかりより、右の観察のほうが当たる</div></div>
+      <div class="sum"><h3 class="sh">何が問題なのか</h3><p>社内から昇進させるにしても外から採るにしても、リーダー選びは賭けになりがちです。この人はチームの力を引き出せるのか、周りと協力できるのか。面接で「感じのいい人だ」と思っても、それが当たる保証はありません。</p><p>ハーバード大学の経済学者デビッド・デミングは、元教え子のベン・ワイドマン（現ユニバーシティ・カレッジ・ロンドン）と「スキル・ラボ」を立ち上げました。チームワーク、意思決定、管理、リーダーシップといった、つかみどころのない対人能力を、実際の働きぶりから厳密に測る仕組みを作っています。</p><h3 class="sh">どう測るのか</h3><p>チームの成果は一つしか出ないので、誰の貢献なのかを切り分けにくいという難しさがあります。そこで、同じ人をメンバーを入れ替えた複数のチームに次々と入れます。</p><ul class="blist"><li>ある人を、AさんBさんCさんのチームに入れる</li><li>次は、別のDさんEさんFさんのチームに入れる</li><li>これを繰り返し、その人が入るたびにチームの成績が予測を上回るかを見る</li></ul><p>毎回チームを予測以上に押し上げる人を「チームプレーヤー」と判定します。</p><h3 class="sh">分かったこと</h3><ul class="blist"><li>チームを一貫して強くする人と、そうでない人の差は確かにある</li><li>その差は年齢・学歴・性別とは関係がなかった</li><li>知能指数（IQ）とも関係がなかった</li><li>関係があったのは「目から心を読むテスト」の点数。顔写真の目元から感情を読み取る、広く使われている検査だ</li><li>管理職に一番なりたがる人は、くじで割り当てられた人よりも管理職としての成績が悪かった</li></ul><h3 class="sh">現場に置き換えると</h3><p>店長や副店長を選ぶとき、自分から手を挙げた人や売上トップの人を、そのまま上げていないでしょうか。この研究によれば、実際に顔ぶれの違うチームで働かせ、その人がいるとチームの数字が上がるかを見るほうが確かです。シフトや応援で組み合わせを変える機会があれば、それ自体が観察の材料になります。</p><h3 class="sh">限界</h3><p>ここで使えた材料は、ポッドキャストの冒頭部分だけです。実験の規模、効果の大きさ、採用や昇進への具体的な組み込み方は確認できていません。感情を読む力のテストについても、デミング自身が表面的な指標だと位置づけています。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="http://hbr.org/podcast/2026/11/who-will-make-a-great-leader-theres-a-test-for-that" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">5</div>
+      <h2>失敗し得ない検証は無意味――新事業の仮説を試す原則</h2>
+      <div class="fig"><div class="fig-t">検証すべき仮説</div><div class="mtx"><div class="ylab top">行動が変わる</div><div class="grid"><div class="mcell"><b>検証する</b><span>安く素早く試す</span></div><div class="mcell"><b>そのまま決める</b><span>ただし過信を疑う</span></div><div class="mcell"><b>後回し</b><span>結果が判断に影響しない</span></div><div class="mcell"><b>やらない</b><span>分かり切っていて無意味</span></div></div><div class="ylab bot">行動は変わらない</div><div class="xlabs"><span>結果が読めない</span><span>結果がほぼ確実</span></div></div><div class="fig-c">検証に値するのは左上だけ</div></div>
+      <div class="sum"><h3 class="sh">何が問題なのか</h3><p>新しい事業は、始めた時点では仮説の寄せ集めにすぎません。誰が客なのか、本当に需要はあるのか、儲かる仕組みになるのか。だから検証が必要です。これが、小さく作って素早く試す「リーン・スタートアップ」の中心的な考え方です。</p><p>ところが、検証そのものの組み立て方については指針が乏しいのが実情です。ハーバード・ビジネス・スクールで起業家を指導する筆者によれば、多くの検証は、否定的な結果が出ようのない作りになっています。顧客インタビューの好意的な声だけを引用し、特設ページに少しでもアクセスがあれば需要の証拠と見なす、といった具合です。</p><p>失敗し得ない検証は、偽物の「成功」を生んで判断を誤らせます。筆者は、作りの悪い検証は、検証しないより悪いとまで言います。筆者は検証の作り方を4つの問いと、その下の12の原則で整理しています。主な原則を見ていきます。</p><h3 class="sh">そもそも検証する価値があるか</h3><p>検証する価値があるのは、次の2つの条件がそろうときだけです。</p><ul class="blist"><li>結果によって次の行動が変わる</li><li>結果がどちらに出るか、本当に分からない</li></ul><p>結果がどうでも何も変わらないなら、検証は要りません。結果がほぼ確実に読めるなら、良い方向でも悪い方向でも要りません。悪い結果を確信しているなら、検証せずに、その仮説に頼らない方向へ切り替えます。</p><p>ただし起業家は自信過剰になりがちです。本当に確信しているのかを疑い、自信がなければ安く試します。出資者や提携先が納得していないなら、自分が確信していても検証が必要です。</p><h3 class="sh">すぐに試せない仮説は、代わりの指標で</h3><p>衛星電話のイリジウムは、衛星を打ち上げるまで自社の端末を客に渡せませんでした。それでも、既存の携帯型衛星電話を出張者に貸し、予定していた1分あたりの料金を取り、通話の頻度を見ることはできたはずです。</p><p>月額課金の継続率のように、何カ月も先にならないと分からない数字もあります。その場合は、継続を予測できる初期の行動を追います。ハブスポットは創業初期、顧客が25の機能のうち5つ以上を60日ごとに使っているかを追っていました。</p><h3 class="sh">合格の基準は、結果が出る前に決める</h3><p>失敗し得なければ、学ぶこともできません。データを見る前に、次のことを書き出しておきます。</p><ul class="blist"><li>今の自分の見立て</li><li>どんな結果なら見立てを変えるか。どれくらい変えるか</li><li>合格、不合格、どちらとも言えない場合のそれぞれで何をするか</li></ul><p>どちらとも言えない結果はよく出ます。それなのに、事前に備えておく人はほとんどいません。</p><h3 class="sh">聞く相手と人数を間違えない</h3><p>よく選んだ5人に聞けば、問題が存在するかどうかは分かります。しかし、効果の大きさまでは測れません。需要を測るなら、狙っている客層と一致する人に聞く必要があります。熱心な初期の利用者や、友人・家族だけに聞くと、好意的すぎる結果になります。</p><h3 class="sh">偽の合格と偽の不合格</h3><ul class="blist"><li>熱心な初期の利用者は、偽の合格を生みやすい。問題を強く感じていて、粗さを許してくれるからだ</li><li>作りの粗い試作品は、偽の不合格を生みやすい。完成形を想像できず、良い案を却下されてしまう</li><li>世の常識に逆らう事業も、偽の不合格になりやすい。事前に聞けば、他人の空き部屋に泊まると答える旅行者はほとんどいなかった。それこそがエアビーアンドビーの賭けだった</li></ul><p>検証そのものが、後戻りしにくい約束を生むこともあります。クラウドファンディングは需要を測れますが、価格、仕様、発送日を固めてしまいます。大口の顧客と試しに組めば、予定にない機能を求められたり、その顧客の競合と組めなくなったりします。</p><h3 class="sh">現場に置き換えると</h3><p>新しい店の形やサービス、たとえば美容室の新メニューを試すとき、常連の反応が良かったというだけで本格展開を決めていないでしょうか。常連は熱心な初期の利用者と同じで、好意的な反応が出やすい相手です。事前に「予約が何件入れば続けるか」を書いておくだけで、判断はぶれにくくなります。</p></div>
+      <a class="src" href="http://hbr.org/2026/11/how-to-test-your-startups-biggest-assumptions" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">6</div>
+      <h2>職場のジョークは「意外で、すぐ分かる」ときだけ受ける</h2>
+      <div class="fig"><div class="fig-t">笑いが生まれる条件</div><div class="mtx"><div class="ylab top">すぐ分かる</div><div class="grid"><div class="mcell"><b>退屈</b><span>分かるが驚きがない</span></div><div class="mcell"><b>受ける</b><span>予想外で一瞬で分かる</span></div><div class="mcell"><b>空振り</b><span>驚きも分かりやすさもない</span></div><div class="mcell"><b>滑る</b><span>飛躍しすぎて伝わらない</span></div></div><div class="ylab bot">理解しにくい</div><div class="xlabs"><span>意外性が低い</span><span>意外性が高い</span></div></div><div class="fig-c">右上を狙う。右下に寄るほど滑る</div></div>
+      <div class="sum"><h3 class="sh">何が問題なのか</h3><p>ユーモアには、人の注意を引き、つながりを深め、相手を惹きつける力があります。これは長年の研究で分かっています。会議の緊張をほぐす、新しいチームと信頼関係を築く、戦略のメッセージを記憶に残す。リーダーにとって便利な道具です。</p><p>一方で、ジョークが滑ったときの代償は大きいものです。研究によれば、ジョークに失敗するとリーダーの人望が損なわれ、部下からの敬意や好感度が下がり、能力やリーダーとしての資格の評価にまで傷がつきます。では、受けるか滑るかは何で決まるのでしょうか。</p><h3 class="sh">古くからの答えと、その落とし穴</h3><p>アリストテレスの時代から、笑いは驚きから生まれると考えられてきました。予想と違う展開が起きるから面白い、というわけです。ただし、意外性が大きいほどリスクも大きくなります。</p><p>聞き手が理解に必要な知識を持っていなかったり、話の飛躍が大きすぎたりすると、意図が伝わりません。意味の分からない話は面白くありません。受けるジョークには、予想外の驚きと、一瞬で意味が分かることの両方が必要です。</p><h3 class="sh">どう調べたか</h3><p>南カリフォルニア大学の研究者らは、約1300人を対象に6種類の実験を行い、2本の論文にまとめました。素材はネットのミーム、ジョークのオチ、あだ名など多岐にわたります。確かめたかったのは、頭に入りやすいかどうかが面白さを左右するのか、という点です。本文で紹介されている実験は次の2つです。</p><ul class="blist"><li>音声の実験: スタンダップコメディの録音を、半数にはクリアなまま、残りの半数には騒がしい会場の雑音を混ぜて聞かせた</li><li>画像の実験: 面白いミームを、半数には元のまま、残りの半数には明るさと色の鮮やかさを落として見えにくくして見せた</li></ul><h3 class="sh">分かったこと</h3><ul class="blist"><li>同じジョークでも、聞き取りやすい音声のほうが面白いと評価された</li><li>見えにくくしたミームは、面白さの評価が下がった</li><li>全体の結論として、ユーモアは頭に入りやすいほど面白く感じられる</li></ul><p>大事なのは、中身がまったく同じでも、聞きやすさや見やすさといった届け方だけで評価が変わったことです。</p><h3 class="sh">なぜそうなるのか</h3><p>認知科学の数百件の実験から、情報を理解するのが楽か難しいかで、その情報そのものへの評価が変わることが分かっています。頭に入りやすい話は、より本当らしく、筋が通っているように感じられます。ジョークも同じで、脳がつまずかずに理解できたときに面白いと感じやすくなります。</p><p>頭に入りにくくする原因は、内容だけではありません。</p><ul class="blist"><li>オンライン会議の接続が悪く、声が聞き取りにくい</li><li>スライドに情報を詰め込みすぎて、オチが読み取れない</li><li>言葉が難しい</li><li>理解するのに、一部の人しか知らない知識が要る</li></ul><p>どれも面白さを削ります。</p><h3 class="sh">現場に置き換えると</h3><p>朝礼や店長会議で場を和ませたいとき、業界の内輪の用語や、一部の人しか知らない前提に頼ったジョークは、分からない人を置き去りにします。新人やアルバイトが多い場ほど、全員が一瞬で分かるかどうかを基準にしたほうが安全です。オンライン会議なら、まず音声の環境を整えることが、ユーモアを成功させる近道になります。</p><h3 class="sh">限界</h3><p>本文で中身を確認できるのは、6つの実験のうち2つです。評価も、実験の参加者が面白さを点数で答えたものです。上司と部下という力関係のある実際の職場で、同じ効果が出るかは別に考える必要があります。また、分かりやすさを重視しすぎると意外性が消え、ただの退屈な話になります。要は、意外性と分かりやすさのバランスです。</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14882" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">7</div>
+      <h2>社内行事を「月曜には忘れる催し」から「儀式」へ変える</h2>
+      <div class="fig"><div class="fig-t">儀式にする4段階</div><div class="flow"><div class="step"><b>大義を決める</b><span>福利厚生でなく連帯の行動</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>見えるようにする</b><span>写真・声・成果を全社に</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>会話で広げる</b><span>参加者が同僚を誘う</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>意図して繰り返す</b><span>毎回意味を伝え直す</span></div></div><div class="fig-c">4つがそろうと、参加が自然に広がり始める</div></div>
+      <div class="sum"><h3 class="sh">何が問題なのか</h3><p>社内の行事には日付と目的があり、計画も報告もしやすいものです。四半期ごとに動く会社の計画にもなじみます。それでも、ほとんどの行事はすぐに忘れられます。</p><p>IMDのアルフレド・デ・マッシス教授らは、一度きりの「催し」と、繰り返す「儀式」を分けて考えるべきだと説いています。共著者の一人は、従業員1万人以上を抱える食品小売グループ（SPARオーストリア傘下）の経営トップです。現場での実践を踏まえた提言です。</p><h3 class="sh">催しと儀式の違い</h3><p>催しは体験を生みます。儀式は「自分たちは何者か」という意識を生みます。儀式の価値は、はじめは目に見えません。回を重ねるごとに積み上がっていきます。意味を持つのは行事の中身ではなく、繰り返すことそのものです。</p><h3 class="sh">儀式だけが生む3つの資産</h3><ul class="blist"><li>人のつながりの濃さ: 大きな組織では、地域・役職・部署の壁で人間関係が限られる。部署も拠点も違う同僚と日曜の朝に一緒に走るような活動は、全社集会では作れない関係の厚みを生む。くだけた場であることこそが、上下関係や縦割りを溶かす</li><li>共有された歴史: 同じ取り組みに何年も参加すると、共通の歴史が生まれる。それが組織の物語の一部になる</li><li>自然に広がる参加: 命令ではなく同僚に誘われて参加者が増え始めたら、儀式になった最初の兆しだ。言葉にも表れる。催しには「出る」が、儀式には「加わる」ようになる</li></ul><h3 class="sh">儀式にする4つのステップ</h3><p>1つ目は、意味のある大義を見つけることです。福利厚生や協賛活動としてではなく、社会と連帯する行動として位置づけます。そうすれば、上下関係や義務とは関係のない参加理由ができます。「なぜこれをやるのか」の答えが明確で、筋が通ったものになります。</p><p>2つ目は、見えるようにすることです。参加人数、一人ひとりの話、写真、皆で達成したことを社内に共有します。従業員が自分のことを、店やチームより大きなものの一員だと感じられるようにします。</p><p>3つ目は、宣伝ではなく会話を生むことです。参加した人は、参加しなかった同僚に「他の部署の初対面の人と一緒にやって楽しかった」と話します。参加は上からの告知ではなく、人づての影響で広がっていきます。</p><p>4つ目は、意図して繰り返すことです。一度きりの試みではなく、毎年行うものとして年間の予定に組み込みます。ただし、続くのを当たり前にしてはいけません。毎回、経営陣が関心を示し、象徴的に表彰し、現場で声をかけて、参加には意味があると伝え直します。</p><h3 class="sh">現場に置き換えると</h3><p>沖縄と福岡に店が分かれ、業態も違う会社では、店をまたいだ人間関係は自然には育ちません。たとえば、毎年同じ時期に拠点や業態を混ぜて地域の清掃やチャリティ活動を行い、写真と参加者の声を全店に共有します。初年度はただの行事でも、何年か続けば「うちの会社らしさ」になり得ます。一度で効果を判断しないことが大事です。</p><h3 class="sh">限界</h3><p>この提言は事例と経験に基づくもので、定着率などへの効果を数字で検証した研究ではありません。大義を掲げても、経営側の都合が透けて見えれば、かえって白けてしまうおそれがあります。儀式になるまでには年単位の時間がかかり、目先の成果指標では評価しにくい点も覚悟が必要です。</p></div>
+      <a class="src" href="https://www.imd.org/ibyimd/brain-circuits/are-your-corporate-events-forgotten-by-monday/" target="_blank" rel="noopener">IMD ↗</a>
+    </article>
+  </div>
+  
+  <footer>
+    コンサルティングファーム・ビジネススクール・調査機関の19ソースから、
+    直近7日の公開分を収集し日本語に要約したもの。判断の前に各出典を確認してください。
+  </footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
