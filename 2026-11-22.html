@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週のインサイト 2026-11-22</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+  }
+  :root[data-theme="dark"]{
+    --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+    --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+  }
+  /* Phone-first. Body text sits at 16px (never below -- iOS zooms on focus under 16px and
+     small type is the main complaint on a handset), the column is capped just above a
+     comfortable measure, and side padding stays generous so text never touches the edge. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;
+    padding:1.5rem 1.15rem 4rem;min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.5rem}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);
+    text-transform:uppercase;margin:0 0 .5rem}
+  h1{font-size:1.4rem;font-weight:700;letter-spacing:-.01em;line-height:1.45;
+    margin:0;text-wrap:balance}
+  .lede{font-size:1rem;color:var(--muted);margin:1.1rem 0 0;line-height:1.95}
+  .picks{display:flex;flex-direction:column;gap:1.15rem}
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.2rem 1.1rem;position:relative}
+  .n{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:.35rem}
+  .pick h2{font-size:1.12rem;font-weight:700;line-height:1.6;margin:0 0 .7rem;
+    letter-spacing:-.005em;text-wrap:balance}
+  /* No justify: on a narrow screen it opens rivers of white space between Japanese runs. */
+  .sum{font-size:1rem;color:var(--ink)}
+  .sum p{margin:0 0 .95rem}
+  .sum p:last-child{margin-bottom:0}
+  .sum .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;
+    flex-direction:column;gap:.5rem}
+  /* 本文中の小見出し: 長い解説を拾い読みできるようにする */
+  .sum .sh{font-size:.94rem;font-weight:700;color:var(--ink);margin:1.5rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sum .sh:first-child{margin-top:0}
+  .sum .blist li{position:relative;padding-left:1.1rem;line-height:1.85}
+  .sum .blist li::before{content:"";position:absolute;left:.2rem;top:.75em;
+    width:.32rem;height:.32rem;border-radius:50%;background:var(--accent)}
+  /* 図解の崩れ防止: 長い語も枠内で折り返し、幅が足りなければ横スクロールさせる */
+  .fig *{overflow-wrap:anywhere;word-break:normal;min-width:0}
+  /* 図解: CSS で組む（SVGだと縮小して読めなくなる）。縦積みなので幅の狭い画面でも崩れない */
+  .fig{margin:.9rem 0 1rem;padding:.9rem .85rem;border:1px solid var(--line);
+    border-radius:12px;background:var(--ground)}
+  .fig-t{font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--accent);
+    margin-bottom:.7rem}
+  .fig-c{font-size:.78rem;color:var(--muted);margin-top:.7rem;line-height:1.7}
+  .flow{display:flex;flex-direction:column;align-items:stretch;gap:.3rem}
+  .flow .step{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .7rem;text-align:center}
+  .flow .step b{display:block;font-size:.9rem;font-weight:700}
+  .flow .step span{display:block;font-size:.78rem;color:var(--muted);margin-top:.15rem;
+    line-height:1.6}
+  .flow .arr{text-align:center;color:var(--accent);font-size:.9rem;line-height:1}
+  /* 2x2 マトリクス: 経営フレームの定番。軸ラベルを外側に置いて象限を読ませる */
+  .mtx{display:flex;flex-direction:column;gap:.3rem}
+  .mtx .ylab{font-size:.72rem;color:var(--muted);text-align:center}
+  .mtx .grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+  .mtx .mcell{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .6rem;min-height:3.6rem;display:flex;flex-direction:column;
+    justify-content:center}
+  .mtx .mcell.empty{background:transparent;border-style:dashed;opacity:.5}
+  .mtx .mcell b{font-size:.86rem;font-weight:700;line-height:1.5}
+  .mtx .mcell span{font-size:.76rem;color:var(--muted);margin-top:.2rem;line-height:1.55}
+  .mtx .xlabs{display:flex;justify-content:space-between;font-size:.72rem;
+    color:var(--muted);padding:0 .2rem}
+  /* 横棒: 研究の効果量・前後差を数字で見せる */
+  .bars{display:flex;flex-direction:column;gap:.5rem}
+  .brow{display:flex;flex-direction:column;gap:.2rem}
+  .blab{font-size:.84rem;font-weight:600}
+  .blab .bnote{font-weight:400;color:var(--muted);font-size:.76rem;margin-left:.4rem}
+  /* grid: the bar track takes the leftover width and the number never wraps under it.
+     A percentage width inside a flex row was being resolved against the wrong box, which is
+     what made the bars overflow on a phone. */
+  .btrack{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.55rem;
+    align-items:center}
+  .bwrap{background:var(--line);border-radius:5px;height:1.35rem;overflow:hidden;width:100%}
+  .bbar{height:100%;background:var(--accent);border-radius:5px;opacity:.9}
+  .bval{font-size:.82rem;font-weight:700;color:var(--accent);
+    font-variant-numeric:tabular-nums}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+  .cmp .col{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .65rem}
+  .cmp .ch{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;
+    padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  .cmp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+  .cmp li{font-size:.86rem;line-height:1.6;padding-left:.75rem;position:relative}
+  .cmp li::before{content:"・";position:absolute;left:0;color:var(--faint)}
+  .rel{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+  .rel .hub{background:var(--accent);color:var(--card);border-radius:999px;
+    padding:.5rem 1.1rem;font-size:.9rem;font-weight:700}
+  .rel .sats{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+  .rel .sat{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:.35rem .75rem;font-size:.84rem}
+  @media (max-width:380px){ .cmp{grid-template-columns:1fr} }
+  /* Tap target: a bare inline link is hard to hit on a phone, so give it real height. */
+  .src{display:inline-block;margin-top:1rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  /* 今週の論文: 定義リストで「問い／検証／結果／含意／留意」を固定の型に見せる */
+  .papers{margin-top:2.2rem}
+  .sec{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:0 0 .9rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.1rem 1.05rem;margin-bottom:1rem}
+  .paper h3{font-size:1.02rem;font-weight:700;line-height:1.6;margin:0 0 .3rem;
+    text-wrap:balance}
+  .paper .auth{font-size:.78rem;color:var(--faint);margin-bottom:.75rem}
+  .paper dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);
+    gap:.5rem .8rem;align-items:start}
+  .paper dt{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.08em;
+    padding-top:.15rem;white-space:nowrap}
+  .paper dd{margin:0;font-size:.9rem;line-height:1.8;text-align:justify}
+  .paper .finds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+    gap:.35rem}
+  .paper .finds li{position:relative;padding-left:1rem;line-height:1.75}
+  .paper .finds li::before{content:"";position:absolute;left:.2rem;top:.72em;width:.3rem;
+    height:.3rem;border-radius:50%;background:var(--accent)}
+  @media (max-width:420px){ .paper dl{grid-template-columns:1fr;gap:.15rem .8rem}
+    .paper dt{margin-top:.5rem} }
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <header>
+    <p class="eyebrow">Weekly Insight</p>
+    <h1>今週のインサイト <span style="color:var(--faint);font-weight:500">2026-11-22</span></h1>
+    <p class="lede">今週は「AIをどう入れるか」から一歩進んで、「AIを入れた後に何が壊れるか」を扱う論考が目立ちました。生成AIで完成品のような見本がすぐ作れるようになりました。その結果、本来あった検証の工程が抜け落ちていることを、広告制作の現場調査が具体的に示しています。同じ流れで、最強のAIを買うより「必要最小限の知能」を選べという提案や、社内で手作りしたAIツールを本当に使える道具に育てる手順も出てきました。去年までの論調が「早く使え」だったとすれば、今年は「何を省いてしまったかを点検せよ」に変わってきています。もう一つの軸は人と組織です。仕事が増え続ける中で管理職がつぶれない方法、チームに広がる正体の分からない不安の見分け方、会議で誰も異を唱えない「沈黙」の破り方が並びました。創業者が去った後も会社が回るかを問う事業承継の論考は、オーナー経営者にとって最も身近な一本かもしれません。読む順は、まず事業承継、次に増える仕事への対処・チームの不安・会議の沈黙、最後にAIの3本をまとめて読むのがおすすめです。</p>
+    <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/weekly-insight/2026-11-22.html" data-title="週次インサイト 2026-11-22" data-kind="insight" data-date="2026-11-22" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  </header>
+  <div class="picks">
+    <article class="pick">
+      <div class="n">1</div>
+      <h2>経営者の真価は退任後に決まる：承継を成功させる問い</h2>
+      <div class="fig"><div class="fig-t">CEO個人の影響力</div><div class="bars"><div class="brow"><div class="blab">1950年代<span class="bnote">基準</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:50.0%"></div></div><span class="bval">1倍（1950年代=1）</span></div></div><div class="brow"><div class="blab">現在<span class="bnote">約2倍</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">2倍（1950年代=1）</span></div></div></div><div class="fig-c">個人の影響が大きいほど、引き継ぎの重みも増す</div></div>
+      <div class="sum"><h3 class="sh">遺産は「辞めた後」に決まる</h3><p>CEOの功績は、在任中の株価や製品だけでは測れない。本当に問われるのは、本人が去った後に会社がうまく回るかどうかだ。IMDの論考はそう主張する。</p><p>作ったものは、生き残って初めて遺産になる。課題は後継者を選ぶことそのものではない。その人に、実際に率いるだけの権限と自由を渡せるかどうかだ。</p><h3 class="sh">なぜ今この問いが重いのか</h3><p>筆者はドン・ハンブリックとの共同研究で、企業業績のうちCEO個人で説明できる割合が、1950年代からおよそ2倍になったことを示している。CEOの重みは昔より増した。創業者はその中でも上位にいる。</p><p>本人が重要であるほど、引き継ぎも重要になる。論考はこれを「卓越したリーダーは、卓越した依存を生む」と表現する。取締役会は、承継が差し迫る前から次の幹部を育てるべきだという。</p><p>題材はエヌビディアだ。ジェンスン・フアン氏は33年かけて同社を育てた。だが11月、個人的な関係をめぐる開示を受けてCEOを辞任し、取締役会からも退いた。問題は後任選び以上に、一人と強く結びついた会社が本人抜きで繁栄できるかにある。</p><h3 class="sh">5つの問いのうちの3つ</h3><p>記事は、退任するCEOと取締役会が自問すべき5つの問いを示す。ここでは前半の3つを紹介する。</p><ul class="blist"><li>自分の代わりが務まる人材層を育てたか</li><li>権限を渡したことを公の場で示したか</li><li>自分の役割を十分に小さくしたか</li></ul><p>1つ目。承継は退任発表から始まるのではない。何年も前から、事業を理解して前に進められる幹部を育てておく必要がある。フアン氏は従来型の後継者計画を信じないと公言していた。</p><p>対照的に、スティーブ・ジョブズ氏は「アップル大学」を作った。事例教材を使い、同社の意思決定の流儀を将来の幹部に伝えるためだ。</p><p>2つ目。役職を降りることと、もう権限を使わないと皆に明言することは別だ。ジョージ・ワシントンは大統領の退任演説で、次の候補には入らないと自ら宣言した。後任が前任者の影なしに率いられるようにしたのだ。</p><p>会社でも同じだという。去るCEO本人の言葉で「次のリーダーが責任者だ」と伝えなければ、権限がどこにあるのか曖昧なまま残る。</p><h3 class="sh">会長として残ると何が起きるか</h3><p>3つ目の問いには研究の裏付けがある。退任後もCEOが取締役会長に残った企業を調べると、次のことが分かった。</p><ul class="blist"><li>後継者が打ち出す戦略上の変更が少なくなる</li><li>業績の改善が鈍いままになる</li><li>前任者が会長職を去った途端、変化が大きく跳ね上がる</li></ul><p>理由の一部は形式的なものだ。会長が議題を決めるからだ。だが多くは暗黙のものだという。前任者に見られながら、その人の考えを覆すのは難しい。</p><p>影響は肩書きだけを通じて残るわけではない。顧問という肩書き、昔の側近からの電話、悪いタイミングでの善意の一言でも、後任の判断は揺らぐ。ウーバーのトラビス・カラニック氏は2017年の辞任後も取締役に残り、後任探しへの干渉を投資家に訴えられた。</p><h3 class="sh">中小企業の現場に置き換えると</h3><p>たとえば、数店舗を展開する携帯ショップのオーナーが、ベテラン店長や子どもに社長を譲る場面を考えてみる。オーナーは会長として残り、毎朝店に顔を出す。古参の社員は新社長ではなく、オーナーに電話で相談する。</p><p>この状態では、新社長は前任者のやり方を変えにくい。研究が示したのは、まさにこの「変えられない」状態が業績の伸びを抑えるということだ。社内に向けて、本人の口から「これからは新社長が決める」と言うこと自体が、承継の仕事になる。</p><h3 class="sh">反論と限界</h3><p>会長として残るのは、継続性を保つための善意であることが多い。記事もそれは否定しない。ただ、証拠を見る限り、完全に離れるべき場面は実際より多いと述べている。</p><p>記事は上場大企業の事例を中心に論じている。株式の大半を持つ中小企業のオーナーは、完全に手を引くことがそもそも難しい。その場合は「どこまで口を出さないか」を前もって決め、社内に宣言しておく形でなら応用できる。</p></div>
+      <a class="src" href="https://www.imd.org/ibyimd/governance/your-legacy-as-ceo-is-what-happens-after-you-leave/" target="_blank" rel="noopener">IMD ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">2</div>
+      <h2>人も時間も足りない時、リーダーが自滅しない仕事の回し方</h2>
+      <div class="fig"><div class="fig-t">抱え込まない手順</div><div class="flow"><div class="step"><b>現場に問う</b><span>何を止め・縮め・やめるか</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>上と交渉する</b><span>期限・外部人材・人員借用</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>事前に了承を得る</b><span>振り替えを一言伝える</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>基準を渡す</b><span>優先と妥協の理由を言語化</span></div></div><div class="fig-c">左から順に、余地を作ってから任せる</div></div>
+      <div class="sum"><h3 class="sh">仕事は増え、任せる先も手いっぱい</h3><p>筆者がコーチングを担当する「クリス」（仮名）は、金融サービス企業の最高法務責任者に就いた。就任から1年足らずで、会社は大型買収を3件立て続けに実施した。契約書の審査や規制対応が一気に押し寄せた。</p><p>任せようとすると、部下は「できる限りやっています。でも手いっぱいです」と返してくる。結局クリスは自分で抱え込み、夜間も週末も働いた。その結果、本来期待されていた経営レベルの戦略がおろそかになった。</p><p>筆者は、これがいまや上級管理職に共通する状況だと見ている。どちらに転んでもまずい。</p><ul class="blist"><li>全部自分で抱えれば、いずれ燃え尽きる</li><li>限界のチームに無理を強いれば、信頼を失う</li><li>最も人が必要な時に、優秀な人が辞めていく</li></ul><h3 class="sh">手順1：現場に「何をやめるか」を聞く</h3><p>日々の現場を見ている部下は、リーダーには見えない選択肢に気づいていることがある。記事は問いかけの例として、次の言い回しを挙げる。</p><p>「新しい優先課題に取り組むことになった。いまの仕事のうち、何を一時停止し、何を縮小し、何をやめれば、その余地をつくれると思うか」</p><h3 class="sh">手順2：上に向けて交渉する</h3><p>リーダーの役割の一つは、何がリスクにさらされ、成果に何が必要かを、経営トップに正確に伝えることだ。記事が挙げる打ち手は次の通り。</p><ul class="blist"><li>期限の延長を交渉する</li><li>人手不足を補う外部人材の活用を求める</li><li>他部門から人員を借りる</li></ul><p>配分を変える前には、上司の了承を取っておく。「Yを進めるため、Xから人員を振り替えます」と一言伝えておけば、後から判断を問われずに済む。これは自分の部下のマネジャーに求める透明性の手本にもなる。</p><h3 class="sh">手順3：判断基準を言葉にして渡す</h3><p>何を優先し、何を後回しにし、何なら妥協してよいのか。その理由は何か。こうした基準の多くは、リーダーの頭の中にしかない。</p><p>それを言語化して共有すれば、チームはいちいち判断を仰がずに、より多くの仕事をさばけるようになる。記事はこの後、権限の委譲などに進むが、その部分は取得できていない。</p><h3 class="sh">店舗に置き換えると</h3><p>たとえば美容室で新店の立ち上げが決まったのに、既存店のスタッフは予約で埋まっているとする。オーナーが自分で穴を埋め続けるより、まず店長に「何を止めれば回るか」を聞く。</p><p>そのうえで「この期間は新規の販促より既存客の再来を優先する」といった基準を先に渡しておく。そうすれば、現場は迷うたびにオーナーへ電話してこなくなる。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14879" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">3</div>
+      <h2>チームに広がる「正体不明の不安」を見抜き、鎮める方法</h2>
+      <div class="fig"><div class="fig-t">不安を鎮める4手</div><div class="flow"><div class="step"><b>見極める</b><span>反応の裏の脅威を問う</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>急がない</b><span>解決か逃避かを問う</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>名付ける</b><span>不安を口に出す</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>器になる</b><span>受け止めて落ち着いて返す</span></div></div><div class="fig-c">左から順に、不安を扱える形に変えていく</div></div>
+      <div class="sum"><h3 class="sh">恐れと不安は違う</h3><p>恐れには、はっきりした対象がある。不安は違う。何かがおかしいと感じるのに、原因を誰も特定できない。IMDのアリソン・マイスター教授は、この不安がチームや組織全体に広がった状態を「システム化した不安」と呼ぶ。</p><p>共有された不確かさが、チームの成果を不安定にする。原因が見えないため、普通の問題解決では手が付けられないのが厄介な点だ。</p><h3 class="sh">集団は不安で退行する</h3><p>精神分析家のウィルフレッド・ビオンは、ストレス下の集団は合理性を大きく失い、原始的な振る舞いに戻ることを観察した。不安な集団は、筆者の同僚が「群れ」と呼ぶ状態になる。そして本能的に、不安を和らげる方法を探し始める。</p><p>記事が挙げる影響は次の4つだ。</p><ul class="blist"><li>考えの幅が狭まる</li><li>抵抗すべき共通の「敵」を作る</li><li>最も有益なことを言いそうな人を黙らせる</li><li>全員が疲れ切る</li></ul><h3 class="sh">見分けるためのチェックリスト</h3><p>記事は、チームが次のことをどれくらいの頻度でしているかを「まれ」「しばしば」「いつも」で答えるよう勧める。</p><ul class="blist"><li>不確かさを避けるために素早く決める</li><li>複雑な問題を単純な物語にしてしまう</li><li>一つの標的に固執する</li><li>新しいアイデアや技術に抵抗する</li><li>必要以上に感情的に言い争う</li><li>シナリオを分析しすぎる</li><li>何も決まらない会議を延々と続ける</li><li>事態を破局的に捉える</li><li>仲間を引き込む</li><li>異論を封じる</li><li>理由もなく疲れて見える</li></ul><p>答えが「しばしば」「いつも」に集中するなら、チームはシステム化した不安に捕らわれている可能性が高い。</p><p>「急いで決める」と「分析しすぎる」という正反対の行動が並んでいる点に注目したい。どちらも、分からない状態の居心地の悪さから逃げる方法として読める。</p><h3 class="sh">対処の4つの手</h3><p>1つ目は、本当は何が起きているかを見極めること。単純に見える問題に強い感情が向くなら、もっと大きな何かがある手がかりだ。「この反応の裏にどんな不確かさや脅威があるのか」「名付けられない不安に、理由を後付けしていないか」と問う。</p><p>2つ目は、確実さに飛びつかないこと。不安な集団にとって、確実さは安心をもたらす。複雑な問題を急いで決めたがる時は、「これは問題を解決しているのか、分からない不快さから逃げているのか」と問う。</p><p>3つ目は、起きていることを口に出すこと。名付けても不安は消えないが、距離を取って処理しやすくなる。記事が挙げる言い回しは次の2つだ。</p><p>「欲しい情報が全部そろってはいないが、今のところは十分に良い判断ができる」</p><p>「いまは答えがない不快さに、しばらく耐える必要があるかもしれない」</p><p>4つ目は「器」になること。ビオンの理論で器とは、他者の生の不安を受け止め、飲み込まれずに抱え、扱いやすい形にして返す人を指す。原型は母と乳児の関係だ。組織でも、強いリーダーは場の不安を受け止め、落ち着いて処理し、より安心できるものを返す。</p><h3 class="sh">店舗で起きる場面</h3><p>たとえば、取引先の方針が変わるという噂だけが流れ、詳細が分からない時期を考えてみる。店長会議で特定の誰かを責める話になったり、結論の出ない会議が続いたりする。それは議題そのものより、背後の不安が原因かもしれない。</p><p>その時オーナーに求められるのは、早く結論を出すことではない。「まだ分からないことがある。分かっている範囲で、今週はこう動く」と言葉にして返すことだ。</p><h3 class="sh">限界</h3><p>チェックリストは自己点検の道具で、統計的に検証された尺度として示されてはいない。根拠も精神分析の理論と観察で、実験で効果を確かめたものではない。</p><p>素早い決断が本当に必要な場面もある。「急いでいる」こと自体を、不安の証拠と決めつけないことが大切だ。</p></div>
+      <a class="src" href="https://www.imd.org/ibyimd/brain-circuits/is-your-team-in-the-grip-of-systemic-anxiety-how-to-spot-the-telltale-signs/" target="_blank" rel="noopener">IMD ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">4</div>
+      <h2>会議の「沈黙」を破る：前提を疑う問いを議論の型にする</h2>
+      <div class="fig"><div class="fig-t">会議の4つの型</div><div class="mtx"><div class="ylab top">規律あり</div><div class="grid"><div class="mcell"><b>礼儀の会議</b><span>礼儀を信頼と取り違える</span></div><div class="mcell"><b>デカルトの声</b><span>証拠で前提を検証する</span></div><div class="mcell"><b>沈黙の合意</b><span>懸念が口にされず残る</span></div><div class="mcell"><b>不毛な対立</b><span>皮肉や習慣的な反対</span></div></div><div class="ylab bot">規律なし</div><div class="xlabs"><span>対立が少ない</span><span>対立が多い</span></div></div><div class="fig-c">右上が目標：対立を避けず、規律をかける</div></div>
+      <div class="sum"><h3 class="sh">沈黙する取締役会</h3><p>報告を聞いても意味を考えない。データを見てもパターンを指摘しない。表面的な質問だけで、根本の論点に触れない。メンバーは合意したように見えて会議室を出るが、重要な懸念は口にされないまま残る。</p><p>25年以上、取締役会とCEOに助言してきた筆者らは、過去20年の組織の失敗に一貫した型を見る。取締役会は、断固とした行動を促すべき情報を持っていた。それなのに、内部で厳しい議論をしないまま決定が進んだ。</p><p>失敗の主因は、構造でも能力でも情報不足でもなかった。取締役が質問せず、懸念を口にせず、前提を検証しなかったことだ。異を唱えるより、黙るほうが楽だったのである。</p><h3 class="sh">沈黙のコスト</h3><p>記事が引く根拠は次の通り。</p><ul class="blist"><li>上場企業2,844社の研究：ガバナンスが弱いほど、不正や規制上の制裁が大幅に多い</li><li>世界17社のガバナンス失敗の検証：警告が無視され、1.5兆ドル超の時価総額が失われた</li><li>株主の異議に関する研究：厳しく追及される取締役会ほど、監視と説明責任が改善する</li></ul><p>外からの目も厳しくなっている。米国の裁判所は、取締役が危険信号に反応し、異議を記録に残すことを求める。欧州やアジアの規制当局も、取締役会が経営陣の前提を検証した証拠を求めている。</p><p>ジム・コリンズは『ビジョナリー・カンパニー2 飛躍の法則』で、安易な合意は良い決定の敵だと述べた。GMのアルフレッド・スローンは、全員が賛成なら、反対意見が出るまで決定を延ばすべきだと言ったという。</p><p>研究も同じ方向を指す。</p><ul class="blist"><li>エイミー・エドモンドソン：罰を恐れず懸念を言えるチームほど成果が良い</li><li>アーヴィング・ジャニス：集団浅慮が異論を抑え、破局的な誤りを生む</li><li>リチャード・ルブラン：会議室内の振る舞いは、構成や独立性の規則よりも業績をよく予測する</li></ul><h3 class="sh">デカルトの「方法的懐疑」を会議に持ち込む</h3><p>習慣や居心地の良さで信じるのではなく、検証してから信じる。筆者らが「デカルトの声」と呼ぶのは、決定の前に、何が真実か、何が仮定か、何が欠けているかを問う習慣だ。証拠と意見を、確信と証明を分ける。</p><p>具体的な問いは次の通り。</p><ul class="blist"><li>ここで何を真実だと仮定しているか</li><li>別々の報告の下に、どんなパターンができつつあるか</li><li>どんな証拠があれば、今の結論が覆るか</li><li>資料から何が抜けているか</li><li>場が落ち着いているせいで、言いにくくなっていることは何か</li><li>信頼が検証を強めるどころか、弱めていないか</li></ul><p>これは皮肉でも、習慣的な反対でも、演技としての異議でもない。不確かさの中で注意深く考え、明白に見えることが本当に正しいかを問う、落ち着いた声だ。</p><h3 class="sh">緊張を避けず、規律をかける</h3><p>最も健全な取締役会は、緊張が最も少ない会議ではない。緊張を賢く使う会議だ。不一致を恐れず、そこに規律をかける。礼儀正しさを信頼と取り違えない。</p><p>AIの大型案件では特にこれが要る。黙っているのは同意ではなく、きまり悪さや不確かさ、経営陣への過信の表れかもしれない。取締役は、自分が分かっていないことを露呈するのをためらう。</p><h3 class="sh">幹部会議・店長会議では</h3><p>中小企業には形式的な取締役会がないことも多い。だが、オーナーが方針を説明し、幹部や店長が誰も異を唱えない会議は同じ構造だ。オーナーの影響力が強いほど、沈黙は起きやすい。</p><p>たとえば新店の出店を決める会議で、オーナー自身が「この計画は何を仮定しているか」「どんな数字が出たら撤退するか」を最初に問う。問いを会議の手順として置けば、反対意見は個人の反抗ではなく、決まった役割になる。</p><h3 class="sh">限界</h3><p>根拠の多くは、筆者らの助言経験と、ガバナンスの強弱と不正の相関を示す研究だ。この問いの習慣そのものの効果を、実験で測ったわけではない。上場企業の取締役会と、米国などの法的責任が前提の議論である点にも注意が要る。</p></div>
+      <a class="src" href="http://hbr.org/2026/11/a-better-way-to-foster-rigorous-debate-in-the-boardroom" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">5</div>
+      <h2>最強のAIは要らない：目的から逆算する「スモールAI」</h2>
+      <div class="fig"><div class="fig-t">AIの大きさの決め方</div><div class="rel"><div class="hub">最小十分な知能</div><div class="sats"><span class="sat">求める品質</span><span class="sat">速度</span><span class="sat">リスク</span><span class="sat">コスト</span><span class="sat">通信・設備の制約</span><span class="sat">データの制約</span></div></div><div class="fig-c">周りの条件を満たす最小のものを選ぶ</div></div>
+      <div class="sum"><h3 class="sh">「一番強いAI」を買う必要はあるか</h3><p>多くの企業は、最強のモデルや最も広いプラットフォームに引き寄せられる。だが大半の企業が解きたいのは、どんな難問でもない。はっきりした個別の作業だ。</p><ul class="blist"><li>不正取引の検知</li><li>会議の要約</li><li>問い合わせの振り分け</li><li>設備故障の予測</li><li>問題の診断やコード作成</li></ul><p>筆者は問いの置き換えを勧める。「必要な品質・速度・リスク・コストの水準で作業をこなすには、最低限どれだけの知能を買えばよいか」。力のためのAIから、目的のためのAIへの転換だ。</p><h3 class="sh">スモールAIとは何か</h3><p>特定の目的に合わせて、必要と制約から大きさを決めたAIを指す。形はさまざまだ。ルールベースの仕組み、古典的な機械学習、端末で動く小型モデル、APIで呼び出す大型モデルのいずれでもよい。</p><p>小さいことは劣ることではない。用途に特化しているという意味だ。ジョン・ディアの農機はAIカメラで雑草を見分け、一本ずつ薬剤をかける。電波が届かない畑でも、スマホのカメラで作物を識別できるアプリもある。</p><p>ただし、小さければ安いとは限らない。グーグルの洪水予測「Flood Hub」は数百万ドルと10年近くをかけて作られた。過去の洪水データが乏しい地域の約4億6,000万人が対象だ。大型モデルも使うが、明確な利点がある所に絞っている。</p><h3 class="sh">発想の出どころは途上国</h3><p>筆者は、資源の限られた途上国での初期のAI活用を研究してきた。中心は農業と医療で、気候予測、教育、金融、行政の試行も調べた。</p><p>代表例が、サハラ以南アフリカの小規模農家向けのアプリだ。スマホで撮った作物の画像から病害虫を診断し、対処法を示す。常時のネット接続を前提にせず、端末上で動き、用途を絞った。</p><p>筆者の研究チームは、そうしたアプリの一つが、農業に依存する7か国で年60億ドル超の価値を生みうると推計した。スモールAIは、世界銀行の2026年のデジタル・AI実施計画の柱の一つになった。</p><h3 class="sh">制約こそが設計の出発点</h3><p>筆者は、この発想が途上国に限らないと言う。どの企業も、制約の中で動いているからだ。</p><ul class="blist"><li>工場には速度の制約がある</li><li>銀行にはデータの保管場所の制約がある</li><li>コールセンターには1件あたりコストの制約がある</li><li>現場の技術者には通信環境の制約がある</li><li>財務責任者には投資回収の制約がある</li></ul><p>大型モデルは、データ、計算資源、インフラのコストを膨らませる。AIエージェントが損害を出した時、誰が責任を負うかもまだはっきりしない。小型のほうが経済的で、動きも予測しやすい。</p><p>設計の際に問うべきは2つだ。望む成果に「十分」な、最も単純で小さい知能は何か。結果を実質的に良くするための、最小限のデータ・計算・インフラは何か。</p><h3 class="sh">店舗業務に置き換えると</h3><p>たとえば予約の問い合わせを「新規」「変更」「苦情」に振り分けるだけなら、最先端の汎用モデルでなくても足りるかもしれない。逆に、何でもできるAIを契約してから使い道を探すと、費用だけが先に立つ。</p><p>まず作業を一つ決める。その品質・速度・コストの合格ラインを決め、そこから逆算する。これがこの論考の言う順番だ。</p><h3 class="sh">別の見方と限界</h3><p>汎用の大型モデルには、一つの契約で多くの用途をまかなえる利点もある。用途ごとに小さな仕組みを作れば、管理の手間が増えるおそれもある。</p><p>筆者の根拠は主に途上国の事例と推計で、企業での費用対効果を比較したデータは示されていない。記事の後半は取得できていない。</p></div>
+      <a class="src" href="http://hbr.org/2026/11/the-case-for-small-ai" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">6</div>
+      <h2>生成AIが「確認の工程」を消す：完成品風の見本の落とし穴</h2>
+      <div class="fig"><div class="fig-t">圧縮された工程</div><div class="cmp"><div class="col"><div class="ch">AI導入前</div><ul><li>複数のシニアで発想</li><li>デザイナーが案を作る</li><li>練った案で提案</li></ul></div><div class="col"><div class="ch">AI導入後</div><ul><li>一人がAIで完成風の案</li><li>練る前に客が承認</li><li>実現側が後から調整</li></ul></div></div><div class="fig-c">右列では検証の工程が抜けている</div></div>
+      <div class="sum"><h3 class="sh">完成品に見える見本が先に通ってしまう</h3><p>写真家が、クライアント承認済みの広告コンセプト画像を確認している。帽子のつばで顔は影になっているのに、目にはくっきり光が当たっている。熟練した目には、現実には作れない照明だとすぐ分かる。</p><p>画像はシニアクリエイターが生成AIで作ったもので、クライアントは大いに気に入っていた。制作チームは、現実に再現できないものをカメラと役者で再現するよう求められることになった。</p><h3 class="sh">問題が逆転した</h3><p>何十年もの間、クリエイティブの課題は、ラフスケッチから完成形を想像するようクライアントを説得することだった。生成AIはこれを逆転させた。</p><p>いまはAIを手にした一人がほぼ単独で作った案が、完成品の見た目で提案に持ち込まれる。実現に責任を負う専門家たちが練る前に、だ。筆者らはこれを「プロセスの圧縮」と呼ぶ。</p><h3 class="sh">どう調べたか</h3><ul class="blist"><li>対象：オランダ最大級のメディア企業RTLオランダの広告部門</li><li>期間：2024年3月から2025年3月までの1年間</li><li>方法：番組広告を作るチームの仕事の観察と聞き取り</li><li>比較：生成AI導入前の提案資料を集め、以前のやり方と比べてもらった</li></ul><p>同社のクリエイターは、2023年中頃から画像生成AIのミッドジャーニーを日常的に使っていた。社内ガイドラインで、使えるツールや、承認・著作権・検証の要件も決まっていた。</p><p>導入前は、2人以上のシニアが一緒に発想し、デザイナーに指示していた。デザイナーが有力な案のデザインを複数作り、それを使ってクライアントに提案する流れだった。</p><h3 class="sh">何が起きるか</h3><p>要旨によれば、圧縮は下流の工程で非現実的な期待、手戻り、多大なすり合わせ作業を生む。しかも多くの企業は、自社のプロセスが変わったこと自体に気づいていない。</p><p>筆者らは、これが広告に限らないと述べる。製品チームの見本、コンサルタントの提案書、建築家の図、Webサイトのデモにも当てはまる。処方箋は、AIで省かれた工程を特定し、制作の流れを組み直すことだ。</p><h3 class="sh">身近な場面では</h3><p>たとえば店舗の改装イメージやチラシを、AIで作った完成画像で先に決めてしまう場合だ。施工業者や印刷担当が見る前に決まると、実現できない部分の調整が後から全部降ってくる。見た目の完成度が高いほど、誰も確認していない工程が隠れている。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14884" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">7</div>
+      <h2>AIで手作りした業務ツールを「使える道具」にする3原則</h2>
+      <div class="fig"><div class="fig-t">試作を道具にする</div><div class="flow"><div class="step"><b>死角を潰す</b><span>技術者が構造とコストを見る</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>つなぐ先を絞る</b><span>連携ごとに価値と複雑さを比較</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>範囲を守る</b><span>対象の利用者を先に決める</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>作るか買うか</b><span>違いが出る所だけ自作する</span></div></div><div class="fig-c">左から順に、壊れにくい道具にしていく</div></div>
+      <div class="sum"><h3 class="sh">試作はできた、でも使える道具になるか</h3><p>生成AIを使えば、業務の専門家が自分で動くソフトを作れる。人が意図を伝え、AIが構造を決める。開発は速くなり、技術の知識も少なくて済む。IMDの筆者らは、ここに死角があると指摘する。</p><p>作ったチーム自身が、道具がどう組み立てられているかを知らない。本番で動かすといくらかかるか、どんな保守が要るかも分からない。経営者も同じ死角を持つ。AIなら簡単に作れるという期待から、チームが出せる以上を求めてしまう。</p><h3 class="sh">3つの落とし穴と予防策</h3><p>記事が示す原則は3つだ。</p><ul class="blist"><li>死角に気をつける</li><li>つなぐ先を少なくする</li><li>対象範囲を広げすぎない</li></ul><p>1つ目の予防策は、早い段階でソフトウェア技術者を巻き込むことだ。必要な仕組みの本当の複雑さを見積もり、構造を理解できる程度に関わってもらう。本番に乗せる前に、規模を広げた時の実際のコストを評価してもらう。</p><p>2つ目。新しい道具と社内の他の部分とのつながりは、一つひとつが義務になる。データの受け渡し、他システムとの連携、道具に依存する後工程。道具を変えると、それらが壊れる。</p><p>つながりが多いほど、直す・取り替える・廃止するのが高くつく。正しい数はない。つなぐ先を一つ増やす価値が、増える複雑さを上回るかで判断する。</p><p>3つ目。試作がうまくいくと、他のチーム、他の地域、他の用途へと広げたくなる。だが広げると新しい機能が要る。それを作るのは、最初の開発に関わらず、設計図も見ていない人だ。</p><p>不具合が出ても、新しいチームは原因が分からず直せない。道具はやがて使われなくなる。予防策は、試作が成功する前に「誰の、どの必要を満たすか」を決め、その線を守ることだ。</p><h3 class="sh">作るか、買うか</h3><p>これは社内開発を否定する話ではない。社内の力を、最も価値を生む所に使えという話だ。</p><ul class="blist"><li>自社が他と違う部分は自分で作る</li><li>用途の狭い社内向けの道具は自分で作る</li><li>必要なものの試作は自分で作る</li><li>専門家が毎日向き合っている問題は、専門企業と組む</li></ul><p>専門のAIスタートアップは、一つの問題に何年も、数十から数百の顧客とともに取り組む。ある顧客で解いた例外が、他のすべての顧客の製品を良くする。この学習の積み重ねは簡単には真似できない。</p><h3 class="sh">現場ではこう起きる</h3><p>たとえば本部の担当者が、各店の売上日報をAIで自動集計する道具を作ったとする。最初の数店でうまくいくと、「全店で」「在庫も」「シフトも」と要望が膨らむ。</p><p>作った本人しか中身を知らないまま連携先が増えると、その担当者が休んだ日に止まって誰も直せない。記事に従えば、まず対象の店舗と用途を決めて線を引く。連携を一つ足すたびに、その価値と壊れやすさを比べる。</p><h3 class="sh">限界</h3><p>短い実務ガイドで、データや事例による検証は示されていない。どこまで広げると破綻するかも「正解の数はない」とされ、判断は読者に委ねられている。</p><p>社内に技術者がいない小さな会社では、1つ目の予防策を外部の専門家への相談で代える必要がある。</p></div>
+      <a class="src" href="https://www.imd.org/ibyimd/brain-circuits/how-to-turn-vibe-coded-protocols-into-tools-you-can-use/" target="_blank" rel="noopener">IMD ↗</a>
+    </article>
+  </div>
+  
+  <footer>
+    コンサルティングファーム・ビジネススクール・調査機関の19ソースから、
+    直近7日の公開分を収集し日本語に要約したもの。判断の前に各出典を確認してください。
+  </footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
