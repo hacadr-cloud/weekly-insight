@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週のインサイト 2026-11-25</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+  }
+  :root[data-theme="dark"]{
+    --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+    --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+  }
+  /* Phone-first. Body text sits at 16px (never below -- iOS zooms on focus under 16px and
+     small type is the main complaint on a handset), the column is capped just above a
+     comfortable measure, and side padding stays generous so text never touches the edge. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;
+    padding:1.5rem 1.15rem 4rem;min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.5rem}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);
+    text-transform:uppercase;margin:0 0 .5rem}
+  h1{font-size:1.4rem;font-weight:700;letter-spacing:-.01em;line-height:1.45;
+    margin:0;text-wrap:balance}
+  .lede{font-size:1rem;color:var(--muted);margin:1.1rem 0 0;line-height:1.95}
+  .picks{display:flex;flex-direction:column;gap:1.15rem}
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.2rem 1.1rem;position:relative}
+  .n{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:.35rem}
+  .pick h2{font-size:1.12rem;font-weight:700;line-height:1.6;margin:0 0 .7rem;
+    letter-spacing:-.005em;text-wrap:balance}
+  /* No justify: on a narrow screen it opens rivers of white space between Japanese runs. */
+  .sum{font-size:1rem;color:var(--ink)}
+  .sum p{margin:0 0 .95rem}
+  .sum p:last-child{margin-bottom:0}
+  .sum .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;
+    flex-direction:column;gap:.5rem}
+  /* 本文中の小見出し: 長い解説を拾い読みできるようにする */
+  .sum .sh{font-size:.94rem;font-weight:700;color:var(--ink);margin:1.5rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sum .sh:first-child{margin-top:0}
+  .sum .blist li{position:relative;padding-left:1.1rem;line-height:1.85}
+  .sum .blist li::before{content:"";position:absolute;left:.2rem;top:.75em;
+    width:.32rem;height:.32rem;border-radius:50%;background:var(--accent)}
+  /* 図解の崩れ防止: 長い語も枠内で折り返し、幅が足りなければ横スクロールさせる */
+  .fig *{overflow-wrap:anywhere;word-break:normal;min-width:0}
+  /* 図解: CSS で組む（SVGだと縮小して読めなくなる）。縦積みなので幅の狭い画面でも崩れない */
+  .fig{margin:.9rem 0 1rem;padding:.9rem .85rem;border:1px solid var(--line);
+    border-radius:12px;background:var(--ground)}
+  .fig-t{font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--accent);
+    margin-bottom:.7rem}
+  .fig-c{font-size:.78rem;color:var(--muted);margin-top:.7rem;line-height:1.7}
+  .flow{display:flex;flex-direction:column;align-items:stretch;gap:.3rem}
+  .flow .step{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .7rem;text-align:center}
+  .flow .step b{display:block;font-size:.9rem;font-weight:700}
+  .flow .step span{display:block;font-size:.78rem;color:var(--muted);margin-top:.15rem;
+    line-height:1.6}
+  .flow .arr{text-align:center;color:var(--accent);font-size:.9rem;line-height:1}
+  /* 2x2 マトリクス: 経営フレームの定番。軸ラベルを外側に置いて象限を読ませる */
+  .mtx{display:flex;flex-direction:column;gap:.3rem}
+  .mtx .ylab{font-size:.72rem;color:var(--muted);text-align:center}
+  .mtx .grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+  .mtx .mcell{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .6rem;min-height:3.6rem;display:flex;flex-direction:column;
+    justify-content:center}
+  .mtx .mcell.empty{background:transparent;border-style:dashed;opacity:.5}
+  .mtx .mcell b{font-size:.86rem;font-weight:700;line-height:1.5}
+  .mtx .mcell span{font-size:.76rem;color:var(--muted);margin-top:.2rem;line-height:1.55}
+  .mtx .xlabs{display:flex;justify-content:space-between;font-size:.72rem;
+    color:var(--muted);padding:0 .2rem}
+  /* 横棒: 研究の効果量・前後差を数字で見せる */
+  .bars{display:flex;flex-direction:column;gap:.5rem}
+  .brow{display:flex;flex-direction:column;gap:.2rem}
+  .blab{font-size:.84rem;font-weight:600}
+  .blab .bnote{font-weight:400;color:var(--muted);font-size:.76rem;margin-left:.4rem}
+  /* grid: the bar track takes the leftover width and the number never wraps under it.
+     A percentage width inside a flex row was being resolved against the wrong box, which is
+     what made the bars overflow on a phone. */
+  .btrack{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.55rem;
+    align-items:center}
+  .bwrap{background:var(--line);border-radius:5px;height:1.35rem;overflow:hidden;width:100%}
+  .bbar{height:100%;background:var(--accent);border-radius:5px;opacity:.9}
+  .bval{font-size:.82rem;font-weight:700;color:var(--accent);
+    font-variant-numeric:tabular-nums}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+  .cmp .col{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .65rem}
+  .cmp .ch{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;
+    padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  .cmp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+  .cmp li{font-size:.86rem;line-height:1.6;padding-left:.75rem;position:relative}
+  .cmp li::before{content:"・";position:absolute;left:0;color:var(--faint)}
+  .rel{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+  .rel .hub{background:var(--accent);color:var(--card);border-radius:999px;
+    padding:.5rem 1.1rem;font-size:.9rem;font-weight:700}
+  .rel .sats{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+  .rel .sat{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:.35rem .75rem;font-size:.84rem}
+  @media (max-width:380px){ .cmp{grid-template-columns:1fr} }
+  /* Tap target: a bare inline link is hard to hit on a phone, so give it real height. */
+  .src{display:inline-block;margin-top:1rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  /* 今週の論文: 定義リストで「問い／検証／結果／含意／留意」を固定の型に見せる */
+  .papers{margin-top:2.2rem}
+  .sec{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:0 0 .9rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.1rem 1.05rem;margin-bottom:1rem}
+  .paper h3{font-size:1.02rem;font-weight:700;line-height:1.6;margin:0 0 .3rem;
+    text-wrap:balance}
+  .paper .auth{font-size:.78rem;color:var(--faint);margin-bottom:.75rem}
+  .paper dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);
+    gap:.5rem .8rem;align-items:start}
+  .paper dt{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.08em;
+    padding-top:.15rem;white-space:nowrap}
+  .paper dd{margin:0;font-size:.9rem;line-height:1.8;text-align:justify}
+  .paper .finds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+    gap:.35rem}
+  .paper .finds li{position:relative;padding-left:1rem;line-height:1.75}
+  .paper .finds li::before{content:"";position:absolute;left:.2rem;top:.72em;width:.3rem;
+    height:.3rem;border-radius:50%;background:var(--accent)}
+  @media (max-width:420px){ .paper dl{grid-template-columns:1fr;gap:.15rem .8rem}
+    .paper dt{margin-top:.5rem} }
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <header>
+    <p class="eyebrow">Weekly Insight</p>
+    <h1>今週のインサイト <span style="color:var(--faint);font-weight:500">2026-11-25</span></h1>
+    <p class="lede">今週の論考を通して読むと、「何を足すか」より「何を外すか、何で歯止めをかけるか」が共通の軸になっています。戦略を実行するなら、優先事項を増やす前に、やめる仕事を決める。AIを活かすなら、道具を足す前に業務の流れそのものを組み替える。創業者の暴走を防ぐなら、本人の善意に頼らず、ノーと言える右腕を仕組みとして置く。不祥事の代償は罰金より人材の流出として表れることも、大規模なデータで示されました。AIをめぐる議論は、「入れるかどうか」から「入れたのに成果が出ないのはなぜか」へ移っています。投資と成果の開きを示す調査が並んだのが、以前との違いです。読む順は、まず「やめることを決める」で考え方の土台を作ってください。次に「業務の再設計」と「右腕」の2本へ進み、現場の工夫や売場の心理に関心があれば、創造性と購買心理の2本を最後にどうぞ。今週は来年も役に立つ論考に絞り、6本を選びました。</p>
+    <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/weekly-insight/2026-11-25.html" data-title="週次インサイト 2026-11-25" data-kind="insight" data-date="2026-11-25" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  </header>
+  <div class="picks">
+    <article class="pick">
+      <div class="n">1</div>
+      <h2>新戦略で「やめること」を決める——引き算の4つの規律</h2>
+      <div class="fig"><div class="fig-t">足し算と引き算</div><div class="cmp"><div class="col"><div class="ch">よくある組織</div><ul><li>重点事項を足す</li><li>既存業務は温存</li><li>忙しさを前進と錯覚</li><li>止める責任者がいない</li></ul></div><div class="col"><div class="ch">論考の処方</div><ul><li>実際の仕事量を可視化</li><li>イエスの裏のノーを決める</li><li>仕組みから実際に外す</li><li>足す順番を問う</li></ul></div></div><div class="fig-c">右の列は「足す前に空ける」ための手順</div></div>
+      <div class="sum"><h3 class="sh">優先順位が明確でも戦略が動かない</h3><p>多くの経営陣は、優先順位がないから失敗するのではありません。優先順位を足すだけで、それをこなす手の空きを作らないから失敗します。HBRのこの論考は、そう指摘しています。</p><p>例に出てくるのは、あるライフサイエンス企業の経営チームです。取締役会から変革を急ぐよう求められ、4つの重点事項を決めました。全員が合意し、すべての経営会議で取り上げました。</p><p>ところが6か月後、ほとんど何も変わっていませんでした。戦略の中身が悪かったのではありません。今ある仕事の上に、戦略をそのまま積み上げたのが原因でした。</p><ul class="blist"><li>大型の施策を一つも止めなかった</li><li>報告の義務はそのまま</li><li>古いプロジェクトも残った</li><li>既存の会議も予定表に残った</li><li>そこへAI関連の新しい仕事が上乗せされた</li></ul><h3 class="sh">組織はなぜ足し算しかしないのか</h3><p>著者は、世界の数百人のリーダーやチームと仕事をする中で、この問題を何度も見てきたと言います。組織は製品、会議、報告、ツール、手続きを足すのは得意です。しかし、仕事を減らす仕組みはほとんど持っていません。</p><p>原因として挙げられているのは次の点です。</p><ul class="blist"><li>人は問題を解くとき、引いたほうが価値がある場面でも足そうとする（研究で示された傾向）。組織はそれを増幅する</li><li>新しい施策には推進者がつき、既存の業務には関係者が積み上がる。仕事を減らす責任者はほぼいない</li><li>何でも「最重要」と扱うので、忙しさが前進の代わりになる</li><li>上層部には現場に積もった仕事の総量が見えない。見えた時にはもう溢れている</li></ul><p>止めることは失敗を認めるように感じられ、政治的な抵抗も受けます。ガートナーの調査では、人事責任者の67％が「社員に求められる生産性が上がっている」と答えています。少ない人数で多くを担う今、この問題は放置できません。</p><h3 class="sh">引き算を組織の能力にする</h3><p>著者によれば、引き算とは「ノーと言う回数を増やすこと」ではありません。仕事の見え方、選び方、人手の配り直し、集中の続け方に組み込まれた能力です。その能力は、可視化、トレードオフ、除去、リズムの4つの規律でできています。</p><p>1つ目の可視化では、戦略資料に載っている仕事ではなく、実際の仕事量を見ます。使う問いは次の3つです。</p><ul class="blist"><li>今月時間を使っているのに、重点事項に入っていない仕事は何か</li><li>「昔からあるから」続いている会議・報告・承認はどれか</li><li>調整の手間が一番大きく、前進が一番小さいのはどこか</li></ul><p>2つ目のトレードオフでは、見えた仕事について決断を下します。「これにイエスと言うなら何にノーと言うか」「来週までに人手の20％を空けるなら何を止めるか」を問います。</p><h3 class="sh">「何を止めるか」ではなく「何から足すか」</h3><p>7つの施策をめぐって議論が止まった経営チームの話が出てきます。どの施策にも推進者がいて、どの主張ももっともでした。「何を止めるか」と聞くと、全員が守りに入りました。</p><p>そこで著者は問いを変えました。「白紙から始めて、最初に一つだけ足すならどれか」。答えはすぐに出ました。続けて2番目、3番目を聞いていくと、90分で3つに絞れ、残りは保留になりました。足し算の問いを使って、引き算の決断を引き出したわけです。</p><p>3つ目の除去では、「形だけの引き算」に注意します。保留にしたのに会議に人が集まり続ける。優先度を下げた報告を、現場がまだ作り続けている。そういう状態です（取得できた本文はここで途切れており、4つ目のリズムの中身は読めていません）。</p><h3 class="sh">店舗経営に置き換えると</h3><p>新しい重点施策を始めても、日報、定例会議、本部への報告がそのまま残っていれば、店長の時間は増えません。論考の問いは、そのまま店長会議で使えます。「今月時間を取られているのに、重点施策に入っていない仕事は何か」と聞けばよいのです。</p><p>一方で、止めた仕事が実は品質や安全を支えていた、ということもありえます。保留にした仕事の影響を確かめずに消すのは危険です。また、この論考は著者のコンサルティング経験から組み立てた枠組みです。実験や大規模なデータで効果を確かめたものではありません。</p></div>
+      <a class="src" href="http://hbr.org/2026/11/what-will-you-stop-doing-under-your-new-strategy" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">2</div>
+      <h2>不祥事の本当の代償は罰金より人材流出——735社の分析</h2>
+      <div class="fig"><div class="fig-t">離職を招く違反</div><div class="cmp"><div class="col"><div class="ch">一度の過失と見られる</div><ul><li>一拠点に限られる</li><li>前回から間隔が長い</li><li>過去にもあった種類</li></ul></div><div class="col"><div class="ch">体質と見られる</div><ul><li>広い範囲に及ぶ</li><li>短い間隔で続く</li><li>会社として新しい種類</li></ul></div></div><div class="fig-c">右の列に当たるほど人材流出が大きくなる</div></div>
+      <div class="sum"><h3 class="sh">罰金を払えば終わり、ではない</h3><p>不正が発覚すると、多くの企業は罰金のことばかり考えます。財務は影響額を試算し、法務は控訴を検討し、広報は声明を書きます。やがて株価は戻り、組織は前に進み、社員もついてくる。それが暗黙の前提でした。</p><p>研究者たちは、この前提が誤りだと言います。当局が会社の行為を公に不当と認め、金銭的な制裁を科すと、社員の一部は自分に問い始めます。</p><ul class="blist"><li>ここで働き続けることは、自分にとって何を意味するのか</li><li>履歴書にこの社名があったら、面接でどう見られるか</li><li>友人や家族にどう思われるか</li></ul><p>その答えが居心地の悪いものなら、転職活動が始まります。ところが多くの企業は、この退職の波を予測も測定もしていません。不正との因果関係も確かめていません。</p><h3 class="sh">どう調べたか</h3><p>研究はアカデミー・オブ・マネジメント・ジャーナル誌に載ったものです。リンクトインにある数百万件の転職記録、法令違反の記録、財務データを組み合わせました。対象は米国の大手上場企業735社で、8年間を追跡しています。</p><p>対象とした違反は、社員、顧客、地域社会、環境など、株主以外の人に害を与えたとして制裁を受けた行為です。環境汚染、労働者の権利侵害、製品安全の不備、消費者詐欺、金融不正などが含まれます。</p><p>違反の重さは「罰金の総額÷年間売上高」で測りました。同じ1億ドルの罰金でも、年商20億ドルの会社と2000億ドルの会社では、社員の受け止め方がまったく違うからです。</p><h3 class="sh">分かったこと</h3><ul class="blist"><li>罰金が年間売上高の5％に当たる場合、自主退職は3.93％増える</li><li>中央値の企業（売上高49億ドル、社員1万3000人）なら、通常より約55人多く辞める計算</li><li>辞める人は役職、学歴、所得、地域を問わず広がり、幹部に限らない</li><li>補充コストを年収の100％と置いた試算でも大きいが、知識の喪失やチームの混乱は含まない控えめな数字</li></ul><p>さらに、辞めやすいのは社外にツテがあり、どこでも通用するスキルを持つ、市場価値の高い人です。違反が公になるたびに採用も難しくなり、費用も期間もかさみます。</p><h3 class="sh">社員は「たまたまか、体質か」を見ている</h3><p>すべての違反が同じだけ人を辞めさせるわけではありません。社員が見極めようとしているのは、「一度の過失」なのか「この会社の体質」なのか、という点です。その判断を左右する違反の性質が3つ見つかりました。</p><ul class="blist"><li>地理的な広がり（一拠点か、広範囲か）</li><li>前回の同じような違反からの間隔（久しぶりか、続いているか）</li><li>新しさ（会社の過去にない種類か）</li></ul><p>単発で、一か所に限られ、従来型の問題なら、まだ対処できます。広い範囲で、間を置かず、新しい種類の違反が続くなら、法的にも人事的にも緊急事態だ、と著者らは言います。</p><h3 class="sh">中小企業の場面に置き換えると</h3><p>対象は米国の大企業ですが、理屈は身近です。たとえば労働関係の是正指導を受けたとき、社員は「うちの会社はそういうところだ」と受け取るかもしれません。複数の拠点で似た指摘が続けば、なおさらです。その後の退職は、人事の数字では「普通の離職」に見えてしまいます。</p><p>著者らは、コンプライアンスを人材戦略として捉え直すよう求めています。内部統制や予防への投資の効果を測るときは、避けられた罰金だけでなく、防げた退職のコストも数えるべきだというのです。</p><h3 class="sh">限界</h3><p>この研究が扱ったのは、当局が公に制裁した事案だけです。表に出ない不正や、取引先からの信用の失い方は測っていません。リンクトインのデータは事務・専門職に偏りやすく、店舗スタッフの動きがどこまで映っているかは分かりません。上場企業の結果が、社員数十人の会社にそのまま当てはまるとも限りません。</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14912" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">3</div>
+      <h2>創業者に「ノー」と言える右腕がいる会社は不正が少ない</h2>
+      <div class="fig"><div class="fig-t">不正件数の比較</div><div class="bars"><div class="brow"><div class="blab">雇われCEOの会社<span class="bnote">基準</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:50.0%"></div></div><span class="bval">1倍（相対）</span></div></div><div class="brow"><div class="blab">創業者CEOの会社<span class="bnote">約2倍</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">2倍（相対）</span></div></div></div><div class="fig-c">創業者企業は不正が約2倍。ナンバー2がいると大きく減る</div></div>
+      <div class="sum"><h3 class="sh">創業者への信頼には落とし穴がある</h3><p>取締役会や投資家は、創業者に雇われ経営者より大きな裁量を与えがちです。創業者は会社を自分の分身のように考え、平均すると業績も良い。だから任せる、というわけです。</p><p>この論考は、その強い思い入れが裏目に出る面を指摘します。会社のためなら、怪しい行動まで正当化しやすくなるのです。起業家21人と親21人の脳を調べた研究では、自分の事業を思い浮かべた起業家の脳が、子を思う親の脳と似た動きを示しました。親が子を守るために極端な行動に出るように、創業者も会社を守るために一線を越えることがある、という見立てです。</p><h3 class="sh">どう調べたか</h3><p>著者らはジャーナル・オブ・アプライド・サイコロジー誌に載った研究で、2種類のデータを使いました。</p><ul class="blist"><li>1つ目：S&amp;P1500に入る504社を、2008年から2020年まで追跡。不正の件数は、15万を超える公開情報源（新聞、SNS、政府資料など）から企業の不祥事報道を拾うデータベースで数えた</li><li>2つ目：スタートアップ創業者に、時期を3回に分けて行った調査</li></ul><h3 class="sh">分かったこと</h3><ul class="blist"><li>創業者が率いる会社は、そうでない会社に比べて不正の件数がおよそ2倍だった</li><li>創業期に身につけた「明日潰れるかもしれない」という生存の感覚は、会社が安定した後も残る</li><li>創業者が率いる会社では、COOや社長などのナンバー2がいると不正が大幅に少なかった</li><li>創業者以外が率いる会社では、ナンバー2の有無に意味のある差はなかった</li></ul><p>エヌビディアのジェンスン・フアン氏は、数十年にわたり会社を「倒産まで30日」と表現してきました。巨大企業になった今もその感覚は変わらないと語っています。研究が描く心理の、分かりやすい例だと著者らは見ています。</p><h3 class="sh">なぜ右腕が効くのか</h3><p>理由は2つです。1つ目は、有能な部下に判断を説明しなければならないと、創業者が自分の考えを丁寧に見直すことです。相手が創業者ほど会社に入れ込んでいなければ、なおさら効きます。説明責任についての長年の研究とも合っています。</p><p>2つ目は、ナンバー2がふだんの業務を回していることです。創業者の指示はいったんナンバー2を通るので、現場に届く前に疑問を挟んだり、修正したりできます。</p><p>エヌビディアは逆の形でした。直属の部下は最大で60人いて、ナンバー2も後継者の計画もありませんでした。取締役会は在任年数の合計が161年に達し、コンプライアンス責任者も議長もいませんでした。仲介役がほぼおらず、創業者に責任を問える立場の人が社内にほとんどいなかったのです。</p><h3 class="sh">自社に当てはめる問い</h3><p>著者らが勧める確認は単純です。「創業者に反対して、それでもクビにならない社内の人は誰か」と問い、名前を挙げられるかどうかです。答えが「いない」や「50人の幹部がそれぞれ数分ずつ」なら、会社は創業者一人の判断にほぼ全面的に頼っています。</p><p>ただし、右腕は創業者から独立していなければ意味がありません。セラノスにはCOOがいましたが、創業者と隠れた恋愛関係にあり、2人とも後に詐欺関連の罪で有罪になりました。長年の友人や、創業者のおかげで今の地位にいる親族では、歯止めになりにくいのです。オーナー経営の中小企業なら、店舗や事業を任せている番頭役が、本当に反対意見を言える立場にあるかが問われます。</p><h3 class="sh">別の見方と限界</h3><p>フラットな組織にも本当の利点はあると、著者らも認めています。スピードや直接の対話が強みになる場面はあります。また、データが示すのは関連であって、ナンバー2を置けば不正が減ると証明したわけではありません。創業者の会社は報道されやすく、そのぶん件数が多く出ている可能性もあります。対象は米国の大手上場企業です。</p></div>
+      <a class="src" href="http://hbr.org/2026/11/who-can-say-no-to-the-founder-a-strong-second-in-command" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">4</div>
+      <h2>AI導入は自動化より先に業務の流れの再設計から</h2>
+      <div class="fig"><div class="fig-t">再設計の3つの決定</div><div class="flow"><div class="step"><b>何を変えるか</b><span>作業でなく流れ全体を見る</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>人に残す権限</b><span>引用・数値・出典は人が確認</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>AIが誤る時</b><span>不確かな時の手順を決める</span></div></div><div class="fig-c">左から順に決め、最後にAIを流れへ組み込む</div></div>
+      <div class="sum"><h3 class="sh">投資は倍増、でも成果は出ていない</h3><p>企業のAI投資は急増しています。しかし、その見返りははっきりしません。この論考は、成果が出ない原因を「既存の業務の流れを見直さないままAIを入れていること」だとしています。</p><p>挙げられている数字は次のとおりです。</p><ul class="blist"><li>BCGの2026年1月の調査（16市場のCEO640人）：AI支出は売上高の0.8％から約1.7％へ、ほぼ倍増する見通し</li><li>PwCの2026年の調査：売上とコストの両方でAIの恩恵を感じているCEOは12％だけ</li><li>マッキンゼーの2026年4月の分析：10社中8社近くが少なくとも一部門で生成AIを使っているのに、60％の会社は全社の利益への効果を見出せていない</li></ul><h3 class="sh">30年前と同じ失敗</h3><p>期待と見返りのずれは、今に始まった話ではありません。1990年、マイケル・ハマーはHBRで、企業がITを活かせていないと警告しました。ITに合わせて業務を組み替えず、古い業務にそのまま当てはめているからだ、という指摘です。</p><p>最近のHBR論文は、生成AI時代に生まれたスタートアップが、既存企業よりはるかに少ない資金と時間で市場に入っていると予測しています。その論文が既存企業に示した処方箋は、「自動化する前に再設計せよ」でした。</p><p>筆者らはこの助言を正しいと認めたうえで、難しいのは実行の仕方だと言います。個々の作業ではなく、仕事の流れ全体を再設計する。その際にマネジャーが決めるべきことが3つあります。</p><ul class="blist"><li>何を変えるか</li><li>何を人間の権限として残すか</li><li>AIの答えが不確かなとき、または間違っているときにどうするか</li></ul><p>筆者らは3年かけて、数十社と数百人の幹部とともにこの枠組みを作り、磨いてきました。参加者には、自社で実践して結果を記録してもらっています。</p><h3 class="sh">デロイトの返金事件が示すこと</h3><p>デロイト・オーストラリアは2025年、豪州政府の省庁向けに作った報告書で、存在しない論文や架空の判決の引用が見つかりました。代金の一部を返すことにも同意しています。修正版によれば、最初の報告書は生成AIを使って作られていました。</p><p>筆者らの教訓は、「専門サービスは生成AIを使うな」ではありません。責任の重い仕事に、十分な点検の仕組みを作らないままAIを組み込んだのが問題だった、というものです。</p><p>正式な報告書は、ただの作文ではありません。証拠を一つずつつないで出来上がる成果物です。大事なのは早く仕上げることではなく、確かめられる情報源に支えられた知見を出すことです。何を成果とするかがはっきりすれば、業務で求められることも変わります。</p><p>AIで下書きや要約、ミスのチェックをするのは構いません。ただ、判決の引用、データ、出典は、最終版にする前に人が確かめなければなりません。</p><h3 class="sh">現場に置き換えると</h3><p>たとえば顧客向けの説明資料をAIで作るなら、文章のたたき台はAIに任せられます。料金や契約条件など、間違えると問題になる部分は、確認する人と手順を流れの中に組み込んでおく。これが「人間の権限として残すもの」を決めるということです。</p><p>この考え方に従えば、AIで作業が速くなること自体は目的になりません。何を成果とし、どこで人が責任を持つかを先に決めることになります。</p><h3 class="sh">限界</h3><p>取得できたのは論考の前半だけで、3つの決定それぞれの具体的な手順は読めていません。また、枠組みは筆者らが企業と一緒に作ってきたもので、効果を比べた実験の結果は示されていません。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14885" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">5</div>
+      <h2>「自分は創造的でない」は物差しの間違い——5つの問い</h2>
+      <div class="fig"><div class="fig-t">創造性の4つの型</div><div class="mtx"><div class="ylab top">大胆な一歩</div><div class="grid"><div class="mcell"><b>統合</b><span>既存の要素を新たに結ぶ</span></div><div class="mcell"><b>白紙の発明</b><span>まれで、唯一の形ではない</span></div><div class="mcell"><b>日々の改善</b><span>週1時間を生む工夫</span></div><div class="mcell"><b>見せ方の転換</b><span>関係者が乗れる組み替え</span></div></div><div class="ylab bot">小さな一歩</div><div class="xlabs"><span>今あるものを磨く</span><span>違うやり方を試す</span></div></div><div class="fig-c">下半分にも創造性がある。実際の創造の大半はここにある</div></div>
+      <div class="sum"><h3 class="sh">創造性は「白紙の天才」だけではない</h3><p>世界経済フォーラムの調査では、創造的思考は企業が求めるスキルの4位に入っています。「もっと創造的に」という言葉が、多くのリーダーの課題に挙がるのも当然です。</p><p>ただ、創造性といえば、白紙に向かう天才を思い浮かべがちです。IMDの論考は、それは一つの形にすぎないと言います。心理学者マイケル・キルトンによれば、人には2つの好みがあります。</p><ul class="blist"><li>物事を「違うやり方で」やりたい人</li><li>今あるものを「より良く」磨き、つなぎ合わせたい人</li></ul><p>どちらも創造的です。新しいアイデアを出す力だけで自分を測っているなら、他人の物差しで自分に点をつけているのかもしれません。</p><h3 class="sh">創造の大半は小さな一歩</h3><p>規模の問題もあります。ロバート・スターンバーグらによれば、大胆な新しい一歩はまれです。創造的な行動の多くは、アイデアを一歩先へ押し進める小さな後押しです。ニュートンでさえ「遠くまで見えたのは巨人の肩に乗っていたからだ」と言っています。</p><p>論考が挙げる「小さな創造」の例は次のようなものです。</p><ul class="blist"><li>渋っている関係者が乗れるように、戦略の見せ方を組み替える</li><li>チームに週1時間を取り戻させる工夫</li></ul><p>テレサ・アマビールは、ビジネスでの創造性を「問題と解決にどう向き合うか、既存のアイデアを新しい組み合わせにする力」と定義しています。スターンバーグらは、創造的な貢献を8種類に分けました。そこには再定義、前進的な改良、方向転換、統合などが含まれます。普段は独創的とは思わないものも、分野を前に進める立派な創造だというのです。</p><h3 class="sh">自分の創造性を見つける5つの問い</h3><ul class="blist"><li>スタイル：今あるものを改良する時と、ゼロから始める時、どちらで元気が出るか</li><li>必要：なぜ今、どこで創造性が要るのか（新しい手順か、行き詰まった交渉か）。場所を名指しすると範囲が絞れる</li><li>相手：考えた結果を誰が使い、その人にとって何が変わるか。最初に納得してもらう必要があるのは誰か</li><li>肩を借りる相手：自分の分野で創造的だと思う同業者は誰か。偉人ではなく身近な人を選ぶ。その人が実際にしたことは何か</li><li>環境：どんな場所や会話でアイデアが湧くか。最後に良いアイデアが浮かんだ時、どこにいたか</li></ul><p>4つ目の問いには、こんな補足があります。尊敬する人の仕事を見直すと、革命よりも気の利いた調整のほうが多いことに気づくだろう、というものです。</p><h3 class="sh">現場の場面で考える</h3><p>美容室なら、受付からシャンプー台への動線の小さな見直しも、この論考でいう創造性です。携帯販売の店頭で、説明の順番を変えて待ち時間を縮める工夫も同じです。スタッフが「自分は発想力がない」と感じているなら、改良型の創造性を評価の対象として見せることに意味があります。</p><p>著者は、まず今週、失敗しても困らない小さな問題で試すよう勧めています。そして、最近行った小さな改善のうち、創造的だと思っていなかったものは何かを振り返る。物差しを替えれば、創造的であることは自然な次の一歩になる、というのが結論です。</p><h3 class="sh">限界</h3><p>この論考はエグゼクティブコーチによる実践ガイドです。新しい実験やデータを示したものではなく、既存の心理学の理論を職場向けに組み直したものです。小さな改良の積み重ねだけでは、事業の大きな転換が必要な場面に足りないこともあります。</p></div>
+      <a class="src" href="https://www.imd.org/ibyimd/brain-circuits/think-you-lack-a-creative-side-think-again/" target="_blank" rel="noopener">IMD ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">6</div>
+      <h2>客は自分で選んでいない？脳の省エネを突く販売の心理</h2>
+      <div class="fig"><div class="fig-t">影響が生まれる流れ</div><div class="flow"><div class="step"><b>処理能力に限界</b><span>脳は常に全力で動けない</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>近道で判断</b><span>思い込みで力を節約</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>注意が下がる</b><span>影響を受けやすくなる</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>売場の設計</b><span>配置・音楽・照明・言葉</span></div></div><div class="fig-c">右へ進むほど売り手の設計が効きやすくなる</div></div>
+      <div class="sum"><h3 class="sh">自由に選んでいるという錯覚</h3><p>HBRのポッドキャストで、ダラム大学のマーケティング研究者アーロン・アトキンソン=トール氏が、購買の心理について話しています。著書は『Influenced: The Science of Why We Buy』です。</p><p>氏はまず、「完全に自分で選んでいる」という感覚は錯覚だと言います。脳は優れた機械ですが、処理できる量には限りがあります。氏は、脳を「生物のコンピューター」とたとえる言い方を引いています。</p><h3 class="sh">なぜ影響を受けるのか</h3><p>氏の説明は次のように進みます。</p><ul class="blist"><li>脳は処理能力に限りがあるので、いつも全力では動けない</li><li>そこで、判断に近道（思い込みや経験則）を使って力を節約する</li><li>近道で判断しているとき、つまり注意が下がっているときに、影響を受けやすさが大きく上がる</li><li>売り手はこの判断の仕方をよく理解し、影響を与えやすい環境を作っている</li></ul><p>司会者は分かりやすい手法として、目線の高さへの商品の置き方、音楽、照明を挙げています。そのうえで氏の議論は、脳の情報処理そのものに合わせた、もっと深い仕掛けにまで及んでいます。</p><h3 class="sh">3語のラベルが招いた失敗</h3><p>著書の冒頭には、氏の家族の体験が出てきます。1997年、両親は糖尿病の弟のために「砂糖無添加」と書かれた飲み物を買いました。まだ詳しい栄養表示がなかった頃です。</p><p>弟が飲むと、血糖値が急上昇しました。「砂糖無添加」は「砂糖ゼロ」とはまったく違う意味だったのです。両親はたった3語の表示に判断を委ねていました。売り手の言葉と買い手の受け取り方の間には、それほどの開きがありえます。</p><h3 class="sh">倫理の線をどこに引くか</h3><p>司会者は「それは心の操作で、悪ではないか」と問いました。氏は、心理の知識には責任が伴うと答えています。分かれ目は次の問いだといいます。</p><ul class="blist"><li>その誘導は、客にとって正しい選択へ導いているか</li><li>それとも、売り手の得になる選択へ操っているだけか</li></ul><p>心理の理解は、本来、製品と顧客体験を良くするために使うべきだ、というのが氏の立場です。店頭で料金プランを案内するなら、強調する言葉が客の誤解を生んでいないかを確かめる。それが、この話を現場で生かす一つの方法です。</p><h3 class="sh">限界</h3><p>取得できたのは対談の冒頭だけで、具体的な手法の詳しい説明や研究データは読めていません。対談形式なので、個々の主張の根拠となる研究は示されていません。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="http://hbr.org/podcast/2026/11/the-subtle-marketing-tactics-that-shape-what-we-buy" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+  </div>
+  
+  <footer>
+    コンサルティングファーム・ビジネススクール・調査機関の19ソースから、
+    直近7日の公開分を収集し日本語に要約したもの。判断の前に各出典を確認してください。
+  </footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
