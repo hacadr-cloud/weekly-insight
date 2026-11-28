@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週のインサイト 2026-11-29</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+  }
+  :root[data-theme="dark"]{
+    --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+    --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+  }
+  /* Phone-first. Body text sits at 16px (never below -- iOS zooms on focus under 16px and
+     small type is the main complaint on a handset), the column is capped just above a
+     comfortable measure, and side padding stays generous so text never touches the edge. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;
+    padding:1.5rem 1.15rem 4rem;min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.5rem}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);
+    text-transform:uppercase;margin:0 0 .5rem}
+  h1{font-size:1.4rem;font-weight:700;letter-spacing:-.01em;line-height:1.45;
+    margin:0;text-wrap:balance}
+  .lede{font-size:1rem;color:var(--muted);margin:1.1rem 0 0;line-height:1.95}
+  .picks{display:flex;flex-direction:column;gap:1.15rem}
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.2rem 1.1rem;position:relative}
+  .n{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:.35rem}
+  .pick h2{font-size:1.12rem;font-weight:700;line-height:1.6;margin:0 0 .7rem;
+    letter-spacing:-.005em;text-wrap:balance}
+  /* No justify: on a narrow screen it opens rivers of white space between Japanese runs. */
+  .sum{font-size:1rem;color:var(--ink)}
+  .sum p{margin:0 0 .95rem}
+  .sum p:last-child{margin-bottom:0}
+  .sum .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;
+    flex-direction:column;gap:.5rem}
+  /* 本文中の小見出し: 長い解説を拾い読みできるようにする */
+  .sum .sh{font-size:.94rem;font-weight:700;color:var(--ink);margin:1.5rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sum .sh:first-child{margin-top:0}
+  .sum .blist li{position:relative;padding-left:1.1rem;line-height:1.85}
+  .sum .blist li::before{content:"";position:absolute;left:.2rem;top:.75em;
+    width:.32rem;height:.32rem;border-radius:50%;background:var(--accent)}
+  /* 図解の崩れ防止: 長い語も枠内で折り返し、幅が足りなければ横スクロールさせる */
+  .fig *{overflow-wrap:anywhere;word-break:normal;min-width:0}
+  /* 図解: CSS で組む（SVGだと縮小して読めなくなる）。縦積みなので幅の狭い画面でも崩れない */
+  .fig{margin:.9rem 0 1rem;padding:.9rem .85rem;border:1px solid var(--line);
+    border-radius:12px;background:var(--ground)}
+  .fig-t{font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--accent);
+    margin-bottom:.7rem}
+  .fig-c{font-size:.78rem;color:var(--muted);margin-top:.7rem;line-height:1.7}
+  .flow{display:flex;flex-direction:column;align-items:stretch;gap:.3rem}
+  .flow .step{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .7rem;text-align:center}
+  .flow .step b{display:block;font-size:.9rem;font-weight:700}
+  .flow .step span{display:block;font-size:.78rem;color:var(--muted);margin-top:.15rem;
+    line-height:1.6}
+  .flow .arr{text-align:center;color:var(--accent);font-size:.9rem;line-height:1}
+  /* 2x2 マトリクス: 経営フレームの定番。軸ラベルを外側に置いて象限を読ませる */
+  .mtx{display:flex;flex-direction:column;gap:.3rem}
+  .mtx .ylab{font-size:.72rem;color:var(--muted);text-align:center}
+  .mtx .grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+  .mtx .mcell{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .6rem;min-height:3.6rem;display:flex;flex-direction:column;
+    justify-content:center}
+  .mtx .mcell.empty{background:transparent;border-style:dashed;opacity:.5}
+  .mtx .mcell b{font-size:.86rem;font-weight:700;line-height:1.5}
+  .mtx .mcell span{font-size:.76rem;color:var(--muted);margin-top:.2rem;line-height:1.55}
+  .mtx .xlabs{display:flex;justify-content:space-between;font-size:.72rem;
+    color:var(--muted);padding:0 .2rem}
+  /* 横棒: 研究の効果量・前後差を数字で見せる */
+  .bars{display:flex;flex-direction:column;gap:.5rem}
+  .brow{display:flex;flex-direction:column;gap:.2rem}
+  .blab{font-size:.84rem;font-weight:600}
+  .blab .bnote{font-weight:400;color:var(--muted);font-size:.76rem;margin-left:.4rem}
+  /* grid: the bar track takes the leftover width and the number never wraps under it.
+     A percentage width inside a flex row was being resolved against the wrong box, which is
+     what made the bars overflow on a phone. */
+  .btrack{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.55rem;
+    align-items:center}
+  .bwrap{background:var(--line);border-radius:5px;height:1.35rem;overflow:hidden;width:100%}
+  .bbar{height:100%;background:var(--accent);border-radius:5px;opacity:.9}
+  .bval{font-size:.82rem;font-weight:700;color:var(--accent);
+    font-variant-numeric:tabular-nums}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+  .cmp .col{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .65rem}
+  .cmp .ch{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;
+    padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  .cmp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+  .cmp li{font-size:.86rem;line-height:1.6;padding-left:.75rem;position:relative}
+  .cmp li::before{content:"・";position:absolute;left:0;color:var(--faint)}
+  .rel{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+  .rel .hub{background:var(--accent);color:var(--card);border-radius:999px;
+    padding:.5rem 1.1rem;font-size:.9rem;font-weight:700}
+  .rel .sats{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+  .rel .sat{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:.35rem .75rem;font-size:.84rem}
+  @media (max-width:380px){ .cmp{grid-template-columns:1fr} }
+  /* Tap target: a bare inline link is hard to hit on a phone, so give it real height. */
+  .src{display:inline-block;margin-top:1rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  /* 今週の論文: 定義リストで「問い／検証／結果／含意／留意」を固定の型に見せる */
+  .papers{margin-top:2.2rem}
+  .sec{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:0 0 .9rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.1rem 1.05rem;margin-bottom:1rem}
+  .paper h3{font-size:1.02rem;font-weight:700;line-height:1.6;margin:0 0 .3rem;
+    text-wrap:balance}
+  .paper .auth{font-size:.78rem;color:var(--faint);margin-bottom:.75rem}
+  .paper dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);
+    gap:.5rem .8rem;align-items:start}
+  .paper dt{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.08em;
+    padding-top:.15rem;white-space:nowrap}
+  .paper dd{margin:0;font-size:.9rem;line-height:1.8;text-align:justify}
+  .paper .finds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+    gap:.35rem}
+  .paper .finds li{position:relative;padding-left:1rem;line-height:1.75}
+  .paper .finds li::before{content:"";position:absolute;left:.2rem;top:.72em;width:.3rem;
+    height:.3rem;border-radius:50%;background:var(--accent)}
+  @media (max-width:420px){ .paper dl{grid-template-columns:1fr;gap:.15rem .8rem}
+    .paper dt{margin-top:.5rem} }
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <header>
+    <p class="eyebrow">Weekly Insight</p>
+    <h1>今週のインサイト <span style="color:var(--faint);font-weight:500">2026-11-29</span></h1>
+    <p class="lede">今週の論考には、はっきりした共通点があります。テーマは「経営者が良かれと思ってやっていることが、裏目に出ていないか」です。AIやカメラで従業員を見張るのが安くなった今、チェックリストをやめた店のほうが売上も定着率も上がったという実験が出ました。社内チャットやAIで情報にすぐ届くようになったら、社員が中身を覚えなくなるという研究もあります。去年までのAIの話は「どう導入するか」が中心でした。今年は「導入したあと、人と組織に何が起きるか」に軸が移っています。もう一つの柱はリーダー自身のふるまいです。トップの感謝が二階層下まで伝わること、自分の強みが部下の成長を止めることがあること、創業者が自分を代わりのいない存在にしてしまう危うさが、それぞれ扱われています。読む順番は、まずベーカリーの実験（チェックリストの話）、続けて「強みを手放す」と「創業者神話」を一緒に、最後に感謝と記憶の研究をどうぞ。店長や現場の顔を思い浮かべながら読むと、効き方がつかみやすいはずです。</p>
+    <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/weekly-insight/2026-11-29.html" data-title="週次インサイト 2026-11-29" data-kind="insight" data-date="2026-11-29" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  </header>
+  <div class="picks">
+    <article class="pick">
+      <div class="n">1</div>
+      <h2>チェックリストをやめた店で売上増、ただし新人の離職は増えた</h2>
+      <div class="fig"><div class="fig-t">チェックリスト廃止の効果</div><div class="bars"><div class="brow"><div class="blab">売上高<span class="bnote">増加</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:13.5%"></div></div><span class="bval">2.7%</span></div></div><div class="brow"><div class="blab">熟練者の離職<span class="bnote">20%以上減</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:3.0%"></div></div><span class="bval">-20%</span></div></div><div class="brow"><div class="blab">新人の離職<span class="bnote">増加</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">20%</span></div></div></div><div class="fig-c">熟練者と新人で、離職への効果が正反対になった</div></div>
+      <div class="sum"><h3 class="sh">監視が安くなったことの落とし穴</h3><p>AI、カメラ、センサー、アプリの進化で、従業員や顧客を見張るコストは大きく下がった。ドイツ・ゲーテ大学で人事管理を研究する筆者は、この「安さ」こそ危ないと指摘する。</p><p>監視が安くなるほど、経営者は費用対効果を計算しなくなる。筆者はこれを「管理の罠」と呼ぶ。小売や飲食では、KPI、チェックリスト、カメラが組織文化の一部になっている。そのため、盗難やミスが減るというメリットばかりが目に入りやすい。</p><p>逆の判断をした例として紹介されるのが、2つの空港で10店舗を運営し、約100カ所の飲食・小売店を統括するリナス・アラウズだ。従業員のいない無人店舗もあるが、一部にカメラを置く以外の対策は入れなかった。</p><p>理由は計算だった。在庫を数える時間、間接費、物流コストを足すと、防げる損失を大きく上回ったのである。管理を強めると、減らせる損失以上にお金がかかるということだ。</p><h3 class="sh">監視にかかる2種類のコスト</h3><ul class="blist"><li>直接のコスト：機器代、従業員の作業時間、善良な顧客にかかる手間、マネジャーの時間と注意</li><li>隠れたコスト：監視されることで、人の行動そのものが変わる</li></ul><p>見落とされやすいのは後者だ。行動経済学では、人は「何を測られるか」だけでなく、「監視されていること自体が何を意味するか」にも反応するとされる。</p><p>経済学者ファルクとコスフェルトの古典的な実験では、雇用主役が従業員役を管理すると、一定の努力は引き出せた。ただし同時に不信感が生まれ、多くの従業員役がかえって努力を減らした。</p><h3 class="sh">ベーカリーチェーンでの実験</h3><p>同じことが現実の職場でも起きるのか。それを確かめたのが、大手ドイツ系ベーカリーチェーンとの共同研究だ。この会社では、代わりの見つけにくい熟練職人の離職が増えていた。</p><p>原因をたどると、毎日20項目以上ある業務チェックリストに行き着いた。熟練職人や店長は、これを「会社は自分たちを信頼していない」というメッセージとして受け取っていた。</p><p>そこで店舗を半々に分けるランダム化比較試験を行った。半数の店舗では、最も嫌われていたチェックリスト2つを廃止した。残りの半数はそのまま続けた。</p><p>結果は次のとおりだ。</p><ul class="blist"><li>廃止した店舗の売上高は2.7%増えた。筆者らが以前の研究で確かめたチームボーナス導入の効果と同じくらいの大きさである</li><li>熟練職人と店長の離職は20%以上減った</li><li>品質は落ちなかった。チェックリストで防ごうとしていた問題は増えなかった</li><li>Googleのレビューでは、廃止した店舗のほうがサービスの速さと商品の見栄えで高く評価された</li><li>一方で、経験の浅い従業員の離職率は逆に20%上がった</li></ul><h3 class="sh">同じ管理が、相手によって逆に効く</h3><p>新人にとって、チェックリストは仕事の進め方を示す支えだった。それが急になくなると、自由になったとは感じず、支援を失ったと感じたのだ。</p><p>つまり教訓は「信頼して管理を減らせ」ほど単純ではない。同じチェックリストが、熟練者には不信のサインになり、新人には手すりになる。管理は全員に一律にかけるものではなく、習熟度に合わせて調整するものだということになる。</p><p>たとえば美容室で、開店準備や衛生確認の細かいチェック表を全員に毎日書かせている場面を考えてみるとよい。十年選手には「信用されていない」と映るかもしれない。入って半年のアシスタントにとっては、頼れる手順書になる。携帯ショップの開店・閉店チェックも同じ構図だ。</p><p>管理を強める前に、「その管理で減る損失」と「管理にかかる時間と手間」を並べて計算する。アラウズのやり方は誰でも真似できる。そこへ、数字に表れにくい離職というコストも加えて考える必要がある。</p><h3 class="sh">どこまで当てはまるか</h3><p>実験はドイツのベーカリーチェーン1社での結果だ。廃止したのも「最も嫌われていた2つ」だけで、チェックリスト全体をなくしたわけではない。どんな管理でも同じ効果が出るとは限らない。</p><p>ファルクらの研究は実験室で行われたもので、現場での反応の強さは業種や文化によって変わりうる。原文はこの後、習熟度に合わせた管理の具体的な指針に進むが、取得できた本文はここまでである。</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14908" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">2</div>
+      <h2>トップの「ありがとう」は二階層下の現場まで届く</h2>
+      <div class="fig"><div class="fig-t">感謝と同僚との親密さ</div><div class="bars"><div class="brow"><div class="blab">感謝を最もよく表す層<span class="bnote">親しいと回答</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">79%</span></div></div><div class="brow"><div class="blab">感謝を最も表さない層<span class="bnote">親しいと回答</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:43.0%"></div></div><span class="bval">34%</span></div></div></div><div class="fig-c">感謝を表す人ほど、同僚と親しいと答える割合が2倍以上高い</div></div>
+      <div class="sum"><h3 class="sh">感謝は、気づかれなければ生まれない</h3><p>職場の注意力は奪われ続けている。Microsoft WorkLabの2025年の調査では、働き手は2分に1回、会議やメールや通知で作業を中断されている。</p><p>これだけ慌ただしいと、仕事の意味を感じさせる場面を見落としやすい。たとえば助言をくれる同僚の気づかい、問題を解く手がかりをくれた仲間、時間を取って話を聞いてくれる上司だ。</p><p>感謝という感情は、従業員の幸福感や職場の人間関係の強さと結びついていることが研究で分かっている。ただし、周りで起きている良いことに気づかなければ、感謝は生まれない。では、忙しい社員に気づかせるにはどうすればよいか。それがこの研究の問いである。</p><h3 class="sh">3つの研究で確かめた</h3><p>筆者らの仮説はこうだ。リーダーが感謝を口にすると、言われた本人に報いるだけでなく、周りの人の注意も職場にある支えや善意へ向かう。その結果、一人ひとりが自分なりの感謝の理由に気づく。</p><ul class="blist"><li>研究1：米国の医療、製造、ビジネスサービスなど様々な業界から、実在する上司と部下の組を数百組集めた。数週間にわたり、上司の感謝の表し方と部下の感謝の経験を調べた</li><li>研究2：管理職162人を対象にした実験。直属の上司から届いたと想定するメールを読ませた。中身はチームの締め切りの連絡で、感謝のこもった文面と中立的な文面の2種類を用意した。その後、部下に宛てた進み具合確認のメールを書かせ、そこに含まれる感謝の表現を数えた</li><li>研究3：事務職の従業員204人を対象に調査し、結果を確かめ直した</li></ul><h3 class="sh">分かったこと</h3><ul class="blist"><li>研究1：経営幹部の感謝が増えると、その下の管理職は翌週、自分も感謝を表しやすくなった。さらに1週間後には、その管理職の下にいる現場の従業員も、感謝を表す回数が増えていた</li><li>研究2：感謝のこもったメールを受け取った管理職は、中立的なメールを受け取った管理職より、部下へのメールで感謝の言葉を86%多く使った</li><li>研究2の仕組み：感謝が広がったのは、上司の真似をしたからでも、なんとなく気分が良くなったからでもない。自分のチームのありがたい点に注意が向いたからだった。筆者らはこれを「感謝の注意」と呼ぶ</li><li>研究3：感謝を最もよく表す従業員は79%が同僚と親しいと答えた。最も表さない従業員では34%で、2倍以上の差があった</li></ul><h3 class="sh">なぜ広がるのか</h3><p>感謝はお手本として伝染するのではない。上司の一言で「見るべきところ」が変わり、部下が自分のチームを見直す。そのため、直接会うことのない現場の従業員にまで届く。</p><h3 class="sh">現場での使い方</h3><p>筆者らは、実証に基づく実践法を3つ挙げている。取得できた本文に書かれているのは次の2つだ。</p><ul class="blist"><li>小さなことに感謝する：ホーム・デポの元CEOフランク・ブレイクは、毎週日曜に数時間かけて手書きの礼状を書いた。在任中に2万5000通を超えた。店舗が現場の接客の具体例を集めて上に上げ、CEOが一人ひとりに感謝できるようにしていた</li><li>具体的に言う：「頑張ってくれてありがとう」ではなく、「新人が顧客との打ち合わせに備えるのを手伝ってくれてありがとう」と言う。サウスウエスト航空のCEOボブ・ジョーダンは、社内の表彰制度で同僚に3800通以上の感謝を送った社員を公の場で称えた。感謝する人を称えることで、組織が何を大事にしているかを示した</li></ul><p>複数の店舗を持つ経営者なら、店長を通じて現場の具体的な良い行動を集め、名前と行動を挙げて礼を伝える仕組みが、この研究にそのまま当てはまる。3つ目の方法は「感謝の注意を直接促す」ことのようだが、詳しい本文は取得できていない。</p><h3 class="sh">限界</h3><p>研究1と3は調査データで、感謝と人間関係の因果の向きまでは決められない。そもそも仲の良い人ほど感謝を口にしやすい、とも読める。研究2は想定上のメールを使った実験で、実際の職場で同じ大きさの効果が出るかは分からない。形だけの感謝で同じことが起きるかも検証されていない。</p></div>
+      <a class="src" href="http://hbr.org/2026/11/research-when-leaders-practice-gratitude-it-spreads-through-their-organization" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">3</div>
+      <h2>つながるほど覚えない——社員が「知識のありか」だけを記憶する</h2>
+      <div class="fig"><div class="fig-t">つながりと記憶</div><div class="cmp"><div class="col"><div class="ch">投資の前提</div><ul><li>つながるほど学べる</li><li>アクセス＝学習</li></ul></div><div class="col"><div class="ch">研究が示すこと</div><ul><li>つながるほど中身を忘れる</li><li>知識のありかだけ覚える</li></ul></div></div><div class="fig-c">情報に届きやすくなることと、中身を覚えることは別物</div></div>
+      <div class="sum"><h3 class="sh">つながれば学ぶ、という前提</h3><p>多くの会社がコラボレーションに投資してきた。SlackやTeamsでやり取りし、知識は共有ドライブに置き、AIアシスタントが社内規程を探して会議を要約する。社内SNSを使えば、詳しい人もすぐ見つかる。</p><p>こうした投資は、単純な前提に立っている。つながりが強まれば学習も進み、多くの人や情報に触れれば知識も深まる、というものだ。英ブリストル大学ビジネススクールの筆者は、この前提を見直すべきだと言う。</p><h3 class="sh">研究が示したこと</h3><p>筆者の研究では、他人とのつながりが強まるほど、その人たちが共有する情報の中身を覚えにくくなった。代わりに「知識がどこにあるか」「誰が知っているか」を覚え、ネットワークを外付けの記憶装置のように使うようになる。</p><p>筆者はこれを「つながりのトレードオフ」と呼ぶ。</p><ul class="blist"><li>対象：18〜77歳の1000人以上</li><li>実験：5つ</li><li>方法：参加者の一部は、新しい情報を学ぶ前に、模擬的な組織やオンラインコミュニティで人とのつながりを作った。残りは誰ともつながらずに、まったく同じ情報を学んだ</li><li>測ったもの：情報の中身を覚えているか（中身の記憶）と、情報のありかを覚えているか</li></ul><p>5つの実験の結果は一貫していた。つながりが強まるほど、人の注意は情報の中身から人間関係へ移った。</p><h3 class="sh">なぜ中身より人を覚えるのか</h3><p>新しいプロジェクトチームに入り、最初の1週間で数十人に紹介される場面を考えてみよう。セキュリティ担当、調達担当、価格の仕組みに詳しい人。何を話したかは覚えていなくても、誰が何を知っているかは覚えている。</p><p>筆者自身、これは驚くほど効率的なやり方だと認めている。家族やチームはもともと専門知識を分け持ち、全員がすべてを覚えなくて済むようにしてきた。</p><p>デジタルの職場は、この仕組みを大きく広げた。数秒で情報を取り出せるなら、覚えておく価値は下がる。こうして組織は、情報へのアクセスを良くしながら、知らないうちに社員の学習を妨げているかもしれない。</p><h3 class="sh">どんな場面の話か</h3><p>たとえば携帯ショップの新人が、料金プランやキャンペーン条件を自分で覚えず、「分からなければ先輩かチャットで聞けばいい」と考えるようになる場面だ。接客中に毎回確認が入れば、応対が止まる。条件を組み合わせて最適な提案を考える力も育ちにくい。</p><p>検索で答えが出ることと、頭の中に材料があって考えられることは違う。知識をどこまで「覚えるべきもの」とし、どこから「調べればよいもの」とするか。その線引きを、組織として意識的に決める必要がある、というのが筆者の問題提起である。</p><h3 class="sh">別の見方と限界</h3><p>知識のありかを覚えるやり方は、それ自体が効率的な分業でもある。全員が全部を覚える必要はない。問題は、考えたり判断したりするのに必要な知識まで外に預けてしまうことだと読むべきだろう。</p><p>実験は模擬的な環境で行われたもので、実際の職場で長期間続く効果かどうかは分からない。取得できた本文には、効果の大きさの数字も、筆者が示す具体的な対策も含まれていない。</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14911" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">4</div>
+      <h2>強みが足かせになるとき——「解決してしまう上司」をやめる</h2>
+      <div class="fig"><div class="fig-t">学びほぐしの手順</div><div class="flow"><div class="step"><b>気づく</b><span>意図と結果のずれを見る</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>学びほぐす</b><span>強み＝自分という思い込みを問う</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>小さく試す</b><span>答えを言わず案を出させる</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>組織が変わる</b><span>部下が提案を持ってくる</span></div></div><div class="fig-c">左から右へ。自分の行動を変えると周りの行動が変わる</div></div>
+      <div class="sum"><h3 class="sh">委任しているのに、部下が自分で動かない</h3><p>IMDのアンジェリカ・アダムスキーが、エグゼクティブ・コーチングの事例をもとに書いた論考だ。主人公のダニエルは、多国籍エンジニアリング会社で社内から昇進したCEOである。どの部門でも複雑な問題を切り分け、方向を示して成果を出してきた。</p><p>ところが就任して2カ月、彼は苛立っていた。幹部に主体的に動いてほしいのに、問題が次々と自分のところへ上がってくる。</p><p>役割や責任の範囲ははっきり決めてあった。細かく口を出しているつもりもない。それでも、自分のしている「支援」の中身が問題なのではないかと考え始める。</p><h3 class="sh">原因は、強みそのもの</h3><p>幹部が問題を持ってくると、ダニエルはすぐ関わり、原因を見立て、解決してしまう。短期的にはうまくいく。しかし組織全体で問題を解く力は育たない。善意と、実際に周りへ与えている影響がずれていた。</p><p>コーチはこれを「アンラーニング（学びほぐし）」の機会だと言う。ここでいう意味は次のとおりだ。</p><ul class="blist"><li>能力を忘れたり捨てたりすることではない</li><li>決断力を弱めることでも、必要なときに介入しないことでもない</li><li>いつ、どう使うかを意識的に選ぶこと。「能力がある」ことと「どの場面でも自動的にそれに頼る」ことを分けること</li></ul><p>さらに掘り下げると、問題解決は彼の技能であるだけでなく、アイデンティティの一部になっていた。「頼られる自分」が、リーダーとしての自己像だった。手放すことには寂しさも伴った。</p><h3 class="sh">3つの段階</h3><ul class="blist"><li>第1段階・気づく：組織への影響を妨げている行動の型を見つける。意図と結果のずれを探る</li><li>第2段階・学びほぐす：行動の下にある思い込みを調べる。問題解決がどこまで自分のアイデンティティになっているかを問い直す</li><li>第3段階・試す：「自分が一歩引き、他の人が前に出る余地をつくったら何が起きるか」と問い、別の行動を小さく試して結果を観察する</li></ul><h3 class="sh">小さな実験の結果</h3><p>ダニエルは幹部会議で議題を出しても、答えは言わないことにした。代わりに、各自の分析と解決案を持ってくるよう求めた。</p><p>最初は我慢しきれず、何度も口を出した。それでも数週間で衝動を抑えられるようになった。COOのサラは、疑問ではなく提案を持ってくるようになった。CHROのジョンは前提を疑い、別の見方を出すようになった。他の幹部も続いた。</p><p>彼が余地をつくるほど、周りは自分で考え、問い、決めるようになった。一人の行動の変化が、組織全体の行動を変えたのである。</p><h3 class="sh">自分の場面に置き換える</h3><p>現場で叩き上げたオーナー経営者ほど、店長の相談をその場で解いてしまいがちだ。店長会議で答えを先に言わず、店長自身の案を出させるところから始めればよい。筆者が示す自問は次のとおりだ。</p><ul class="blist"><li>リーダーとして、まだ何を学びたいか</li><li>自分が抜きん出て得意なことで、今の立場では使いすぎているものは何か</li><li>何かを任せたら、周りの人や組織に何が可能になるか</li></ul><h3 class="sh">限界</h3><p>これは一人のコーチングの事例で、数字やデータによる検証はない。任せた結果、短期的に失敗が増えたり、成果が落ちたりする可能性には触れていない。部下に経験が足りない段階では、一歩引くことがただの放置になりうる点にも注意が要る。</p></div>
+      <a class="src" href="https://www.imd.org/ibyimd/coaching-corner/when-strengths-become-constraints-mastering-the-art-of-unlearning/" target="_blank" rel="noopener">IMD ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">5</div>
+      <h2>「代わりのいない創業者」という神話——後継が失敗する本当の理由</h2>
+      <div class="fig"><div class="fig-t">承継の4つの形</div><div class="mtx"><div class="ylab top">会長として残る</div><div class="grid"><div class="mcell"><b>二重の縛り</b><span>準備不足で口も出し続ける</span></div><div class="mcell"><b>自由が狭い</b><span>後継が戦略を変えにくい</span></div><div class="mcell"><b>空白の危機</b><span>人も関係も一緒に離れる</span></div><div class="mcell"><b>望ましい形</b><span>本人なしで回る組織</span></div></div><div class="ylab bot">完全に退く</div><div class="xlabs"><span>組織の準備なし</span><span>組織の準備あり</span></div></div><div class="fig-c">右下ほど承継がうまくいきやすい（本文の論点を整理した図）</div></div>
+      <div class="sum"><h3 class="sh">創業者はなぜ過大評価されるのか</h3><p>創業者でありCEOでもある人は、ビジネスの物語で特別な扱いを受けてきた。IMDのティム・クイグリー教授は、その称賛の多くが偏った見方に支えられていると指摘する。</p><p>中心にあるのは「生存者バイアス（選択バイアス）」だ。成功した創業者の共通点ばかりを見て、同じ特徴を持ちながら失敗した人を見落とす。</p><p>例として挙げられるのが「大学を中退すると成功しやすい」という思い込みだ。ザッカーバーグ、ジョブズ、ゲイツは中退して大企業を築いた。しかしデータを見ると、平均的には大学を出た起業家のほうが良い成績を残している。</p><h3 class="sh">創業者を祭り上げることの代償</h3><p>研究によれば、創業者が去ったあと、会社が大きな困難に陥り、存続まで危うくなることがある。ただし原因は、創業者の代わりが見つからないことではない。創業者がいなくても回る組織を用意していなかったことにある。</p><p>祭り上げが生む問題は次のとおりだ。</p><ul class="blist"><li>会社が創業者の個性や好みに縛られすぎる</li><li>創業者が去ると、会社への注目も一緒に消える</li><li>社内の関係や文化が弱まり、前のリーダーについていく人材が辞める</li><li>後継者は、創業者の名声で上乗せされていた企業評価を引き継ぐ。評価が下がると、自分の経営のせいではなくても責任を負わされる</li><li>創業者時代に見逃されていた好みや経営の欠点を正すのが、後継者の仕事になる</li></ul><p>研究では、CEOの報酬も株価も、本人のカリスマ性と結びついている。ところがカリスマ性は、その後の業績を予測しない。</p><h3 class="sh">マイクロソフトとフェデックスの例</h3><p>2000年、ゲイツはCEOの座をバルマーに譲った。当時の株価は利益の60倍を超え、ITバブルの崩壊まで2カ月しかなかった。直後には、ゲイツ時代の反競争的な行為を理由に、裁判所が会社の分割を命じた。分割命令は控訴審で覆ったが、違反を認めた判断は残り、その影響は何年も続いた。</p><p>バルマーは在任中に売上を3倍以上、利益を2倍にした。それでも株価はほとんど上がらず、彼の時代は「失われた10年」と呼ばれた。後継のナデラはクラウドなどの改革で高く評価されているが、その取り組みのいくつかはバルマー時代に始まっていた。</p><p>フェデックスでは、創業者フレッド・スミスが買収後、ほぼ重複する2つの配送網を何年も維持していた。それを問題にする人は少なかった。後継のラージ・スブラマニアムはすぐにコスト削減を迫られ、2つの網の統合に4年を費やした。市場が成果を認めたのはその後だった。</p><h3 class="sh">辞めても残る創業者</h3><p>創業者がCEOを退いたあとも、会長や特別顧問として影響力を持ち続けることがある。クイグリーの研究では、前のCEOが会長として残ると、後継者はそれまでの戦略から外れる自由が小さくなる。</p><p>店舗を複数持つオーナー経営者に置き換えると、身近な話だ。社長を譲ったあとも会長として毎日のように口を出せば、新しい社長は前の方針を変えられない。重要な取引先や店長との関係がオーナー個人にしかつながっていなければ、引退と同時に関係が切れるおそれもある。</p><h3 class="sh">読むときの注意</h3><p>事例はどれも米国の大手上場企業で、株価の評価が話の中心にある。上場していない中小企業では、評価の問題は小さく、人間関係の引き継ぎがより重くなるだろう。取得できた本文は会長として残るリスクの途中までで、筆者が示す後継計画の進め方そのものは読めていない。</p></div>
+      <a class="src" href="https://www.imd.org/ibyimd/spanish-articles/el-mito-del-fundador-insustituible-por-que-las-empresas-deben-aprender-a-sobrevivir-a-sus-lideres/" target="_blank" rel="noopener">IMD ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">6</div>
+      <h2>放置された小さな不具合が、社員の士気と顧客を逃がす</h2>
+      <div class="fig"><div class="fig-t">割れ窓が広がる流れ</div><div class="flow"><div class="step"><b>小さな不具合</b><span>染み・切れた照明</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>放置</b><span>無関心のサインになる</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>士気の低下</b><span>社内の秩序が乱れる</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>機会の損失</b><span>顧客の印象が落ちる</span></div></div><div class="fig-c">左の小さな放置が、右の損失につながる</div></div>
+      <div class="sum"><h3 class="sh">都市の理論を会社に当てはめる</h3><p>1982年、犯罪学者ジェームズ・Q・ウィルソンが『アトランティック』誌で「ブロークン・ウィンドー（割れ窓）理論」を発表した。ゴミや落書きなど街の荒れた様子を行政が放置すると、犯罪に走りかけた人をより重い犯罪へ駆り立てる、という考え方だ。</p><p>HBRのシニア・エディター、リー・ブキャナンによる2005年の記事は、同じことが会社の中でも起きると警告するビジネス書を紹介している。</p><h3 class="sh">小さな「割れ窓」の例</h3><ul class="blist"><li>オフィスのカーペットについた染み</li><li>飛行機の座席で球が切れたままの読書灯</li></ul><p>どれも取るに足らない問題に見える。しかし経営者がこうした小さなことに注意を払わないのは、社員や顧客に関心がないと公言しているのと同じだ、というのが主張である。</p><h3 class="sh">何が起きるのか</h3><p>ロサンゼルスの広告代理店の創業者マイケル・レビンは、犯罪学者、経営者、ビジネスパーソン、消費者に話を聞いた。小さな出来事が会社のイメージにどれだけ響くかを調べるためだ。</p><p>レビンの結論はこうだ。</p><ul class="blist"><li>無関心は社内のモラルを下げる</li><li>社内の秩序が乱れる</li><li>商売の機会を逃す原因になる</li></ul><p>店舗に置き換えると分かりやすい。剥がれかけたPOP、切れた照明、散らかったバックヤード、汚れた鏡。顧客がそれを見て店の姿勢を判断するだけではない。働く人も「ここはその程度でいい」と受け取ってしまう。</p><h3 class="sh">別の見方</h3><p>割れ窓理論は、もともとの犯罪対策の分野でも、どこまで因果があるかについて議論が続いている理論だ。会社での効果も、取得できた範囲では聞き取りに基づく主張で、数字による検証は示されていない。</p><p>原文は有料部分が多く、全体の約4分の1しか読めていない。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14541" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">7</div>
+      <h2>オグルヴィに学ぶ、人を動かす文章の5原則</h2>
+      <div class="fig"><div class="fig-t">説得の5原則</div><div class="rel"><div class="hub">読んだ後の行動</div><div class="sats"><span class="sat">一行目に利点</span><span class="sat">一人に平易に</span><span class="sat">形容詞より事実</span><span class="sat">好奇心で引く</span><span class="sat">繰り返し推敲</span></div></div><div class="fig-c">5つすべてが、相手を動かすという一点に向かう</div></div>
+      <div class="sum"><h3 class="sh">誰もが同じことを考えている</h3><p>人は誰でも「それで自分に何の得があるのか」と考える。広告の父と呼ばれるデイヴィッド・オグルヴィは、生涯この問いに答え続けた。</p><p>ロールス・ロイス、ダヴ、ハサウェイのシャツで名作広告を生み、著書『ある広告人の告白』と並ぶ『Ogilvy on Advertising』は40年たった今も版を重ねている。それでも38歳のときは、大学を中退した失業者だった。</p><p>説得を学んだのは教室でも会議室でもない。スコットランドで家々を訪ね、調理用コンロを売り歩いた経験からだった。</p><h3 class="sh">7つの教訓のうち、紹介されている5つ</h3><p>ファーナム・ストリートのポッドキャストは、オグルヴィの教訓を7つにまとめている。概要で示されているのは次の5つだ。</p><ul class="blist"><li>最初の一行に、はっきりした独自の利点を置く</li><li>一人の相手に向けて、平易な言葉で書く。専門用語や飾りを入れない</li><li>中身のない形容詞を、具体的な事実に置き換える。それが信頼をつくる</li><li>好奇心をかき立て、読み手を本文へ引き込む</li><li>うまくいったものは繰り返し、伝わるまで推敲する</li></ul><h3 class="sh">説得の本当の物差し</h3><p>説得がうまくいったかどうかは、言葉が褒められたかでは決まらない。読んだあとに相手が何をしたかで決まる。</p><p>店頭のPOPやLINE配信に当てはめると分かりやすい。「お得なキャンペーン実施中」では利点が見えない。「今の月額から〇〇円下がるか、その場で計算します」のように、一行目に相手の得を具体的に書く。美容室の案内も同じで、「丁寧なカウンセリング」という形容詞より、何分かけて何を確認するかという事実のほうが伝わる。</p><h3 class="sh">限界</h3><p>元になったのは会員向けのポッドキャストで、取得できたのは概要だけだ。残り2つの教訓と、それぞれの根拠となる具体的な事例は確認できていない。研究ではなく、一人の実務家の経験から導かれた原則である点にも注意が要る。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://fs.blog/knowledge-project-podcast/outliers-david-ogilvy/" target="_blank" rel="noopener">Farnam Street ↗</a>
+    </article>
+  </div>
+  
+  <footer>
+    コンサルティングファーム・ビジネススクール・調査機関の19ソースから、
+    直近7日の公開分を収集し日本語に要約したもの。判断の前に各出典を確認してください。
+  </footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
