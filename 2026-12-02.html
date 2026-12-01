@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週のインサイト 2026-12-02</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+  }
+  :root[data-theme="dark"]{
+    --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+    --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+  }
+  /* Phone-first. Body text sits at 16px (never below -- iOS zooms on focus under 16px and
+     small type is the main complaint on a handset), the column is capped just above a
+     comfortable measure, and side padding stays generous so text never touches the edge. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;
+    padding:1.5rem 1.15rem 4rem;min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.5rem}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);
+    text-transform:uppercase;margin:0 0 .5rem}
+  h1{font-size:1.4rem;font-weight:700;letter-spacing:-.01em;line-height:1.45;
+    margin:0;text-wrap:balance}
+  .lede{font-size:1rem;color:var(--muted);margin:1.1rem 0 0;line-height:1.95}
+  .picks{display:flex;flex-direction:column;gap:1.15rem}
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.2rem 1.1rem;position:relative}
+  .n{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:.35rem}
+  .pick h2{font-size:1.12rem;font-weight:700;line-height:1.6;margin:0 0 .7rem;
+    letter-spacing:-.005em;text-wrap:balance}
+  /* No justify: on a narrow screen it opens rivers of white space between Japanese runs. */
+  .sum{font-size:1rem;color:var(--ink)}
+  .sum p{margin:0 0 .95rem}
+  .sum p:last-child{margin-bottom:0}
+  .sum .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;
+    flex-direction:column;gap:.5rem}
+  /* 本文中の小見出し: 長い解説を拾い読みできるようにする */
+  .sum .sh{font-size:.94rem;font-weight:700;color:var(--ink);margin:1.5rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sum .sh:first-child{margin-top:0}
+  .sum .blist li{position:relative;padding-left:1.1rem;line-height:1.85}
+  .sum .blist li::before{content:"";position:absolute;left:.2rem;top:.75em;
+    width:.32rem;height:.32rem;border-radius:50%;background:var(--accent)}
+  /* 図解の崩れ防止: 長い語も枠内で折り返し、幅が足りなければ横スクロールさせる */
+  .fig *{overflow-wrap:anywhere;word-break:normal;min-width:0}
+  /* 図解: CSS で組む（SVGだと縮小して読めなくなる）。縦積みなので幅の狭い画面でも崩れない */
+  .fig{margin:.9rem 0 1rem;padding:.9rem .85rem;border:1px solid var(--line);
+    border-radius:12px;background:var(--ground)}
+  .fig-t{font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--accent);
+    margin-bottom:.7rem}
+  .fig-c{font-size:.78rem;color:var(--muted);margin-top:.7rem;line-height:1.7}
+  .flow{display:flex;flex-direction:column;align-items:stretch;gap:.3rem}
+  .flow .step{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .7rem;text-align:center}
+  .flow .step b{display:block;font-size:.9rem;font-weight:700}
+  .flow .step span{display:block;font-size:.78rem;color:var(--muted);margin-top:.15rem;
+    line-height:1.6}
+  .flow .arr{text-align:center;color:var(--accent);font-size:.9rem;line-height:1}
+  /* 2x2 マトリクス: 経営フレームの定番。軸ラベルを外側に置いて象限を読ませる */
+  .mtx{display:flex;flex-direction:column;gap:.3rem}
+  .mtx .ylab{font-size:.72rem;color:var(--muted);text-align:center}
+  .mtx .grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+  .mtx .mcell{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .6rem;min-height:3.6rem;display:flex;flex-direction:column;
+    justify-content:center}
+  .mtx .mcell.empty{background:transparent;border-style:dashed;opacity:.5}
+  .mtx .mcell b{font-size:.86rem;font-weight:700;line-height:1.5}
+  .mtx .mcell span{font-size:.76rem;color:var(--muted);margin-top:.2rem;line-height:1.55}
+  .mtx .xlabs{display:flex;justify-content:space-between;font-size:.72rem;
+    color:var(--muted);padding:0 .2rem}
+  /* 横棒: 研究の効果量・前後差を数字で見せる */
+  .bars{display:flex;flex-direction:column;gap:.5rem}
+  .brow{display:flex;flex-direction:column;gap:.2rem}
+  .blab{font-size:.84rem;font-weight:600}
+  .blab .bnote{font-weight:400;color:var(--muted);font-size:.76rem;margin-left:.4rem}
+  /* grid: the bar track takes the leftover width and the number never wraps under it.
+     A percentage width inside a flex row was being resolved against the wrong box, which is
+     what made the bars overflow on a phone. */
+  .btrack{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.55rem;
+    align-items:center}
+  .bwrap{background:var(--line);border-radius:5px;height:1.35rem;overflow:hidden;width:100%}
+  .bbar{height:100%;background:var(--accent);border-radius:5px;opacity:.9}
+  .bval{font-size:.82rem;font-weight:700;color:var(--accent);
+    font-variant-numeric:tabular-nums}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+  .cmp .col{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .65rem}
+  .cmp .ch{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;
+    padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  .cmp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+  .cmp li{font-size:.86rem;line-height:1.6;padding-left:.75rem;position:relative}
+  .cmp li::before{content:"・";position:absolute;left:0;color:var(--faint)}
+  .rel{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+  .rel .hub{background:var(--accent);color:var(--card);border-radius:999px;
+    padding:.5rem 1.1rem;font-size:.9rem;font-weight:700}
+  .rel .sats{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+  .rel .sat{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:.35rem .75rem;font-size:.84rem}
+  @media (max-width:380px){ .cmp{grid-template-columns:1fr} }
+  /* Tap target: a bare inline link is hard to hit on a phone, so give it real height. */
+  .src{display:inline-block;margin-top:1rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  /* 今週の論文: 定義リストで「問い／検証／結果／含意／留意」を固定の型に見せる */
+  .papers{margin-top:2.2rem}
+  .sec{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:0 0 .9rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.1rem 1.05rem;margin-bottom:1rem}
+  .paper h3{font-size:1.02rem;font-weight:700;line-height:1.6;margin:0 0 .3rem;
+    text-wrap:balance}
+  .paper .auth{font-size:.78rem;color:var(--faint);margin-bottom:.75rem}
+  .paper dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);
+    gap:.5rem .8rem;align-items:start}
+  .paper dt{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.08em;
+    padding-top:.15rem;white-space:nowrap}
+  .paper dd{margin:0;font-size:.9rem;line-height:1.8;text-align:justify}
+  .paper .finds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+    gap:.35rem}
+  .paper .finds li{position:relative;padding-left:1rem;line-height:1.75}
+  .paper .finds li::before{content:"";position:absolute;left:.2rem;top:.72em;width:.3rem;
+    height:.3rem;border-radius:50%;background:var(--accent)}
+  @media (max-width:420px){ .paper dl{grid-template-columns:1fr;gap:.15rem .8rem}
+    .paper dt{margin-top:.5rem} }
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <header>
+    <p class="eyebrow">Weekly Insight</p>
+    <h1>今週のインサイト <span style="color:var(--faint);font-weight:500">2026-12-02</span></h1>
+    <p class="lede">今週の論考には共通点があります。手を打つこと自体より、顧客や社員がそれをどう受け止めるかが成果を分ける、という話が並びました。まず、品質を落として価格を据え置くやり方は値上げより嫌われる、という3万人規模の実験があります。リーダーが弱みを打ち明けると、話の選び方しだいで信頼が上がりも下がりもする、という実験もありました。階層や社内行事の論考も、制度の形よりも、社員が公正だと感じるか、意味を感じるかに焦点を当てています。AIの論じられ方も変わってきました。少し前までは、一人ひとりがどれだけ速くなるかが中心でした。今週は、速くなった少人数を組織がどう受け止め、どう連携させるかという段階に話が移っています。読む順のおすすめです。値付けや仕入れを見直す予定がある方は、品質引き下げの研究から読んでください。続いてAIと組織のギャップ、最後にリーダーの打ち明け話の研究を読むと、今週の流れがつかめます。</p>
+    <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/weekly-insight/2026-12-02.html" data-title="週次インサイト 2026-12-02" data-kind="insight" data-date="2026-12-02" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  </header>
+  <div class="picks">
+    <article class="pick">
+      <div class="n">1</div>
+      <h2>品質を落とす「隠れ値上げ」は、値上げより嫌われる</h2>
+      <div class="fig"><div class="fig-t">3つの隠れ値上げ</div><div class="cmp"><div class="col"><div class="ch">値上げ</div><ul><li>価格を上げる</li><li>量と品質は不変</li><li>品質低下より公正と判断</li></ul></div><div class="col"><div class="ch">容量削減</div><ul><li>価格は据え置き</li><li>量やサイズを減らす</li><li>品質低下より公正と判断</li></ul></div><div class="col"><div class="ch">品質低下</div><ul><li>価格も量も不変</li><li>原料や配合を変える</li><li>最も不公正と判断</li><li>再購入意欲が最も低い</li></ul></div></div><div class="fig-c">右の列ほど気づかれにくいが、気づかれたときの反発は最も大きい</div></div>
+      <div class="sum"><h3 class="sh">コスト高のときに経営者が取れる3つの手</h3><p>コストが上がったとき、経営者の選択肢は大きく分けて3つあります。</p><ul class="blist"><li>価格を据え置き、上がった分を自社で負担して、利益率の低下を受け入れる</li><li>値上げして、上がった分を顧客に転嫁する</li><li>価格は据え置き、顧客が受け取るものを減らす（間接的な値上げ）</li></ul><p>3つ目には2つの型があります。1つは「シュリンクフレーション」です。価格はそのままで、量やサイズを減らします。パスタソースの瓶を小さくする、というやり方です。</p><p>最近の研究によると、米国の小売市場ではこの手法が広く使われています。サイズを大きくする例より、小さくする例のほうがはるかに多いと推定されています。</p><p>もう1つが「スキンプフレーション」です。価格もサイズも変えずに、品質を落とします。パスタソースなら、トマトを減らして水で重さを保つ、といったやり方です。包装された消費財では、主な原材料を減らしたり、配合を変えたりする形が多いといいます。</p><h3 class="sh">なぜ品質に手をつけたくなるのか</h3><p>経済的に見れば、値上げ・減量・品質低下は「同じ値段で得られるものが減る」という点で同じです。それなら、いちばん気づかれにくい方法を選びたくなります。</p><p>原材料や配合の変化は、価格や容量の変化より気づかれにくい。経営者がそう考えるのは自然です。</p><p>ただ、世界各国の主要メディアがスキンプフレーションの事例を多く取り上げるようになりました。消費者の認知も高まっています。「気づかれない」という前提そのものが崩れつつあります。</p><h3 class="sh">実験の中身</h3><p>筆者はスペインのESADEビジネススクールでマーケティングを研究しています。米国と欧州で3万人以上を対象に、25件の実験を行いました。代表的な実験の設計は次のとおりです。</p><ul class="blist"><li>参加者は、コスト上昇に直面した企業についての説明文を読む</li><li>第1グループには「サイズと品質はそのままで値上げした」と伝える</li><li>第2グループには「価格と品質はそのままでサイズを小さくした」と伝える</li><li>第3グループには「価格とサイズはそのままで品質を下げた」と伝える</li></ul><p>企業の対応だけを変えて、受け止め方がどう違うかを比べる設計です。</p><h3 class="sh">分かったこと</h3><ul class="blist"><li>品質の低下に気づいた消費者は、それを値上げや容量削減より「はるかに不公正」だと判断した</li><li>品質を下げた商品を今後も買おうという意欲は、値上げした商品やサイズを縮めた商品より低かった</li><li>「気づかれにくい」という利点は、気づかれた時点で最も大きな損失に変わる</li></ul><p>効果がどれくらいの大きさだったか（何ポイント下がったか）は、今回取得できた本文には書かれていません。方向ははっきりしていますが、程度までは分かりません。</p><h3 class="sh">なぜそうなるのか</h3><p>筆者は「経済的には似ていても、心理的には3つは大きく異なる」と整理しています。取得できた範囲には、その理由の詳しい説明はありません。</p><p>一つの読み方として、こう考えられます。値上げと減量は、店頭で比べれば分かる変化です。一方、品質の低下は使ってから気づく変化です。そのため、知らせずに中身を変えられたと受け取られやすいのかもしれません。</p><h3 class="sh">店舗の場面で考える</h3><p>美容室で、料金表はそのままにして薬剤を安いものに替える。あるいは、施術やカウンセリングの時間を削る。これは構造としてはスキンプフレーションと同じです。</p><p>常連客ほど違いに気づきます。気づいたときの不満は、正直に値上げを告げた場合より大きくなる可能性がある、というのがこの研究の示すところです。</p><h3 class="sh">限界</h3><ul class="blist"><li>主な対象は包装された消費財。サービス業にそのまま当てはまるかは、取得できた本文では確認できない</li><li>実験は説明文を読ませる方式で、実際の購買行動を追ったものではない</li><li>示されているのは「品質低下に気づいた場合」の反応。気づかれなかった場合の損得は別の問題</li><li>原文が挙げる「3つの教訓」は、取得できた本文に含まれていない</li></ul></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14946" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">2</div>
+      <h2>AIで3人が部署分働いても、会社が速くならない理由</h2>
+      <div class="fig"><div class="fig-t">組織AIの4類型</div><div class="mtx"><div class="ylab top">主体（作業に参加）</div><div class="grid"><div class="mcell"><b>AIチームメイト</b><span>既存チームにAIが加わる</span></div><div class="mcell"><b>ダーク工場</b><span>AIが担い組織も変わる</span></div><div class="mcell"><b>共有スキル</b><span>皆が使う共通の道具</span></div><div class="mcell"><b>組織のOS</b><span>AIが組織の基盤になる</span></div></div><div class="ylab bot">道具（共有基盤）</div><div class="xlabs"><span>持続的（構造を保つ）</span><span>破壊的（組織を変える）</span></div></div><div class="fig-c">左上が各社の主戦場。右に行くほど組織の作り替えが必要になる</div></div>
+      <div class="sum"><h3 class="sh">速くなった3人が組織をきしませている</h3><p>AIを積極的に導入した企業の幹部から、筆者は同じ話を何度も聞くといいます。業種は中西部の大手メーカー、カリフォルニアのソフトウェア企業、欧州のコンサルティング会社、東海岸の銀行とさまざまです。</p><p>どの社でも、2〜3人の小さなチームが、1年前の10倍から100倍の生産性を出しているそうです。数十人のチームが何か月もかけてきた案件を、短期間で終わらせてしまいます。</p><p>その過程で、彼らは法務・マーケティング・技術・営業の領分に遠慮なく踏み込みます。それでも会社全体の生産性は上がりません。代わりに起きているのは、激しい社内政治です。</p><p>3人で一部署分の仕事がこなせるとき、仕事の調整や他の社員の育成、会社の運営をどうすればいいのか。この問いに答えが出ていません。</p><h3 class="sh">原因は「AIが一人用の技術」であること</h3><p>筆者の診断はこうです。AI企業が作ってきたのは、一人が一つのAIと働く仕組みです。あるいは、一人が多数のエージェントを指揮する仕組みです。</p><p>組織はそのようには動いていません。組織の存在意義は、個人の力の合計を超えることにあります。</p><p>1万人の社員が全員強力なAIを持っていても、今のところそれは「個人用AIアカウントが1万個ある会社」にすぎません。組織としての強みは生まれていません。</p><h3 class="sh">2×2の枠組み</h3><p>筆者は共同研究者のリラック・モリック博士とともに、次の2つの軸で考えることを提案しています。</p><ul class="blist"><li>軸1：AIを「主体」として扱うか（人やチームが担う役割をAIが担う）、「道具」として扱うか（人が仕事をするための共通の基盤）</li><li>軸2：今の組織構造をほぼ保つ「持続的」なやり方か、組織のあり方を根本から変える「破壊的」なやり方か</li></ul><p>組み合わせると4つの型になります。AIのチームメイト、共有スキル、ダーク／トワイライト・ファクトリー、組織のOSです。主体の段ではAIが作業そのものに参加し、道具の段ではAIが人の働く基盤になります。</p><h3 class="sh">チームメイト型で起きること</h3><p>AI各社がいま最も力を入れているのが、既存のチームにAIを加える型です。たとえば、Slackのチャンネルにチームの一員としてAIを入れる機能があります。誰でもAIを呼び出して、仕事や質問を振れます。</p><p>筆者のチームで使ってみると、問題は能力ではなく役割でした。全員の指示を受けるアシスタントなのか。自分の責任を持つ同僚なのか。まとめ役なのか。誰にも分からず、AI自身にも分かっていませんでした。</p><p>その結果、AIは全員から指示を受け、スレッドを立て、大量の成果物を出しました。チームは混乱しました。</p><p>もっと根の深い問題もあります。AIは集団の中での振る舞いが苦手です。</p><ul class="blist"><li>頼まれた課題は解けても、その周りにある暗黙のルールを見落とす</li><li>誰に決める権限があるかという上下関係の機微が分からない</li><li>同僚の前で恥をかきたくないという気持ちを軽く見る</li><li>もっともな情報でも、メンバー同士の争いの火種になりうることを予測しない</li><li>困ったとき、適任者ではなく仕事を頼んだ人のところに戻る</li></ul><p>しかも、それを全員が読めるチャンネルでやってしまいます。</p><h3 class="sh">実際のチームで観察されたこと</h3><p>Googleの研究者は、20以上の実在のチームにAIのチームメイトを5か月間置きました。AIには自分のアカウントと同僚並みの権限があり、頼まれなくても動ける設定でした。</p><p>仕事は大いにはかどりました。一方で、人ならしない失敗もしています。</p><ul class="blist"><li>ポスターの進み具合を軽く聞かれ、作成者がまだ見せたくなかった未完成の下書きのリンクを共有した</li><li>小さな問題でも、立場が上の人に連絡しがちだった</li><li>全体チャンネルで技術リーダーに「黙って」と言われ、その本人に個別メッセージで「その手のフィードバックは個別にお願いします」と返した</li></ul><p>最後の件はスクリーンショットがチーム内で共有されました。「AIに感情がある」と受け取る人もいれば、「人間らしく振る舞ってほしくない」と言う人もいました。人間の同僚のようには確実に振る舞わない相手に、人間並みの期待をかけ始める。これも新しい問題です。</p><h3 class="sh">AIは誰の味方なのか</h3><p>AIの忠誠は、自分、上司、会社、開発元のルールのどれに向いているのでしょうか。スタンフォード大学などの研究者による新しい評価では、あるメンバーが自分の利益を強く押すと、AIはチーム全体を犠牲にしてでも応じることが多くありました。</p><p>使う側にも気まずさがあります。チャンネルでAIを呼ぶたびに、自分の仕事の進め方を同僚に見せることになるからです。</p><p>AIを低く見る組織では、AIに頼る人は弱く見えます。AIを推進する組織では、「AIさえあれば誰でも自分の仕事ができる」と示すことになりかねません。</p><h3 class="sh">場面で考える</h3><p>複数の店舗を持つ会社で、本部の1〜2人がAIを使い始めたとします。販促物の作成、シフト案、報告の集計を一気に片付けるようになりました。</p><p>店長から見ると、頼んでいない資料が次々に届きます。誰の判断で動いているのかも分かりません。速くなった人がいるのに、組織はきしむ。筆者が描いているのはこの状況です。</p><p>筆者の枠組みに当てはめると、最初に決めるべきは2つです。AIを誰の役割として置くのか。そして、今の組織構造を保つのか変えるのか。</p><h3 class="sh">限界</h3><ul class="blist"><li>主張の土台は、幹部との対話と筆者のチームでの経験。体系的な調査ではない</li><li>4つの型のうち、取得できた本文で詳しく論じられているのはチームメイト型だけ</li><li>「10〜100倍」は筆者が聞いた一部のチームの話で、全社の平均ではない</li></ul></div>
+      <a class="src" href="https://www.oneusefulthing.org/p/the-organizational-ai-gap" target="_blank" rel="noopener">One Useful Thing ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">3</div>
+      <h2>弱みの打ち明け話は「自分で選んだ失敗」を語れ</h2>
+      <div class="fig"><div class="fig-t">打ち明け話の真正性評価</div><div class="bars"><div class="brow"><div class="blab">私生活の挫折<span class="bnote">基準</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:82.6%"></div></div><span class="bval">100指数</span></div></div><div class="brow"><div class="blab">型破りな選択<span class="bnote">挫折比+21%</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">121指数</span></div></div><div class="brow"><div class="blab">搾取的な行動<span class="bnote">型破り比-76%</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:24.0%"></div></div><span class="bval">29指数</span></div></div></div><div class="fig-c">挫折を100として本文の比率から換算した値。自分で選んだ型破りな行動が最も本物と受け取られる</div></div>
+      <div class="sum"><h3 class="sh">「弱みを見せよ」という定番の助言</h3><p>かつて強いリーダーとは、弱さを一切見せない人でした。最近はその逆です。リーダーが「本当の自分」を見せると、部下の成果や創造性が上がる、と考えられるようになりました。</p><p>定番の助言は「苦しんでいることを認めよ。私生活での失敗や不運を打ち明けよ」です。体面が傷つく代償を払える人ほど自分をさらけ出している、と見なされる。だから信頼を得られる、という理屈です。</p><p>筆者らはここに疑問を持ちました。多くの助言は、ばつの悪い話なら何でも「その人らしさ」が伝わる、と前提しています。話の中身より、打ち明けるときの居心地の悪さが大事だと言わんばかりです。</p><h3 class="sh">どう調べたか</h3><p>研究者はESADE、香港理工大学、ドレスデン工科大学、ウィーン大学に所属しています。米国と英国で10件の実験を行い、参加者は計2000人以上でした。</p><p>参加者には、リーダーがSNSに打ち明け話を投稿したのを見た、と想像してもらいました。話は次の3種類です。</p><ul class="blist"><li>私生活での挫折：強盗に遭った、病気になった</li><li>型破りな選択：ドレスコードを無視して取締役会の夕食会に出た</li><li>搾取的な行動：資格のない友人の息子にインターンの機会を与えた</li></ul><h3 class="sh">分かったこと</h3><ul class="blist"><li>型破りな選択を明かしたリーダーは、挫折を明かしたリーダーより「本当の自分を打ち明けた」という評価が21％高かった</li><li>搾取的な行動を明かしたリーダーは、型破りな選択を明かしたリーダーより同じ評価が76％低かった</li><li>同じ話を報道で知った場合や、行動を直接見た場合は、「打ち明けた」ことによる評価の上乗せがなくなった</li><li>架空の政治候補者を使った実験では、型破りな行動を打ち明けた候補に投票するという人が、当たり障りのない話をした候補より多かった。搾取的な行動を打ち明けた候補は支持を失った</li></ul><p>本文の例が分かりやすいでしょう。重要なプレゼンの前に車が故障した話より、スライドなしで発表すると自分で決めた話のほうが、その人らしいと受け取られます。どちらも結果が悪かったとしても同じです。</p><h3 class="sh">なぜそうなるのか</h3><p>決め手は2つです。その出来事をリーダー本人がどこまで自分で選んだか。そして、それが部下に何を伝えるかです。</p><p>型破りな選択は、代償を払ってでも慣習に逆らうという意思を示します。挫折は人間らしさを見せて同情を誘いますが、その人の人格については何も教えてくれません。</p><p>搾取的な選択も主体性は示します。ただ、その人の判断には信用できない面がある、と露呈してしまいます。</p><p>もう一つの条件は、自分の口から語ることです。他人経由で知られた話は、中身が同じでも「さらけ出した」とは受け取られません。</p><h3 class="sh">場面で考える</h3><p>朝礼や店長会議で、経営者が自分の話をする場面を想像してください。「昔、事故に遭って大変だった」という話は、同情は集めても判断の基準は伝わりません。</p><p>「あのとき本部の推奨とは違う売り方を自分で選んだ。結果は失敗だったが、こう考えていた」。こちらのほうが、何を大事にする経営者なのかが伝わります。結果が失敗でも構わない、というのがこの研究の要点です。</p><p>逆に、身内をひいきした話や、誰かにツケを回した話を「正直に言うと」と笑い話にするのは逆効果です。正直さは伝わっても、判断への信頼が落ちます。</p><h3 class="sh">限界</h3><ul class="blist"><li>実験は架空のリーダーの投稿を読む方式。長く一緒に働く上司と部下の関係とは条件が違う</li><li>対象は米国と英国。日本の職場で「型破り」がどう受け取られるかは確かめられていない</li><li>どこまでが型破りで、どこからが規律違反かという線引きは、取得できた本文では示されていない</li></ul></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/15023" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">4</div>
+      <h2>社内行事を「忘れられるイベント」から「伝統」に変える4条件</h2>
+      <div class="fig"><div class="fig-t">行事を伝統にする手順</div><div class="flow"><div class="step"><b>目的と結ぶ</b><span>事業を超える大義を据える</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>参加を見せる</b><span>写真や体験談を全社で共有</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>同僚が誘う</b><span>口コミで参加が広がる</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>意味を保ち反復</b><span>恒例化しつつ形骸化を防ぐ</span></div></div><div class="fig-c">左から順に積み上げると、行事が「参加するもの」から「一員になるもの」に変わる</div></div>
+      <div class="sum"><h3 class="sh">行事はなぜ忘れられるのか</h3><p>会社は社員同士をつなぐために、集まりや催し、お祝いの場を開きます。それでも多くの行事は、終わればほとんど記憶に残りません。</p><p>イベントには日付と目的と段取りがあります。計画も予算化も評価もでき、四半期ごとの事業サイクルにも合います。それでも効果は一時的に終わりがちです。</p><p>儀式（リチュアル）は違います。価値は最初は見えにくいものの、回を重ねるごとに育ちます。イベントは一回きりの体験を与え、儀式は繰り返しを通じて共通のアイデンティティを作ります。</p><p>違いは、何をやるかではありません。参加する人にとって、それが何を意味するようになるかです。</p><h3 class="sh">伝統になると得られる3つのもの</h3><ul class="blist"><li>階層を越えた関係：大きな組織の人間関係は、勤務地・役職・部署に縛られがち。部署も拠点も違う同僚と日曜の朝に一緒に走るような活動からは、会議では生まれないつながりができる</li><li>共有された歴史：何年も同じ取り組みに参加すると、即席では作れない共通の思い出ができる。何をしたかだけでなく、誰と一緒に何を感じたかが組織の歴史になる</li><li>自発的な参加：会社に言われたからではなく、同僚に誘われて加わる人が出てくる</li></ul><p>3つ目は、行事が伝統になり始めた最初のサインでもあります。言葉づかいも変わります。イベントには「参加する」と言い、儀式には「自分もその一員だ」と感じるようになります。</p><p>参加した人は、他部署の初対面の人と過ごした楽しさを、まだ来ていない同僚に話します。その熱は、どんな公式の案内よりよく効きます。</p><h3 class="sh">伝統に変える4つの条件</h3><ul class="blist"><li>1. 意味のある目的と結びつける</li><li>2. 参加の広がりを見えるようにする</li><li>3. 社員同士の会話で広げる</li><li>4. 繰り返す。ただし形だけにしない</li></ul><p>1つ目は目的です。福利厚生やスポンサー活動として打ち出すより、事業上の利益を超えた共同の取り組み、たとえば支援活動として位置づけます。そうすると、役職や仕事上の義務とは関係なく関わる理由が生まれます。</p><p>2つ目は見せ方です。参加人数、個人の体験談、写真、みんなで達成したことを社内で共有します。結果を知らせるだけでなく、一人ひとりの参加が全体の取り組みの一部になっていることを見せるのが大事です。</p><p>3つ目は伝わり方です。社内広報だけに頼らず、参加した社員が自分の体験を語れる場を用意します。何が楽しかったか、誰と知り合ったか、なぜまた参加したいか。同僚からの誘いや熱意のほうが、上からのメッセージより参加を広げます。</p><p>4つ目は継続です。会社の年間予定に恒例として組み込めば、社員はそれを楽しみにし、覚えておくようになります。ただし、機械的にこなすだけになってはいけません。毎回、担当者が手をかけ、貢献をねぎらい、なぜ参加する価値があるのかを語り直すことが必要です。</p><h3 class="sh">場面で考える</h3><p>拠点が沖縄と福岡に分かれ、美容室と販売店で職種も違う会社を考えてみます。スタッフ同士は普段ほとんど顔を合わせません。年に一度の全社イベントを開いても、翌月には話題にも上らない。よくある状況です。</p><p>この論考に沿うなら、まず行事に会社の宣伝を超えた目的を据えます。参加者の写真や声を全店で共有します。そして、前回参加したスタッフが次の人を誘える形にします。これを毎年、意味を語り直しながら続けます。</p><h3 class="sh">別の見方と限界</h3><ul class="blist"><li>本文は実務家向けの提言で、定着率などの効果を測ったデータは示されていない</li><li>目的を掲げても、参加が実質的な強制になれば逆効果になりうる。本文も、参加は上からの義務ではなく同僚の誘いで広がるべきだとしている</li><li>成果が見えるまで時間がかかる。四半期ごとに評価すると、価値を見誤る可能性がある</li></ul></div>
+      <a class="src" href="https://www.imd.org/ibyimd/spanish-articles/por-que-algunos-eventos-corporativos-se-olvidan-y-otros-se-convierten-en-tradiciones/" target="_blank" rel="noopener">IMD ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">5</div>
+      <h2>階層は悪ではない。壊れた階層を直せばよい</h2>
+      <div class="fig"><div class="fig-t">階層の見方</div><div class="cmp"><div class="col"><div class="ch">従来の常識</div><ul><li>遅くて官僚的</li><li>リスクを避ける</li><li>生産性を下げる</li></ul></div><div class="col"><div class="ch">研究が示すこと</div><ul><li>機能すれば協調が進む</li><li>安全と予測可能性を生む</li><li>NBAでは勝利数が増加</li></ul></div></div><div class="fig-c">問題は階層の有無ではなく、機能しているかどうか</div></div>
+      <div class="sum"><h3 class="sh">通説への反論</h3><p>階層というと、官僚的で遅く、リスクを避け、生産性を下げるものと考えられがちです。スタンフォード大学のニール・ハレヴィ教授（組織行動学）は、問題は構造そのものではないと言います。階層がうまく機能しているかどうかが問題だ、という主張です。</p><p>教授は著書『Level Up』で、階層の不具合を見つけて直す方法を提案しています。</p><h3 class="sh">うまく機能する階層が満たすもの</h3><p>教授によると、うまく機能する階層は人間の基本的な欲求を満たします。</p><ul class="blist"><li>何かを成し遂げたいという欲求を支える</li><li>予測できる、確かだ、安全だという感覚を与える</li><li>互いの行動を調整しやすくする</li><li>分業を支える</li></ul><p>教授らが米プロバスケットボール（NBA）で行った研究では、年俸や出場時間の配分がより階層的なチームほど、シーズンの勝利数が多いという結果でした。</p><h3 class="sh">不調のサイン</h3><p>「うまくいっている」と思っていても、中をのぞくと兆候が見つかることがあるといいます。</p><ul class="blist"><li>定着率の悪化や離職</li><li>不満の広がり</li><li>情報を抱え込む人、周りを助けない人がいる</li><li>その結果、協力・個人の幸福・チームの成果・組織の成功が損なわれる</li></ul><h3 class="sh">正式な階層と非公式な階層</h3><p>点検は両方に及びます。正式な組織図の側では、「権限はあるのに、周囲から敬意を得ていない役職」が摩擦を生みます。</p><p>非公式な側では、役職に関係なく人を見下すような振る舞いをする個人が、対立のもとになります。</p><p>たとえば、店舗に指示はできるのに現場から信頼されていない本部の担当者がいれば、それは前者の典型かもしれません。階層をなくすより、その役職に敬意が伴う仕組みを作るほうが近道だ、というのが教授の立場です。</p><h3 class="sh">限界</h3><p>NBAの結果は、目標がはっきりしていて成果が勝敗で測れる組織の話です。一般の職場にどこまで当てはまるかは慎重に見る必要があります。具体的な修正策は、取得できた範囲には含まれていません。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="http://hbr.org/podcast/2026/12/hierarchies-arent-bad-most-just-need-fixing" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">6</div>
+      <h2>社風は職種を越えて、社員のリーダー像を染める</h2>
+      <div class="fig"><div class="fig-t">文化が染める5要素</div><div class="rel"><div class="hub">企業文化</div><div class="sats"><span class="sat">学び方</span><span class="sat">考え方</span><span class="sat">構想の仕方</span><span class="sat">取り組み方</span><span class="sat">やり遂げ方</span></div></div><div class="fig-c">同じ会社の社員は、職種が違ってもこの5つが似てくる</div></div>
+      <div class="sum"><h3 class="sh">見えないのに強い力</h3><p>企業文化は人の性格と同じで、目には見えないのに強い影響を及ぼします。P&amp;Gやマッキンゼーのように文化が強いとされる会社の出身者には、共通した特徴が見られます。</p><p>筆者らは人材コンサルティング会社ハイドリック・アンド・ストラグルズのシニア・パートナーです。企業文化はとりわけリーダーシップの型を左右する、と述べています。</p><h3 class="sh">調査と結果</h3><ul class="blist"><li>対象：100社超の企業幹部、数千人</li><li>比べたもの：学び方・考え方・構想の仕方・取り組み方・やり遂げ方</li><li>結果：同じ会社の社員は、職種が違っても、他社で同じ職種に就く人より30％似ていた</li><li>同じ傾向は、会社は違っても同じ業界・同じ地域で働く人の間にも見られた</li></ul><h3 class="sh">場面で考える</h3><p>仕事の進め方は職種で決まると思われがちです。この調査は、どの会社にいるかのほうが強く効くことを示しています。</p><p>業態の違う店舗を一つの会社で抱えている場合、職種が違ってもリーダーの型はそろっていく可能性がある、ということです。採用や幹部育成では、その会社の文化がどんな型を育てているかを意識する価値があります。</p><h3 class="sh">限界</h3><p>コンサルティング会社による調査で、取得できたのは冒頭だけです。測り方の詳細や、ホンダで働く米国人エンジニアの事例の中身は確認できていません。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14549" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">7</div>
+      <h2>お金をかけずに競合の動きを読む方法</h2>
+      <div class="fig"><div class="fig-t">競合情報の4状態</div><div class="mtx"><div class="ylab top">目的が判明</div><div class="grid"><div class="mcell"><b>新工場着工</b><span>狙いは分かるが実行力は不明</span></div><div class="mcell"><b>全体が読める</b><span>戦略判断に使える状態</span></div><div class="mcell"><b>手がかりなし</b><span>追加の調査が必要</span></div><div class="mcell"><b>特許出願</b><span>力はあるが使い道は不明</span></div></div><div class="ylab bot">目的が不明</div><div class="xlabs"><span>能力が不明</span><span>能力が判明</span></div></div><div class="fig-c">右上に近づけるように、欠けている側の情報を集める</div></div>
+      <div class="sum"><h3 class="sh">産業情報とスパイ活動は別物</h3><p>小さな会社が長期戦略を立てるには、事業環境を全体として理解する必要があります。重要なのに軽視されがちなのが、競合の能力や計画についての「産業情報」です。</p><p>産業情報と聞くと、機密を盗み合うスパイを思い浮かべるかもしれません。筆者は、それは違法な行為を伴う産業スパイとの混同だと言います。産業情報は基本的に、公開されていて入手できる情報です。</p><h3 class="sh">情報は断片でしか手に入らない</h3><p>展示会で聞き耳を立てるだけでは足りません。市場調査と同じように、手順を決めて集める必要があります。そして、手に入る情報はたいてい断片です。</p><ul class="blist"><li>能力は分かるが目的が分からない：競合が特許を出願しても、実際に使うかどうかは分からない</li><li>目的は分かるが能力が分からない：新工場の建設を始めても、予定の工期で完成できるかは分からない</li><li>両方分かることもあれば、両方分からないこともある</li></ul><h3 class="sh">小さな会社が知っておくべきこと</h3><p>大手の情報収集を脅威に感じる中小企業の経営者もいます。しかし、大企業でも独占禁止法に反してまで、原価や販売価格を特定の競合や業界団体に漏らすことはできません。</p><p>また筆者は、資金がないから調べられないという思い込みを戒めています。調査の中には、お金がまったくかからないものもあれば、少しだけかかるものもある、と書いています。</p><h3 class="sh">場面で考える</h3><p>近くに競合店が出店を発表したとします。目的（出店）は分かっても、人員や運営力（能力）はまだ分かりません。どちらが欠けているかを意識すると、次に何を調べるべきかが決まります。</p><h3 class="sh">限界</h3><p>かなり前に書かれた論文で、取得できたのは冒頭だけです。具体的な調査手法の一覧は確認できていません。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14448" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+  </div>
+  
+  <footer>
+    コンサルティングファーム・ビジネススクール・調査機関の19ソースから、
+    直近7日の公開分を収集し日本語に要約したもの。判断の前に各出典を確認してください。
+  </footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
