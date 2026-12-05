@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週のインサイト 2026-12-06</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+  }
+  :root[data-theme="dark"]{
+    --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+    --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+  }
+  /* Phone-first. Body text sits at 16px (never below -- iOS zooms on focus under 16px and
+     small type is the main complaint on a handset), the column is capped just above a
+     comfortable measure, and side padding stays generous so text never touches the edge. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;
+    padding:1.5rem 1.15rem 4rem;min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.5rem}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);
+    text-transform:uppercase;margin:0 0 .5rem}
+  h1{font-size:1.4rem;font-weight:700;letter-spacing:-.01em;line-height:1.45;
+    margin:0;text-wrap:balance}
+  .lede{font-size:1rem;color:var(--muted);margin:1.1rem 0 0;line-height:1.95}
+  .picks{display:flex;flex-direction:column;gap:1.15rem}
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.2rem 1.1rem;position:relative}
+  .n{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:.35rem}
+  .pick h2{font-size:1.12rem;font-weight:700;line-height:1.6;margin:0 0 .7rem;
+    letter-spacing:-.005em;text-wrap:balance}
+  /* No justify: on a narrow screen it opens rivers of white space between Japanese runs. */
+  .sum{font-size:1rem;color:var(--ink)}
+  .sum p{margin:0 0 .95rem}
+  .sum p:last-child{margin-bottom:0}
+  .sum .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;
+    flex-direction:column;gap:.5rem}
+  /* 本文中の小見出し: 長い解説を拾い読みできるようにする */
+  .sum .sh{font-size:.94rem;font-weight:700;color:var(--ink);margin:1.5rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sum .sh:first-child{margin-top:0}
+  .sum .blist li{position:relative;padding-left:1.1rem;line-height:1.85}
+  .sum .blist li::before{content:"";position:absolute;left:.2rem;top:.75em;
+    width:.32rem;height:.32rem;border-radius:50%;background:var(--accent)}
+  /* 図解の崩れ防止: 長い語も枠内で折り返し、幅が足りなければ横スクロールさせる */
+  .fig *{overflow-wrap:anywhere;word-break:normal;min-width:0}
+  /* 図解: CSS で組む（SVGだと縮小して読めなくなる）。縦積みなので幅の狭い画面でも崩れない */
+  .fig{margin:.9rem 0 1rem;padding:.9rem .85rem;border:1px solid var(--line);
+    border-radius:12px;background:var(--ground)}
+  .fig-t{font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--accent);
+    margin-bottom:.7rem}
+  .fig-c{font-size:.78rem;color:var(--muted);margin-top:.7rem;line-height:1.7}
+  .flow{display:flex;flex-direction:column;align-items:stretch;gap:.3rem}
+  .flow .step{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .7rem;text-align:center}
+  .flow .step b{display:block;font-size:.9rem;font-weight:700}
+  .flow .step span{display:block;font-size:.78rem;color:var(--muted);margin-top:.15rem;
+    line-height:1.6}
+  .flow .arr{text-align:center;color:var(--accent);font-size:.9rem;line-height:1}
+  /* 2x2 マトリクス: 経営フレームの定番。軸ラベルを外側に置いて象限を読ませる */
+  .mtx{display:flex;flex-direction:column;gap:.3rem}
+  .mtx .ylab{font-size:.72rem;color:var(--muted);text-align:center}
+  .mtx .grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+  .mtx .mcell{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .6rem;min-height:3.6rem;display:flex;flex-direction:column;
+    justify-content:center}
+  .mtx .mcell.empty{background:transparent;border-style:dashed;opacity:.5}
+  .mtx .mcell b{font-size:.86rem;font-weight:700;line-height:1.5}
+  .mtx .mcell span{font-size:.76rem;color:var(--muted);margin-top:.2rem;line-height:1.55}
+  .mtx .xlabs{display:flex;justify-content:space-between;font-size:.72rem;
+    color:var(--muted);padding:0 .2rem}
+  /* 横棒: 研究の効果量・前後差を数字で見せる */
+  .bars{display:flex;flex-direction:column;gap:.5rem}
+  .brow{display:flex;flex-direction:column;gap:.2rem}
+  .blab{font-size:.84rem;font-weight:600}
+  .blab .bnote{font-weight:400;color:var(--muted);font-size:.76rem;margin-left:.4rem}
+  /* grid: the bar track takes the leftover width and the number never wraps under it.
+     A percentage width inside a flex row was being resolved against the wrong box, which is
+     what made the bars overflow on a phone. */
+  .btrack{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.55rem;
+    align-items:center}
+  .bwrap{background:var(--line);border-radius:5px;height:1.35rem;overflow:hidden;width:100%}
+  .bbar{height:100%;background:var(--accent);border-radius:5px;opacity:.9}
+  .bval{font-size:.82rem;font-weight:700;color:var(--accent);
+    font-variant-numeric:tabular-nums}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+  .cmp .col{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .65rem}
+  .cmp .ch{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;
+    padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  .cmp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+  .cmp li{font-size:.86rem;line-height:1.6;padding-left:.75rem;position:relative}
+  .cmp li::before{content:"・";position:absolute;left:0;color:var(--faint)}
+  .rel{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+  .rel .hub{background:var(--accent);color:var(--card);border-radius:999px;
+    padding:.5rem 1.1rem;font-size:.9rem;font-weight:700}
+  .rel .sats{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+  .rel .sat{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:.35rem .75rem;font-size:.84rem}
+  @media (max-width:380px){ .cmp{grid-template-columns:1fr} }
+  /* Tap target: a bare inline link is hard to hit on a phone, so give it real height. */
+  .src{display:inline-block;margin-top:1rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  /* 今週の論文: 定義リストで「問い／検証／結果／含意／留意」を固定の型に見せる */
+  .papers{margin-top:2.2rem}
+  .sec{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:0 0 .9rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.1rem 1.05rem;margin-bottom:1rem}
+  .paper h3{font-size:1.02rem;font-weight:700;line-height:1.6;margin:0 0 .3rem;
+    text-wrap:balance}
+  .paper .auth{font-size:.78rem;color:var(--faint);margin-bottom:.75rem}
+  .paper dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);
+    gap:.5rem .8rem;align-items:start}
+  .paper dt{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.08em;
+    padding-top:.15rem;white-space:nowrap}
+  .paper dd{margin:0;font-size:.9rem;line-height:1.8;text-align:justify}
+  .paper .finds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+    gap:.35rem}
+  .paper .finds li{position:relative;padding-left:1rem;line-height:1.75}
+  .paper .finds li::before{content:"";position:absolute;left:.2rem;top:.72em;width:.3rem;
+    height:.3rem;border-radius:50%;background:var(--accent)}
+  @media (max-width:420px){ .paper dl{grid-template-columns:1fr;gap:.15rem .8rem}
+    .paper dt{margin-top:.5rem} }
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <header>
+    <p class="eyebrow">Weekly Insight</p>
+    <h1>今週のインサイト <span style="color:var(--faint);font-weight:500">2026-12-06</span></h1>
+    <p class="lede">今週は、AI・成長・チームという別々の題材から、ひとつの共通した問いが浮かび上がりました。「個人や一店舗の速さを、組織全体の成果にどうつなぐか」です。AIで個人は速くなるのにチームは遅くなる。信頼の厚いチームほど互いのけん制が緩む。売上を急ぐほど採算の欠陥が固まってしまう。どれも、部分を最適化すると全体が損なわれるという話です。AIについては「導入するかどうか」より「どう使い、どこでは使わないか」を問う研究が前に出てきました。店舗運営では、新製品の成否を店長個人の力が左右するという研究と、アップルストアが赤字から立地と接客で立て直した回想が並びます。読む順としては、まずAIとチームの調査を読み、次に規模拡大の論考とモノタロウの目標設定を続けて読むことをおすすめします。後の2本は、顧客1人あたりの採算から逆算するという同じ考え方を、理論と実践の両側から示しています。</p>
+    <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/weekly-insight/2026-12-06.html" data-title="週次インサイト 2026-12-06" data-kind="insight" data-date="2026-12-06" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  </header>
+  <div class="picks">
+    <article class="pick">
+      <div class="n">1</div>
+      <h2>AIで個人は速くなるがチームは遅くなる——高業績チームの使い方</h2>
+      <div class="fig"><div class="fig-t">高業績チームとの差</div><div class="bars"><div class="brow"><div class="blab">プロンプト共有（高業績）</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">67%</span></div></div><div class="brow"><div class="blab">プロンプト共有（平均）</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:29.9%"></div></div><span class="bval">20%</span></div></div><div class="brow"><div class="blab">上司がAIの弱点を理解（高業績）</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:82.1%"></div></div><span class="bval">55%</span></div></div><div class="brow"><div class="blab">上司がAIの弱点を理解（平均）</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:26.9%"></div></div><span class="bval">18%</span></div></div></div><div class="fig-c">どちらの項目も、高業績チームは平均の約3倍</div></div>
+      <div class="sum"><h3 class="sh">なぜAIで仕事が増えるのか</h3><p>AIは仕事を減らすための道具のはずです。ところが最近の研究では、AIのせいで週の労働時間がすでに3時間以上延びています。メールなどのやり取りにかかる時間も2倍以上になったといいます。</p><p>筆者らは、原因はチームワークが妨げられることにあると見ています。AIは個人を速くしますが、チームを遅くします。その経路は4つあります。</p><ul class="blist"><li>資料やメールが作りやすくなり、チーム全員が読む量が増える</li><li>増えた中身の多くが「ワークスロップ」（AIが量産した質の低い成果物）で、同僚が確認や修正をする羽目になる</li><li>以前なら不要と判断していた作業にまで手を出すようになる</li><li>すぐ答えを返すAIに頼って同僚に聞かなくなり、連携と信頼が弱まる</li></ul><h3 class="sh">調べ方</h3><p>筆者らは米国の知識労働者1021人を調査しました。その中から最も業績の高いチームの人を「スーパーチーム」として抜き出し、AIの使い方を他の人と比べました。</p><h3 class="sh">分かったこと</h3><p>スーパーチームの人は、「AIで仕事量が減った」と答える割合が2倍でした。同僚からワークスロップを受け取ることも、はっきり少なくなっていました。</p><p>注目すべきは、AIを控えていたわけではないことです。「常に使う」と答えた人は、スーパーチームで49%、平均的なチームで27%でした。むしろ多く使っています。差は使い方にありました。</p><ul class="blist"><li>AIを「考える相手」として扱う割合が約2倍。反論させ、追加で質問し、的外れな答えには理由を伝えてやり直させる</li><li>役立つプロンプトを同僚と共有している人が67%（平均的なチームは20%）</li><li>うまくいった使い方・失敗した使い方を定期的に話し合う割合が2倍以上</li><li>価値の低いAI作業をやめる話し合いをする割合が3倍</li><li>「上司はAIの苦手分野を分かっている」と答えた人が55%（平均的なチームは18%）</li></ul><h3 class="sh">なぜ差がつくのか</h3><p>平均的なチームは、AIの出力をそのまま使って次の作業へ進みます。そのしわ寄せが、同僚の確認作業になります。高業績チームは、自分の段階で出力を問い直して磨きます。手間はかかりますが、チーム全体の手戻りは減ります。</p><p>共有も効きます。1人がよい使い方を見つけるのは有益です。しかし20人が同じことを別々に見つけるのは無駄です。小さな発見を流し合うほど、チーム全体が賢くなります。</p><h3 class="sh">現場での形と、気をつけたいこと</h3><p>記事では各社の工夫が紹介されています。人材紹介会社Twillのルールは「アイデア出しにはAIを使ってよいが、同僚に送る文章は自分で書く」です。Fellowでは週1回の全社集会で、社員が持ち回りで自分のAI活用法を実演します。Instacartには、同僚のプロンプトを探して再利用できる社内の仕組みがあります。</p><p>反対の例がAmazonです。AIの利用目標を掲げ、社内ランキングを貼り出したところ、省いてよい作業を自動化して順位を上げる開発者が出ました。ランキングは撤去され、幹部は「AIのためにAIを使うのはやめてほしい」と伝えました。</p><p>複数の店舗を持つ会社なら、店長会でAI活用例を持ち回りで発表する、本部への報告書には確認済みかどうかを明記させる、といった形が考えられます。「AI利用率」を数値目標にすると、Amazonと同じ逆効果が起こりえます。</p><p>調査は米国の知識労働者の自己申告にもとづいています。上手に使うから業績が上がるのか、業績の高いチームだから上手に使えるのか、その向きはこの調査だけでは決められません。店頭の接客のように文書が中心でない仕事にどこまで当てはまるかも、本文からは分かりません。</p></div>
+      <a class="src" href="http://hbr.org/2026/12/ai-makes-individuals-faster-but-teams-slower" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">2</div>
+      <h2>規模拡大を急ぐほど成功は遠のく——まず採算の基盤を固める</h2>
+      <div class="fig"><div class="fig-t">成長優先と基盤優先</div><div class="cmp"><div class="col"><div class="ch">成長優先（従来の常識）</div><ul><li>まず売上と顧客数</li><li>赤字の価格でも拡大</li><li>値上げは後で考える</li></ul></div><div class="col"><div class="ch">基盤優先（筆者らの提案）</div><ul><li>まず1件ごとの採算</li><li>成長ペースを意図的に抑える</li><li>収益とコストを先に検証</li></ul></div></div><div class="fig-c">左は欠陥が後から直せず、右は拡大前に直す</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>スタートアップは何よりもまず成長を優先すべきだ——起業家の間では、長くこれが常識とされてきました。筆者らはこれに異を唱えます。1件ごとの採算が弱いまま規模を急ぐと、欠陥のあるビジネスモデルが固まり、後から直せなくなるというのです。</p><p>象徴的なのがウィーワークです。「働くことを再定義する」という壮大な構想と自社開発のプラットフォームを掲げ、不動産業ではなくテクノロジー企業並みの評価を求めました。投資家から数十億ドルを集めましたが、その後、一気に経営危機に陥りました。</p><h3 class="sh">どう調べたか</h3><ul class="blist"><li>2025年に、過去10年間でユニコーン企業（企業価値が非常に高い未上場企業）になった1000社以上を調査</li><li>過去10年にわたり、消費者市場・ファッションEC・ドローン・クリーンテック・金融・教育テックなどの分野で、創業者・投資家・取締役に250件以上のインタビュー</li><li>筆者は、ワシントン大学フォスター校の教授、OpenAIで個人向けサブスクリプションの分析を統括する人物、スタンフォード大学の戦略論の教授</li></ul><h3 class="sh">分かったこと</h3><p>1000社以上のうち、上場して成功を収めた企業は150社に満たない数でした。筆者らは、失敗の多くは運の悪さではなく、「まず成長」という誤った教えに従った結果だと見ています。</p><p>筆者らが示す対案は「基盤優先」です。</p><ul class="blist"><li>意図的に成長のペースを落とす</li><li>収益とコストの両面からビジネスモデルを検証する</li><li>基盤を固めてから拡大する</li></ul><p>筆者らによれば、中小企業や大企業の新規事業でも同じパターン、同じ過ちが繰り返されています。</p><h3 class="sh">カギになる「ユニットエコノミクス」</h3><p>ユニットエコノミクスとは、1単位売れるごとに増える収益と費用のことです。粗利だけを見るのではありません。顧客の獲得にかかる費用やサポート費用など、1単位あたりのあらゆるコストを含めて考えます。</p><p>この視点がないと、顧客が熱心に支持する製品の市場拡大ばかりに目が向きます。その結果、生産や販売にかかるコストを下回る価格をつけてしまいます。</p><h3 class="sh">なぜ「後で値上げ」は効かないのか</h3><p>ムービーパスは、月額定額で映画が実質見放題になるサービスで、数百万人の顧客を集めました。しかし、ほぼすべての取引で赤字を出していました。顧客が払える価格には上限があり、映画館がチケットを出せる価格には下限があったからです。同社は破産を申請しました。</p><p>経営陣は、値上げすれば後で直せると考えていたのかもしれません。しかし筆者らは、製品が市場に受け入れられることと採算は強く結びついていると言います。成長が始まってから大幅な値上げや高コストなサービスの見直しに成功した例は、ごくわずかしか思い浮かばないそうです。</p><p>バフェットの言葉も引用されています。最悪のビジネスとは、急速に成長し、そのために多額の資本を必要としながら、ほとんど利益を生まないビジネスだ、というものです。</p><h3 class="sh">場面と、別の見方</h3><p>たとえば、初回の大幅割引で客を集める美容室の新店を考えてみてください。来店数が伸びても、割引と広告費を含めた1人あたりの採算が赤字なら、店を増やすほど赤字も膨らみます。通常価格に戻した途端に、客が離れるおそれもあります。</p><p>一方で、規模が大きくなるほど採算が良くなる事業なら、先に規模を取る判断にも理があるという見方もありえます。筆者らも、後から直せた例がゼロだとは言っていません。</p><p>研究の中心は、ベンチャーキャピタルから出資を受けたスタートアップです。中小企業にも同じパターンがあるという点は、取得できた本文の中では根拠の詳細が示されていません。</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/15235" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">3</div>
+      <h2>モノタロウ流・根拠ある目標の立て方——実践して計画へ</h2>
+      <div class="fig"><div class="fig-t">目標が計画になるまで</div><div class="flow"><div class="step"><b>まず実践</b><span>30万点を入力しネットで開店</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>現場で学ぶ</b><span>大企業向けは割高で不評</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>軸足を移す</b><span>中小企業向けの定価通販へ</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>計画に変わる</b><span>LTVから成長の速さを逆算</span></div></div><div class="fig-c">左から右へ、試行錯誤が計算できる計画に変わる</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>数値目標の多くは、「これくらい伸ばしたい」という願望から作られます。モノタロウは、根拠のない数値目標を排し、データと仮説の検証にもとづいて目標を立ててきました。</p><p>創業27年目の今も年率10%以上で成長を続けています。2026年度の計画は、連結売上高3813億円、営業利益530億円です。話し手は、2000年の創業時から関わり、2012年から2023年末まで社長を務めた鈴木会長です。</p><h3 class="sh">狙いの付け方</h3><p>事業は住友商事の社内ベンチャーとして始まりました。創業者の瀬戸欣哉氏が狙ったのは、原材料ではなく間接資材です。ネジや手袋のように、工場や工事現場で使う消耗品のことです。</p><ul class="blist"><li>鋼材は供給元が5社ほどしかなく、ネット上の市場は必要ない</li><li>間接資材は、調達金額では約2割なのに、調達にかかる時間では約8割を占める</li><li>すぐに必要なものでも、調達先を探したり交渉したりするのに時間がかかる</li></ul><p>金額は小さいのに手間は大きい。だからこそ、便利さへの需要が高いと見込んだのです。</p><h3 class="sh">最初のつまずきと方向転換</h3><p>立ち上げ当初、鈴木氏はアルバイトとともに、紙のカタログにある30万点の商品情報を6カ月かけてエクセルに入力しました。しかし、ネットショップを開いても売れませんでした。回線は遅く、従来の業者に電話したほうが早かったからです。</p><p>当初は大企業向けの購買システムを想定していました。本社の購買部門は歓迎してくれました。しかし当時の購買力では、かえって割高になる商品が多く、現場からは不評でした。</p><p>一方、調達量の少ない中小企業向けに、手袋やマスクを定価（ワンプライス）で売る通販には手応えがありました。そこで軸足を移しました。初めはネットにこだわらず、チラシやファックスで確実に顧客を獲得していきました。</p><p>鈴木氏は、理念はそのままで手法を変えただけだと言います。大企業向けやネットにこだわっていたら、3年ほどで撤退していたかもしれないと振り返っています。</p><h3 class="sh">「目標」が「計画」に変わる</h3><p>売上が立つと、いろいろなことが計算できるようになりました。</p><ul class="blist"><li>30人規模の金属加工工場が1回買ってくれると、1年後の売上はどのくらいになるか</li><li>そうした顧客がどれだけ積み上がれば黒字化できるか</li><li>新規顧客1件ごとに顧客生涯価値（LTV）がどれだけ増えれば、どのくらいの速さで成長できるか</li></ul><p>こうして、願望としての「目標」ではなく、根拠のある「計画」が立てられるようになったといいます。</p><h3 class="sh">置き換えると、そして限界</h3><p>これは、顧客1人の価値を起点にして逆算する考え方です。たとえば美容室なら、新規客1人が1年で何回来店し、いくら使うかを数えます。それが分かれば、新規集客にいくらまでかけてよいか、何人集めれば目標に届くかを逆算できます。</p><p>ただし、これは成功した企業の当事者による振り返りです。うまくいかなかった似た試みとの比較はありません。また、計算ができるようになったのは売上が立ってからです。立ち上げ初期は試行錯誤するしかなかった、という点も読み落とさないでください。</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/15237" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">4</div>
+      <h2>新製品の成否は店長で決まる——616人の異動データから</h2>
+      <div class="fig"><div class="fig-t">人と立地を切り分ける</div><div class="flow"><div class="step"><b>本部が配属</b><span>店長616人が頻繁に異動</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>新製品を展開</b><span>229店で4093件を追跡</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>店長ごとに比較</b><span>異動の前後で業績を見る</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>店長の力が判明</b><span>どこでも平均以上の人がいる</span></div></div><div class="fig-c">異動を利用して、立地の効果と人の効果を分ける</div></div>
+      <div class="sum"><h3 class="sh">何を調べたか</h3><p>新製品の設計・販促・発売には多くの労力が注がれます。しかし新しい研究によると、製品を本当に軌道に乗せるには、売場を仕切る人物にも細心の注意を払うべきだといいます。</p><ul class="blist"><li>対象：コロンビアの大手スーパーマーケットチェーン（109都市・229店舗）</li><li>期間：2017〜2019年</li><li>追跡した新製品の展開：4093件</li><li>店長：616人。配属は本部が決め、別の市場へ頻繁に異動する</li></ul><h3 class="sh">分かったこと</h3><p>店長一人ひとりと店舗の業績の間には、有意な相関がありました。勤務地が変わっても、一貫して平均以上の業績を挙げる店長がいたのです。</p><h3 class="sh">この調べ方の意味</h3><p>店長が頻繁に異動するため、「立地が良いから売れた」のか「店長が良いから売れた」のかを切り分けやすくなっています。どの店に移っても成果が続くなら、それは店長個人の力だと考えられます。</p><p>キャリアショップで新機種や新料金プランを投入したときの、店舗ごとの差を思い浮かべてください。差を立地や客層のせいにする前に、店長の異動前後で数字を比べると、店長の力が見えてくる可能性があります。</p><h3 class="sh">限界</h3><p>取得できた本文は冒頭だけでした。店長のどんな能力が効くのか、効果がどれくらい大きいのかは分かりません。スーパーの新製品での結果が、ほかの業態にどこまで当てはまるかも確認できていません。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/15226" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">5</div>
+      <h2>信頼しすぎるチームは成果を落とす——自律チームに相互確認を</h2>
+      <div class="fig"><div class="fig-t">信頼の通説と研究</div><div class="cmp"><div class="col"><div class="ch">従来の常識</div><ul><li>信頼が高いほど成果が出る</li><li>信頼が自主性を生む</li></ul></div><div class="col"><div class="ch">研究が示すこと</div><ul><li>自律チームでは信頼が逆効果</li><li>けん制が消え無関心に</li><li>意識的な相互確認が必要</li></ul></div></div><div class="fig-c">自律性が高いときほど、右側の考え方が当てはまる</div></div>
+      <div class="sum"><h3 class="sh">通説への疑問</h3><p>チームには信頼が欠かせず、それが素早く自主的な行動を促す——一般にはそう考えられています。しかし、ワシントン大学セントルイス校で組織行動学を研究するクラウス・ランフレッド教授は、信頼が行き過ぎると成果が下がることがあると指摘します。</p><h3 class="sh">調べ方</h3><ul class="blist"><li>対象：MBAの学生が自主運営する71チーム</li><li>期間：4カ月</li><li>課題：財務分析、マーケティング計画、ビジネスケースの作成など。最後に教員や業界の専門家の前で発表し、成果を競う</li><li>測定したもの：チーム内の信頼、互いの仕事の確認（相互の監視）、自律性の程度</li><li>課題の進め方は、すべて学生に任された</li></ul><h3 class="sh">分かったこと</h3><p>メンバーがそれぞれ自主的に作業する、自律性の高いチームでは、多くの場合、信頼が成果を損なっていました。</p><p>理由は、信頼しきっているために仲間同士のけん制が健全に働かないことです。ほかのメンバーの行動に無関心になり、作業の進め方と協力が妨げられます。</p><h3 class="sh">含意と場面</h3><p>自律性が高く信頼が厚いチームほど、意識的に互いの仕事を確認し合うことが大切です。本文の見出しは、確認を強めても関係性は揺るがないことを示しています。</p><p>たとえば、仲の良いベテランだけで回している店舗を思い浮かべてください。「あの人なら大丈夫」と任せきりにすると、手順の抜けに誰も気づきません。進み具合を見せ合う短い時間は、疑いの表れではなく、仕組みとして定例にできます。</p><h3 class="sh">限界</h3><p>対象はMBA学生の期間限定のチームで、職場で続いていくチームとは条件が違います。本文は途中で切れており、効果の大きさは分かりません。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14546" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">6</div>
+      <h2>アップルストアはどう黒字化したか——立地と接客の作り直し</h2>
+      <div class="fig"><div class="fig-t">初期店舗の売上不足</div><div class="bars"><div class="brow"><div class="blab">初期の年間売上</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:66.7%"></div></div><span class="bval">10百万ドル</span></div></div><div class="brow"><div class="blab">損益分岐点</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">15百万ドル</span></div></div></div><div class="fig-c">初期の店舗は、損益分岐点の3分の2しか売れていなかった</div></div>
+      <div class="sum"><h3 class="sh">出発点のギャップ</h3><p>ロン・ジョンソンは、スティーブ・ジョブズとともにアップルストアを作った人物です。2人が出会ったとき、アップルの製品は4つだけで、小さなテーブルに収まりました。ジョンソンの前職ターゲットでは、1店舗に10万品目が並んでいました。「これで全部？」と彼は尋ねたといいます。</p><p>2人は毎週火曜日、クパチーノ近くの倉庫で、約6000平方フィートの店舗を設計しました。半分は売るための空間、もう半分は買うことへの不安を取り除くための空間でした。</p><h3 class="sh">最初は赤字だった</h3><p>今では一夜にして成功したように見えますが、すぐに当たったわけではありません。</p><ul class="blist"><li>初期の店舗の年間売上：1000万ドル</li><li>損益分岐に必要な売上：1500万ドル</li><li>対応：店を少し小さくし、ジョブズのお気に入りだった部分を削った</li></ul><h3 class="sh">何が効いたのか</h3><p>転機は2つありました。1つは立地です。車で10マイル走らせるのではなく、モールの中を10フィート寄り道すれば済む場所に出しました。最初の出店地は、300の候補から選んだといいます。</p><p>もう1つは運営です。売場を、小売店というより五つ星ホテルのように回しました。ジーニアスバーの雰囲気も、ホテルのバーから借りたものです。</p><h3 class="sh">失敗からの教訓</h3><p>ジョンソンはその後、JCペニーの経営を任されました。ジョブズは引き受けるなと警告していました。彼は、世界最高の人材と働くことの大切さを、それを失ってから知りました。取締役会や従業員の理解を得ないまま急いで動き、本人はこの経験を「大惨事」と呼んでいます。</p><h3 class="sh">店舗運営への示唆と限界</h3><p>示唆は2つあります。1つは、客の普段の動線から何歩離れているかを立地の物差しにすること。もう1つは、売場の一部を「売らない場所」にして、購入前の不安を取り除くことです。携帯ショップで客が抱える料金や手続きへの不安は、まさにこれに当たります。</p><p>ただし、これは当事者1人の回想であり、検証された法則ではありません。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://fs.blog/knowledge-project-podcast/ron-johnson/" target="_blank" rel="noopener">Farnam Street ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">7</div>
+      <h2>学習目標と成果目標は同時に追わない——109チームの調査</h2>
+      <div class="fig"><div class="fig-t">調査で見たもの</div><div class="rel"><div class="hub">16週間の調査</div><div class="sats"><span class="sat">109チーム</span><span class="sat">優先した目標</span><span class="sat">協力の質</span><span class="sat">仕事の意味</span><span class="sat">成果の評価</span></div></div><div class="fig-c">どの目標を優先したかと、協力・意味・成果の関係を見ている</div></div>
+      <div class="sum"><h3 class="sh">問い</h3><p>新しいスキルの習得に励むことは、チームの成果や仕事のやりがいを高めるのでしょうか。記事の見出しは、「学習と成果を同時に追い求めてはいけない」と結論づけています。</p><p>新人に「早く仕事を覚えて」と「今月の数字を出して」を同時に求める場面は、多くの店舗にあります。そうした場面に関わる問いです。</p><h3 class="sh">調べ方</h3><ul class="blist"><li>対象：北米の大手住宅ローン会社の109チーム</li><li>期間：16週間</li><li>最後に、マネジャーが標準化された指標で各チームの成果を評価</li></ul><p>各チームが報告したのは、次の3点です。</p><ul class="blist"><li>優先していた目標</li><li>協力の質</li><li>仕事に意味を感じられたか</li></ul><h3 class="sh">読むときの注意</h3><p>取得できた本文は、調査の設計まででした。どんな条件で両立が難しくなるのか、数字はどうだったのかは分かりません。見出しの結論を自社の育成方針にそのまま当てはめるのは控えたほうがよいでしょう。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/15225" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+  </div>
+  
+  <footer>
+    コンサルティングファーム・ビジネススクール・調査機関の19ソースから、
+    直近7日の公開分を収集し日本語に要約したもの。判断の前に各出典を確認してください。
+  </footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
