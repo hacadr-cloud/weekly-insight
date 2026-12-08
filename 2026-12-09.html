@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週のインサイト 2026-12-09</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+  }
+  :root[data-theme="dark"]{
+    --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+    --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+  }
+  /* Phone-first. Body text sits at 16px (never below -- iOS zooms on focus under 16px and
+     small type is the main complaint on a handset), the column is capped just above a
+     comfortable measure, and side padding stays generous so text never touches the edge. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;
+    padding:1.5rem 1.15rem 4rem;min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.5rem}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);
+    text-transform:uppercase;margin:0 0 .5rem}
+  h1{font-size:1.4rem;font-weight:700;letter-spacing:-.01em;line-height:1.45;
+    margin:0;text-wrap:balance}
+  .lede{font-size:1rem;color:var(--muted);margin:1.1rem 0 0;line-height:1.95}
+  .picks{display:flex;flex-direction:column;gap:1.15rem}
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.2rem 1.1rem;position:relative}
+  .n{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:.35rem}
+  .pick h2{font-size:1.12rem;font-weight:700;line-height:1.6;margin:0 0 .7rem;
+    letter-spacing:-.005em;text-wrap:balance}
+  /* No justify: on a narrow screen it opens rivers of white space between Japanese runs. */
+  .sum{font-size:1rem;color:var(--ink)}
+  .sum p{margin:0 0 .95rem}
+  .sum p:last-child{margin-bottom:0}
+  .sum .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;
+    flex-direction:column;gap:.5rem}
+  /* 本文中の小見出し: 長い解説を拾い読みできるようにする */
+  .sum .sh{font-size:.94rem;font-weight:700;color:var(--ink);margin:1.5rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sum .sh:first-child{margin-top:0}
+  .sum .blist li{position:relative;padding-left:1.1rem;line-height:1.85}
+  .sum .blist li::before{content:"";position:absolute;left:.2rem;top:.75em;
+    width:.32rem;height:.32rem;border-radius:50%;background:var(--accent)}
+  /* 図解の崩れ防止: 長い語も枠内で折り返し、幅が足りなければ横スクロールさせる */
+  .fig *{overflow-wrap:anywhere;word-break:normal;min-width:0}
+  /* 図解: CSS で組む（SVGだと縮小して読めなくなる）。縦積みなので幅の狭い画面でも崩れない */
+  .fig{margin:.9rem 0 1rem;padding:.9rem .85rem;border:1px solid var(--line);
+    border-radius:12px;background:var(--ground)}
+  .fig-t{font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--accent);
+    margin-bottom:.7rem}
+  .fig-c{font-size:.78rem;color:var(--muted);margin-top:.7rem;line-height:1.7}
+  .flow{display:flex;flex-direction:column;align-items:stretch;gap:.3rem}
+  .flow .step{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .7rem;text-align:center}
+  .flow .step b{display:block;font-size:.9rem;font-weight:700}
+  .flow .step span{display:block;font-size:.78rem;color:var(--muted);margin-top:.15rem;
+    line-height:1.6}
+  .flow .arr{text-align:center;color:var(--accent);font-size:.9rem;line-height:1}
+  /* 2x2 マトリクス: 経営フレームの定番。軸ラベルを外側に置いて象限を読ませる */
+  .mtx{display:flex;flex-direction:column;gap:.3rem}
+  .mtx .ylab{font-size:.72rem;color:var(--muted);text-align:center}
+  .mtx .grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+  .mtx .mcell{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .6rem;min-height:3.6rem;display:flex;flex-direction:column;
+    justify-content:center}
+  .mtx .mcell.empty{background:transparent;border-style:dashed;opacity:.5}
+  .mtx .mcell b{font-size:.86rem;font-weight:700;line-height:1.5}
+  .mtx .mcell span{font-size:.76rem;color:var(--muted);margin-top:.2rem;line-height:1.55}
+  .mtx .xlabs{display:flex;justify-content:space-between;font-size:.72rem;
+    color:var(--muted);padding:0 .2rem}
+  /* 横棒: 研究の効果量・前後差を数字で見せる */
+  .bars{display:flex;flex-direction:column;gap:.5rem}
+  .brow{display:flex;flex-direction:column;gap:.2rem}
+  .blab{font-size:.84rem;font-weight:600}
+  .blab .bnote{font-weight:400;color:var(--muted);font-size:.76rem;margin-left:.4rem}
+  /* grid: the bar track takes the leftover width and the number never wraps under it.
+     A percentage width inside a flex row was being resolved against the wrong box, which is
+     what made the bars overflow on a phone. */
+  .btrack{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.55rem;
+    align-items:center}
+  .bwrap{background:var(--line);border-radius:5px;height:1.35rem;overflow:hidden;width:100%}
+  .bbar{height:100%;background:var(--accent);border-radius:5px;opacity:.9}
+  .bval{font-size:.82rem;font-weight:700;color:var(--accent);
+    font-variant-numeric:tabular-nums}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+  .cmp .col{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .65rem}
+  .cmp .ch{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;
+    padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  .cmp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+  .cmp li{font-size:.86rem;line-height:1.6;padding-left:.75rem;position:relative}
+  .cmp li::before{content:"・";position:absolute;left:0;color:var(--faint)}
+  .rel{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+  .rel .hub{background:var(--accent);color:var(--card);border-radius:999px;
+    padding:.5rem 1.1rem;font-size:.9rem;font-weight:700}
+  .rel .sats{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+  .rel .sat{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:.35rem .75rem;font-size:.84rem}
+  @media (max-width:380px){ .cmp{grid-template-columns:1fr} }
+  /* Tap target: a bare inline link is hard to hit on a phone, so give it real height. */
+  .src{display:inline-block;margin-top:1rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  /* 今週の論文: 定義リストで「問い／検証／結果／含意／留意」を固定の型に見せる */
+  .papers{margin-top:2.2rem}
+  .sec{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:0 0 .9rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.1rem 1.05rem;margin-bottom:1rem}
+  .paper h3{font-size:1.02rem;font-weight:700;line-height:1.6;margin:0 0 .3rem;
+    text-wrap:balance}
+  .paper .auth{font-size:.78rem;color:var(--faint);margin-bottom:.75rem}
+  .paper dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);
+    gap:.5rem .8rem;align-items:start}
+  .paper dt{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.08em;
+    padding-top:.15rem;white-space:nowrap}
+  .paper dd{margin:0;font-size:.9rem;line-height:1.8;text-align:justify}
+  .paper .finds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+    gap:.35rem}
+  .paper .finds li{position:relative;padding-left:1rem;line-height:1.75}
+  .paper .finds li::before{content:"";position:absolute;left:.2rem;top:.72em;width:.3rem;
+    height:.3rem;border-radius:50%;background:var(--accent)}
+  @media (max-width:420px){ .paper dl{grid-template-columns:1fr;gap:.15rem .8rem}
+    .paper dt{margin-top:.5rem} }
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <header>
+    <p class="eyebrow">Weekly Insight</p>
+    <h1>今週のインサイト <span style="color:var(--faint);font-weight:500">2026-12-09</span></h1>
+    <p class="lede">今週の論考には、はっきりした共通点があります。AIや制度、ツールといった道具よりも、それを使う人の順序と習慣のほうが大事だ、という点です。去年までのAIの論考は「導入するか、どこに使うか」が中心でした。今週は「AIを使いながら、自分の思考力をどう保つか」「AIで何を書き残せるか」に重心が移っています。睡眠の論考も同じ構図です。アプリやトラッカーが普及しても、リーダーの睡眠不足は10年前とほとんど変わっていません。変化を決めているのは、職場が何を容認し、何をほめているかという文化でした。バフェットの事例もこの延長にあり、権限ではなく「長く同じ判断を続けること」で信頼を積む話です。読む順は、まず睡眠の論考で自分と幹部の足元を確かめてください。次にAIとの付き合い方（TRV）とゲーム理論の2本で、判断の型を手に入れるのがおすすめです。バフェットの論考と、原材料高のときの価格決め、組織を内側から変える方法の2本は、その後で落ち着いて読んでください。最後に「今週の論文」で、AIがベテランのノウハウを新しい会社にどう引き継げるかを扱った研究を紹介します。</p>
+    <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/weekly-insight/2026-12-09.html" data-title="週次インサイト 2026-12-09" data-kind="insight" data-date="2026-12-09" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  </header>
+  <div class="picks">
+    <article class="pick">
+      <div class="n">1</div>
+      <h2>リーダーの睡眠不足は10年改善せず、原因は職場文化</h2>
+      <div class="fig"><div class="fig-t">週4日以上の睡眠不足</div><div class="bars"><div class="brow"><div class="blab">2016年<span class="bnote">約200人</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">43%</span></div></div><div class="brow"><div class="blab">2026年<span class="bnote">1009人</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:90.7%"></div></div><span class="bval">39%</span></div></div><div class="brow"><div class="blab">睡眠を記録</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:90.7%"></div></div><span class="bval">39%</span></div></div><div class="brow"><div class="blab">記録しない</div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:88.4%"></div></div><span class="bval">38%</span></div></div></div><div class="fig-c">10年でほぼ変わらず、トラッカーの有無でも差がない</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>睡眠不足が判断の質を落とすことは、昔から言われてきました。この10年で睡眠への関心は大きく高まっています。ベストセラーが生まれ、睡眠トラッカーが普及し、企業はアプリや昼寝スペースに予算を使うようになりました。</p><p>それで、リーダーの睡眠は良くなったのでしょうか。筆者は睡眠神経科学者で、元マッキンゼーのコンサルタントです。10年前に行った調査を、2026年の夏にもう一度行いました。</p><h3 class="sh">どう調べたか</h3><ul class="blist"><li>2016年：世界の約200人のリーダーを調査</li><li>2026年夏：米国の管理職と経営幹部1009人を調査</li><li>質問：週4日以上、十分に眠れていないか。睡眠不足はリーダーシップに影響すると思うか</li></ul><p>筆者は以前、睡眠不足がリーダーの行動を損なうことも示しています。根拠は、マッキンゼーが81の組織の18万9000人を分析した調査です。その調査で、有能なリーダーとそうでない人を分けていたのは次の4つの行動でした。</p><ul class="blist"><li>成果を重視する</li><li>問題を上手に解決する</li><li>多様な視点を求める</li><li>他者をサポートする</li></ul><p>睡眠不足になると、4つとも目に見えて損なわれます。</p><h3 class="sh">分かったこと</h3><ul class="blist"><li>週4日以上睡眠不足のリーダーは、2016年が43％、2026年が39％。意味のある変化はない</li><li>睡眠を記録している人で39％、記録していない人で38％。トラッカーが役立っている様子はない</li><li>「睡眠不足はリーダーシップにほぼ影響しない」と答えた人は、46％から48％へ</li><li>週4日以上睡眠不足の人でも、36％が「影響はない」と答えた</li></ul><p>大事なのは最後の数字です。疲れた脳は、自分の状態を正しく判断できません。睡眠不足が続いたあとの不調を人が軽く見積もることは、研究でも示されています。</p><h3 class="sh">なぜ部下まで眠れなくなるのか</h3><p>組織行動学者のクリストファー・バーンズは、リーダーが十分に眠れなかった翌日の行動を調べました。部下をあざける、人前でけなす、無視するといった行動が増えていました。</p><p>ギャラップの推定では、チームのエンゲージメントのばらつきの70％以上は、マネジャーで説明できます。一人のリーダーの寝不足が、チーム全体の一日を台無しにするということです。</p><p>バーンズのチームは3つの研究で、「上司が睡眠より仕事を優先しているか」も従業員に尋ねました。上司の次のような行動を見ている人ほど、本人も睡眠不足でした。</p><ul class="blist"><li>少ない睡眠で乗り切ったことを自慢する</li><li>ほとんどの人が寝ている時間にメッセージを送る</li><li>午前3時に返信した人をほめる</li></ul><p>そうした上司の下で寝不足になった人ほど、翌日の職場で倫理的に問題のある行動を取る傾向もありました。</p><p>筆者の結論は明快です。アプリや制度では変わりません。本当に効くのは職場の文化、つまり組織が「何を容認し、何を評価するか」です。</p><h3 class="sh">現場に置き換えると</h3><p>たとえば、店長が深夜にLINEで翌日のシフト変更を流したとします。翌朝より前に返信したスタッフを「対応が早い」とほめる。悪気はなくても、スタッフは「夜も反応する人が評価される」と受け取ります。</p><p>経営会議も同じです。全員が寝不足を隠したまま、重要な決定を下しているかもしれません。手を打つなら、睡眠アプリを配るより先に、深夜の連絡とそれをほめる習慣を見直すほうが筋がよいということです。</p><h3 class="sh">別の見方と限界</h3><p>睡眠は個人の問題で、会社が口を出すことではないという考え方もあります。ただこの研究は、上司の言動という会社側の要因が、部下の睡眠を左右していることを示しています。</p><p>限界もあります。2016年は世界の約200人、2026年は米国の1009人と、対象が違います。厳密に同じ集団を比べたものではありません。睡眠不足かどうかも自己申告です。筆者が考案した点検法「リカバリーチェック」の中身は、取得できた本文には含まれていませんでした。</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/15016" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">2</div>
+      <h2>AIに考えさせすぎると思考力が衰える――TRVの3段階で防ぐ</h2>
+      <div class="fig"><div class="fig-t">AIを使う順番</div><div class="flow"><div class="step"><b>Think</b><span>AIを開く前に一人で考える</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>Refine</b><span>AIに反論させて考えを磨く</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>Validate</b><span>最終判断は自分で下す</span></div></div><div class="fig-c">左から順に進め、最初の工程をAIに渡さない</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>文章を書くとき、まずAIに下書きを作らせて、自分は手直しだけする。便利ですが、代償があると指摘する人がいます。UCバークレー・ハースの認知神経科学者、サハル・ユセフです。</p><p>「考えることをAIに任せすぎると、AIなしでうまく考える力が少しずつ失われる」と彼女は言います。</p><p>ユセフは脳を筋肉にたとえます。脳には、使い方に応じて物理的に組み変わる性質（可塑性）があります。筋肉は負荷をかけると育ち、使わないと衰えます。脳も同じで、考える工程を飛ばすと考える力が落ちていくという説明です。</p><h3 class="sh">どう調べたか</h3><p>ユセフは学部生向けに新しい授業を開き、学生に9週間のデジタル・デトックスを課しました。授業名は「心・機械・意味：デジタル時代を意図的に生きる」です。</p><p>参加した学生には、次の変化が見られました。</p><ul class="blist"><li>不安、抑うつ、孤独感が減った</li><li>注意を保てる時間が長くなった</li><li>流動性知能（初めて見る問題を解く力）が上がった</li></ul><p>予備的なデータでは、悪影響を防ぐ要因がひとつ目立ちました。マインドフルネスです。ユセフはこれを、スクロールや雑念に流されず、今この瞬間に注意をとどめる力と定義しています。鍛えられる力で、練習するほど普段からその状態でいられるようになるといいます。</p><h3 class="sh">TRVフレームワーク</h3><p>AIと健全に付き合うために、ユセフが作ったのがTRVです。</p><ul class="blist"><li>Think（考える）：AIを開く前に、最初の頭の作業を一人で行う。骨子を書く、思いつくことを全部書き出す、粗い下書きを作る</li><li>Refine（磨く）：AIは代わりに作業してくれる存在ではなく、スパーリング相手として使う。ユセフはAIに、自分に反対して言い返すよう指示している</li><li>Validate（確かめる）：最終判断は自分で下す。自分の名前が載るものを、AIに承認させない</li></ul><h3 class="sh">なぜ順番が大事なのか</h3><p>ユセフはAIを敵だとは考えていません。問題にしているのは使う順番です。彼女は「何の練習をやめるのか、慎重に選べ」と言います。</p><p>白紙を前に、自分の考えと格闘する。いちばんつらいこの工程を飛ばすと、筋肉を鍛える機会そのものがなくなります。逆にAIを後から入れれば、考える力を保ったまま、AIの速さも使えます。</p><h3 class="sh">具体的な場面</h3><p>たとえば、新しい店を出すかどうかを判断するメモを書くとします。最初からAIに「出店するべきか整理して」と頼めば、それらしい論点の表がすぐに出てきます。ただ、自分がいちばん気にしていた数字が何だったのかは、はっきりしないまま進んでしまいます。</p><p>TRVで進めるなら、手順は次の3つです。</p><ul class="blist"><li>賛成の理由、反対の理由、迷っている点を自分で5分ほど書き出す</li><li>AIに「この判断に反対する立場で反論して」と頼む</li><li>どの論点を重く見るかを自分で決める</li></ul><p>店長に企画書を書いてもらうときも、同じ順番を求めることができます。</p><h3 class="sh">反論と限界</h3><p>AIで速く下書きを作れば、浮いた時間をもっと高度な思考に使える、という見方もあります。ユセフの主張を踏まえると、その浮いた時間が本当に考えることに使われるかは別の問題です。</p><p>限界もあります。9週間のデトックスの対象は学部生で、ユセフ自身も「予備的なデータ」と言っています。デトックスはAIに限らず、デジタル機器全般の話です。TRVそのものの効果を実験で確かめたわけではありません。</p></div>
+      <a class="src" href="https://newsroom.haas.berkeley.edu/magazine/fall-2026/ai-critical-thinking-trv-framework/" target="_blank" rel="noopener">Berkeley Haas ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">3</div>
+      <h2>値下げの前に競合の一手を読む――ゲーム理論の5つの問い</h2>
+      <div class="fig"><div class="fig-t">判断の立て方の違い</div><div class="cmp"><div class="col"><div class="ch">思い込みの判断</div><ul><li>相手のありそうな手だけ見る</li><li>値下げで客が取れる</li><li>仕入先は叩くほど得</li></ul></div><div class="col"><div class="ch">ゲーム理論の判断</div><ul><li>相手の全ての手に備える</li><li>値下げ合戦で全員が損も</li><li>協力が長期の価値を生む</li></ul></div></div><div class="fig-c">右の列は、相手の反応まで含めて損得を読んだ結果</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>新しい商品を出すとき、経営者は多くの問いに向き合います。いつ出すか、いくらにするか、どう売り込むか。競合も似た商品を準備しているなら、急いで出すべきか、時間をかけて作り込むべきかも迷います。</p><p>ハーバード・ビジネス・スクールのエンリケ・カストロ＝ピレス助教授は、こうした判断にゲーム理論を使うことを勧めています。「経営者はいつも相手の反応を考えている。ゲーム理論は、それを少し体系的にする道具だ」。</p><p>彼がいちばんの効用に挙げるのは、相手の行動について根拠のない思い込みを避けられることです。相手のインセンティブを一つずつ確かめて、どう反応するかを考えることになるからです。</p><h3 class="sh">枠組みの基本</h3><p>ゲーム理論では、戦略上の判断を3つの要素で捉えます。</p><ul class="blist"><li>プレイヤー：自社、競合、仕入先、買い手など</li><li>取れる行動：価格の変更、広告の増額など</li><li>得るもの（ペイオフ）：利益から評判まで</li></ul><p>これを表にしたものを「ペイオフ・マトリクス」と呼びます。相手が取りそうな手ごとに、自分にとって最善の応じ方を探します。</p><p>お互いが相手の選択を前提に最善を選び、どちらも自分だけ手を変えたくない状態を「ナッシュ均衡」と呼びます。同時に動く場面もあれば、一方が先に動いて他方が応じる場面もあります。後者は「ゲームの木」と呼ぶ枝分かれの図で順に描きます。</p><h3 class="sh">5つの問い</h3><p>まず、各プレイヤーの目的、取れる行動、望む結果、それをどれだけ重視するかを分析します。そのうえで次の問いを考えます。</p><ul class="blist"><li>自分が競合の立場ならどうするか。こちらの各手に、競合はどう応じるか</li><li>競合の各手に対して、自社の最善の応じ方は何か。いちばんありそうな手だけに飛びつかず、すべての可能性を考える</li><li>最も起こりそうなのは何か。各社が互いに最善の応じ方をしている状態（ナッシュ均衡）が予測になる</li><li>何があれば自社に有利な状況になるか。先に動く、本気の姿勢を示して相手の損得を変える、など</li><li>相手に特定の行動をとってもらうには、どんな誘因を与えればよいか</li></ul><p>「競合がAなら自分の最善は何か。Bならどうか。すべての可能性でこれをやり、逆に競合の立場でも考える」とカストロ＝ピレスは説明します。</p><h3 class="sh">何が見えてくるか</h3><p>魅力的に見える一手が、実は全員を損させることがあります。客を取るための値下げが競合の値下げを招き、全員の利益が減る、というのが典型です。</p><p>反対に、競争より協力のほうが価値を生むと気づくこともあります。仕入先に値下げを迫れば、短期的には節約になります。ただ、仕入先が品質に投資する余力を削ぐかもしれません。双方の優先事項を踏まえた協力的な取り決めのほうが、長い目で見て大きな価値を生むことがあります。</p><h3 class="sh">具体的な場面</h3><p>近くの同業店が値下げキャンペーンを始めたとします。すぐに追随するか、据え置くか。ペイオフ・マトリクスで考えると、「相手が値下げを続けた場合」と「相手がすぐにやめた場合」の両方で、自店の最善を出すことになります。追随すると相手がさらに値下げしそうなら、価格以外で応じる手を考える理由になります。</p><p>記事では映画の例も挙がっています。マーベルとDCが同じ時期にヒーロー映画を準備していたら、同じ週に公開するか、1カ月ずらすか。夏の初めか、終わりか、年末か。互いの動きを読まなければ決められない判断です。</p><h3 class="sh">注意点と限界</h3><p>長い付き合いの取引関係では、状況の性質そのものが変わります。たとえば環境を重視する取引先は、利益が減っても関係を大事にして、高くつく選択をすることがあります。相手の損得は金額だけでは測れません。</p><p>相手の動きを正確に予測できるとは限りません。それでも、お金や人を投じる前に自分の前提を疑う訓練にはなります。不確実さは消えなくても、予見できたはずの結果に驚かされることは減らせます。相手がAIエージェントの場合は「そのエージェントの目的は何か、どんな指示を受けているか」を考える必要がある、とも指摘しています。</p></div>
+      <a class="src" href="http://hbr.org/2026/12/use-game-theory-to-anticipate-your-competitors-next-move" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">4</div>
+      <h2>権限ではなく正統性――バフェットに学ぶ「信頼の6要素」</h2>
+      <div class="fig"><div class="fig-t">正統性の6要素</div><div class="rel"><div class="hub">正統性</div><div class="sats"><span class="sat">能力（結果）</span><span class="sat">道徳（誠実さ）</span><span class="sat">手続き（公正さ）</span><span class="sat">関係（気遣い）</span><span class="sat">開かれた姿勢</span><span class="sat">動機（目的）</span></div></div><div class="fig-c">6つすべてがそろうと、権限を超えて人がついてくる</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>社長には権限があります。採用し、解雇し、決定し、部下の判断を覆す力です。ただ、権限で得られるのは「従ってもらうこと」だけです。</p><p>業績の悪い年に「今回は信じて待ってほしい」と頼み、それを聞き入れてもらえる力は別のところから来ます。筆者はそれを「正統性」と呼びます。</p><p>筆者はハーバード・ビジネス・スクールでリーダーシップを教え、AB InBevの取締役も務めた人物です。今年CEOと会長を退いたウォーレン・バフェットを題材に、正統性がどう築かれるかを論じています。</p><h3 class="sh">テニスの比喩</h3><p>1991年、名門証券会社のソロモン・ブラザーズが、米国債の入札で規則に違反した疑いをかけられました。経営陣は辞任し、出資者だったバフェットが暫定会長に就きました。</p><p>就任から数日後、彼は社員にこう語りました。テニスの試合は、コートの端のラインを狙って勝つものだと思われている。しかし、そうではない。「真ん中に打っても十分に勝てる。ラインぎりぎりで戦う者はいらない」。</p><p>議会では、社員に伝えた方針をこう説明しました。「会社に損を出しても理解する。会社の評判をわずかでも損なえば容赦しない」。結果は次の通りです。</p><ul class="blist"><li>捜査に全面的に協力し、刑事訴追は免れた</li><li>民事の和解金は2億9000万ドル</li><li>会社は危機を乗り越え、6年後にトラベラーズ・グループが約90億ドルで買収した</li></ul><p>倫理の判断では、ラインに近づくなという教訓です。ラインの近くは滑りやすく、近づくほど越えてしまいます。</p><h3 class="sh">信頼の6要素</h3><p>筆者は、CEOと仕事をしてきた経験から、正統性は6種類の信頼でできていると言います。</p><ul class="blist"><li>能力への信頼：結果で示す</li><li>道徳への信頼：誠実さで示す</li><li>手続きへの信頼：公正さで示す</li><li>関係への信頼：相手を気遣うことで示す</li><li>開かれた姿勢への信頼：偽りのなさで示す</li><li>動機への信頼：自分より大きな目的で示す</li></ul><p>筆者が見てきたCEOの多くは、このうち2つか3つが強いそうです。バフェットは6つすべてが強かったといいます。</p><h3 class="sh">バフェットはどう積み上げたか</h3><ul class="blist"><li>開かれた姿勢：成績の悪い年は、株主への手紙で失敗を名指しし、金額まで一人称で書いた。誰かに問われる前に</li><li>関係：買収した会社の経営者に任せ、口を出さなかった。言うだけでなく実際にそうした</li><li>偽りのなさ：1950年代から同じ家に住み、古い車でマクドナルドのドライブスルーに寄って朝食を買った</li><li>動機：2006年、財産のほぼすべてを寄付すると表明した</li></ul><p>正統性はお金と違い、取引で買えません。ゆっくり積み上がり、一瞬で失われます。同じ人が同じ種類の判断を、周りが確かめるのをやめるほど長く続けることでしか貯まりません。筆者は、これこそが本当の複利の仕組みで、投資の成績はその結果だったと書いています。</p><h3 class="sh">具体的な場面</h3><p>たとえば、店舗の販売目標が厳しい月を考えてください。ルールのグレーゾーンで数字を作る店長を黙認すれば、その月の数字は上がります。テニスの比喩で言えば、ラインぎりぎりを狙う打ち方です。</p><p>社長が「数字が落ちても責めない。だがルールを曲げたら許さない」と言い、実際にその通りに振る舞えるか。それが、道徳と手続きへの信頼を決めます。自分が6つのうちどれに強く、どれが弱いかを点検するだけでも、次に打つ手が見えてきます。</p><h3 class="sh">別の見方と限界</h3><p>筆者は、自分の持論のひとつを見直したとも書いています。CEOの在任期間に関する研究では、長く居すぎる失敗のほうが多く、たいていは10年で十分とされています。ところがバフェットは60年にわたって会社を率いました。</p><p>長期在任の危うさは、本人が「自分の代わりはいない」状態をひそかに作ってしまうことです。後継者の紹介を遅らせる、もう一つ試練を課す、取締役会に「まだ誰も準備ができていない」と思わせる、といった形です。</p><p>バフェットは2021年にグレッグ・エイベルを後継者として公表しました。引き継ぎまでの4年間で、交代を当たり前の出来事にしていきました。</p><p>ただし、これは一人の傑出した人物の事例で、筆者の観察にもとづく論考です。6要素の枠組みも実証研究ではなく、筆者の経験から導いたものです。</p></div>
+      <a class="src" href="http://hbr.org/2026/12/what-made-warren-buffett-a-trusted-leader" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">5</div>
+      <h2>原材料が乱高下するとき、製品価格をどう決めるか</h2>
+      <div class="fig"><div class="fig-t">値決めの選択肢</div><div class="mtx"><div class="ylab top">定価表で対応</div><div class="grid"><div class="mcell"><b>価格凍結契約</b><span>一定期間は定価を据え置く</span></div><div class="mcell"><b>自動修正条項</b><span>原料価格に応じて定価を改定</span></div><div class="mcell"><b>先物でヘッジ</b><span>仕入れ値を固め価格を守る</span></div><div class="mcell"><b>注文ごと値決め</b><span>その都度のコストで決める</span></div></div><div class="ylab bot">定価表の外で対応</div><div class="xlabs"><span>価格を固定</span><span>コストに連動</span></div></div><div class="fig-c">右ほど変動を価格に転嫁し、左ほど自社で吸収する</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>原材料の価格が読めないとき、製品の値段をどう決めればよいか。この問題を扱ったDHBRのアーカイブ論文です。事例は1970年代末のものです。</p><p>当時、銅の国際価格は1974年に1ポンドあたり1.52ドルまで上がりました。その後すぐ60セントに急落し、安値は1978年初めまで続きます。さらに1年後には95セントに戻り、なお上がり続けていました。</p><p>金属材料のタンタル粉末は、もともと価格が安定していました。それが1978年半ばからの1年で3倍になりました。こうなると、その材料を使うメーカーはコストの予測も管理も難しくなります。結果として、製品の値段をどう決めるかが難題になります。</p><h3 class="sh">マネジャーの選択肢</h3><p>筆者は、取りうる道として次のものを挙げています。</p><ul class="blist"><li>商品取引所で先物を買い、ヘッジする</li><li>定価表に、原材料価格に連動して自動で修正する条項を入れる（いつ、どれだけ直すかは決めておく必要がある）</li><li>注文ごとに価格を決める</li><li>コストが変わるたびに定価も変える</li><li>一定の期間、価格を据え置く契約を結ぶ</li><li>今後のコスト変化を見込んだ価格にする。または過去のコスト変化をそのまま価格に反映する</li></ul><h3 class="sh">本稿の提案</h3><p>本稿は、コストの不確実さが続く中で価格を分析し、評価する方法を示しています。あわせて、価格政策の中でリスクをどう考慮し、どう配分するかについての理論を提言しています。</p><p>選択肢を並べてみると、違いは「いくらにするか」だけではありません。変動のリスクを価格で取引先に転嫁するか、自社で吸収するかの違いでもあると読めます。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14481" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">6</div>
+      <h2>波風を立てずに組織を変える――内側から進める改善</h2>
+      <div class="fig"><div class="fig-t">変え方の2つの型</div><div class="cmp"><div class="col"><div class="ch">外科療法</div><ul><li>外から働きかける</li><li>声高に訴える</li><li>恨みを買いやすい</li></ul></div><div class="col"><div class="ch">内科療法</div><ul><li>内側から働きかける</li><li>小さな機会をとらえる</li><li>波風を立てにくい</li></ul></div></div><div class="fig-c">右の型ほど、自分の立場を守りながら変えられる</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>組織の中で当たり前になっている慣行や価値観が、古かったり不公平だったりすることがあります。マネジャーはいつかそれに気づき、「間違っている」と感じ、「何とかしたい」と思うようになります。</p><p>この論考は、スタンフォード大学経営大学院のデブラ・E・メイヤーソンが2002年に発表したもので、今回再掲されました。本文には、たとえば次のような人が登場します。</p><ul class="blist"><li>白人以外の社員にもっと昇進の機会を与えるべきだと考え続けている副社長</li><li>新しく採用したMBA取得者が酷使され、家族が寂しがっていないか気にかけているコンサルティング会社のパートナー</li><li>会社があと少しコストを負担すれば環境にやさしい会社になれると考えているシニア・マネジャー</li></ul><h3 class="sh">立ちふさがるジレンマ</h3><p>声高に訴えれば、恨みを買います。周りに合わせて黙っていれば、自分を責める気持ちが積もります。本文の見出しの言葉を借りれば、問われているのは「ボートを揺らしながら、自分は水に落ちない方法」です。</p><h3 class="sh">外科療法と内科療法</h3><p>筆者は、組織を改善する方法を大きく2つに分けます。外から働きかける「外科療法」と、内側から働きかける「内科療法」です。</p><p>周りに波風を立てずに物事を進めるなら、内科療法のほうが有効だといいます。副題は「小さな機会をとらえ、粘り強く働きかける」です。本稿は身近な事例をもとに、今日から始められる4つのアプローチを紹介しています。ただし、4つの中身は取得できた範囲には含まれていませんでした。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/12681" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+  </div>
+  <section class="papers"><h2 class="sec">今週の論文</h2>
+    <article class="paper">
+      <h3>AIが熟練企業のノウハウを書き起こし、新しい会社を早く育てる</h3>
+      <div class="auth">Martin Beraja (UC Berkeley Haas), Eduard Talamàs (IESE Business School)</div>
+      <dl>
+        <dt>問い</dt><dd>AIの経済効果をめぐる議論は、仕事の自動化と科学的発見の加速に集中してきました。この研究が問うのは第三の経路です。老舗企業が数十年かけてためた知識をAIが書き起こし、新しい会社が最初からそれを持てたら、経済全体の生産はどれだけ増えるのか。老舗企業の生産性が高いことはよく知られています。しかしその知識の多くは人の頭の中にあり、人が移るときにしか伝わりません。マニュアル、コンサルタント、フランチャイズも昔からある書き起こしの手段ですが、伝えられるのは言葉にできる部分だけです。残りは会社がなくなると一緒に消えてしまいます。</dd>
+        <dt>検証</dt><dd>会社のノウハウを、物流、採用と育成、商品設計といった運営の「レシピ」として数理モデルで表しました。新しい会社が老舗企業の知識を持って始めた場合に増える生産を「書き起こしの価値」と定義しています。この価値は2つの数字だけで決まることを示しました。老舗企業が平均的な会社よりどれだけ大きいかと、新しい会社よりどれだけ長く生き残るかです。計算には、2023年の米国勢調査にある、社齢別の企業規模と退出率のデータを使いました。さらに40の業種ごとに同じ値を計算し、各業種の業務に大規模言語モデル（LLM）をどれだけ使いやすいかを示す標準的なスコアと並べ、4つの象限に分けました。</dd>
+        <dt>結果</dt><dd><ul class="finds"><li>米国経済全体の書き起こしの価値は約2でした。長い目で見れば、AIによる書き起こしで経済全体の生産が倍になりうるという意味です。</li><li>増える分の約70％は会社の生産性が上がることから、残り約30％は会社が長く続くようになることから生まれると推計されました。</li><li>前提となる数字として、典型的な新しい会社の平均寿命は10年です。一方、創業46年を超える会社はさらに23年生き残ると見込め、規模は平均的な会社の約7倍あります。</li><li>「隠れた勝者」はトラック輸送、食品製造、建築工事でした。書き起こしの価値は平均以上ですが、LLMの使いやすさは平均以下です。配送ルート、工程管理、下請け業者の実績といった知識を持つ一方、日々の仕事は体を動かす作業で、現場の状況に左右されます。</li><li>教育・専門サービスと卸売は、価値と使いやすさの両方が高い「すでに織り込み済み」の業種でした。外来医療、出版、印刷はLLMを使いやすい割に、書き起こしの価値は中程度です。専門教育、手順書、技術標準、経験者が、すでに新しい会社へ知識を運んでいるためです。</li><li>専門工事業、修理サービス、金属加工は効果が限られる業種でした。中心となる作業をAIで再現しにくく、新しい会社も熟練した職人や整備士を雇えば必要な知識を得られるからです。</li></ul></dd>
+        <dt>含意</dt><dd>ベラハは「AIは書き起こしの技術だ」と言います。AIは、人が言葉にできることではなく、実際の仕事の例から学びます。そのため「この仕入先はそろそろ危ない」という勘のような判断まで含めて、より完全なレシピを書き起こせる可能性があります。店舗を複数持つ事業なら、ベテラン店長の運営記録をAIに学ばせ、新しい店や新任の店長に渡すという使い方が考えられます。また、AIの入れやすさと入れたときの価値は別物で、入れにくい業種ほど価値が大きいことがある点も押さえておきたいところです。</dd>
+        <dt>留意</dt><dd>これはワーキングペーパーで、数字は「新しい会社が老舗の知識を最初から持てたら」という長期的な上限の見積もりです。AIが実際にそこまで書き起こせるかは検証していません。データは2023年の米国勢調査、業種分類も米国のもので、日本の小売やサービス業にそのまま当てはまるとは限りません。</dd>
+      </dl>
+      <a class="src" href="https://newsroom.haas.berkeley.edu/magazine/fall-2026/ai-young-companies-economic-output/" target="_blank" rel="noopener">Berkeley Haas ↗</a>
+    </article></section>
+  <footer>
+    コンサルティングファーム・ビジネススクール・調査機関の19ソースから、
+    直近7日の公開分を収集し日本語に要約したもの。判断の前に各出典を確認してください。
+  </footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
