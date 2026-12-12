@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週のインサイト 2026-12-13</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+  }
+  :root[data-theme="dark"]{
+    --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+    --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+  }
+  /* Phone-first. Body text sits at 16px (never below -- iOS zooms on focus under 16px and
+     small type is the main complaint on a handset), the column is capped just above a
+     comfortable measure, and side padding stays generous so text never touches the edge. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;
+    padding:1.5rem 1.15rem 4rem;min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.5rem}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);
+    text-transform:uppercase;margin:0 0 .5rem}
+  h1{font-size:1.4rem;font-weight:700;letter-spacing:-.01em;line-height:1.45;
+    margin:0;text-wrap:balance}
+  .lede{font-size:1rem;color:var(--muted);margin:1.1rem 0 0;line-height:1.95}
+  .picks{display:flex;flex-direction:column;gap:1.15rem}
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.2rem 1.1rem;position:relative}
+  .n{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:.35rem}
+  .pick h2{font-size:1.12rem;font-weight:700;line-height:1.6;margin:0 0 .7rem;
+    letter-spacing:-.005em;text-wrap:balance}
+  /* No justify: on a narrow screen it opens rivers of white space between Japanese runs. */
+  .sum{font-size:1rem;color:var(--ink)}
+  .sum p{margin:0 0 .95rem}
+  .sum p:last-child{margin-bottom:0}
+  .sum .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;
+    flex-direction:column;gap:.5rem}
+  /* 本文中の小見出し: 長い解説を拾い読みできるようにする */
+  .sum .sh{font-size:.94rem;font-weight:700;color:var(--ink);margin:1.5rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sum .sh:first-child{margin-top:0}
+  .sum .blist li{position:relative;padding-left:1.1rem;line-height:1.85}
+  .sum .blist li::before{content:"";position:absolute;left:.2rem;top:.75em;
+    width:.32rem;height:.32rem;border-radius:50%;background:var(--accent)}
+  /* 図解の崩れ防止: 長い語も枠内で折り返し、幅が足りなければ横スクロールさせる */
+  .fig *{overflow-wrap:anywhere;word-break:normal;min-width:0}
+  /* 図解: CSS で組む（SVGだと縮小して読めなくなる）。縦積みなので幅の狭い画面でも崩れない */
+  .fig{margin:.9rem 0 1rem;padding:.9rem .85rem;border:1px solid var(--line);
+    border-radius:12px;background:var(--ground)}
+  .fig-t{font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--accent);
+    margin-bottom:.7rem}
+  .fig-c{font-size:.78rem;color:var(--muted);margin-top:.7rem;line-height:1.7}
+  .flow{display:flex;flex-direction:column;align-items:stretch;gap:.3rem}
+  .flow .step{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .7rem;text-align:center}
+  .flow .step b{display:block;font-size:.9rem;font-weight:700}
+  .flow .step span{display:block;font-size:.78rem;color:var(--muted);margin-top:.15rem;
+    line-height:1.6}
+  .flow .arr{text-align:center;color:var(--accent);font-size:.9rem;line-height:1}
+  /* 2x2 マトリクス: 経営フレームの定番。軸ラベルを外側に置いて象限を読ませる */
+  .mtx{display:flex;flex-direction:column;gap:.3rem}
+  .mtx .ylab{font-size:.72rem;color:var(--muted);text-align:center}
+  .mtx .grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+  .mtx .mcell{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .6rem;min-height:3.6rem;display:flex;flex-direction:column;
+    justify-content:center}
+  .mtx .mcell.empty{background:transparent;border-style:dashed;opacity:.5}
+  .mtx .mcell b{font-size:.86rem;font-weight:700;line-height:1.5}
+  .mtx .mcell span{font-size:.76rem;color:var(--muted);margin-top:.2rem;line-height:1.55}
+  .mtx .xlabs{display:flex;justify-content:space-between;font-size:.72rem;
+    color:var(--muted);padding:0 .2rem}
+  /* 横棒: 研究の効果量・前後差を数字で見せる */
+  .bars{display:flex;flex-direction:column;gap:.5rem}
+  .brow{display:flex;flex-direction:column;gap:.2rem}
+  .blab{font-size:.84rem;font-weight:600}
+  .blab .bnote{font-weight:400;color:var(--muted);font-size:.76rem;margin-left:.4rem}
+  /* grid: the bar track takes the leftover width and the number never wraps under it.
+     A percentage width inside a flex row was being resolved against the wrong box, which is
+     what made the bars overflow on a phone. */
+  .btrack{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.55rem;
+    align-items:center}
+  .bwrap{background:var(--line);border-radius:5px;height:1.35rem;overflow:hidden;width:100%}
+  .bbar{height:100%;background:var(--accent);border-radius:5px;opacity:.9}
+  .bval{font-size:.82rem;font-weight:700;color:var(--accent);
+    font-variant-numeric:tabular-nums}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+  .cmp .col{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .65rem}
+  .cmp .ch{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;
+    padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  .cmp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+  .cmp li{font-size:.86rem;line-height:1.6;padding-left:.75rem;position:relative}
+  .cmp li::before{content:"・";position:absolute;left:0;color:var(--faint)}
+  .rel{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+  .rel .hub{background:var(--accent);color:var(--card);border-radius:999px;
+    padding:.5rem 1.1rem;font-size:.9rem;font-weight:700}
+  .rel .sats{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+  .rel .sat{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:.35rem .75rem;font-size:.84rem}
+  @media (max-width:380px){ .cmp{grid-template-columns:1fr} }
+  /* Tap target: a bare inline link is hard to hit on a phone, so give it real height. */
+  .src{display:inline-block;margin-top:1rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  /* 今週の論文: 定義リストで「問い／検証／結果／含意／留意」を固定の型に見せる */
+  .papers{margin-top:2.2rem}
+  .sec{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:0 0 .9rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.1rem 1.05rem;margin-bottom:1rem}
+  .paper h3{font-size:1.02rem;font-weight:700;line-height:1.6;margin:0 0 .3rem;
+    text-wrap:balance}
+  .paper .auth{font-size:.78rem;color:var(--faint);margin-bottom:.75rem}
+  .paper dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);
+    gap:.5rem .8rem;align-items:start}
+  .paper dt{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.08em;
+    padding-top:.15rem;white-space:nowrap}
+  .paper dd{margin:0;font-size:.9rem;line-height:1.8;text-align:justify}
+  .paper .finds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+    gap:.35rem}
+  .paper .finds li{position:relative;padding-left:1rem;line-height:1.75}
+  .paper .finds li::before{content:"";position:absolute;left:.2rem;top:.72em;width:.3rem;
+    height:.3rem;border-radius:50%;background:var(--accent)}
+  @media (max-width:420px){ .paper dl{grid-template-columns:1fr;gap:.15rem .8rem}
+    .paper dt{margin-top:.5rem} }
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <header>
+    <p class="eyebrow">Weekly Insight</p>
+    <h1>今週のインサイト <span style="color:var(--faint);font-weight:500">2026-12-13</span></h1>
+    <p class="lede">今週は「AIを入れた後に、人と組織をどう動かすか」を扱った論考が目立ちました。去年までは「どのツールを使うか」が中心でした。今週は、営業の採用と育成、経営者の語り方、幹部の見極め方と、話題が人の側に移っています。BCGが従業員1000人超を調べた結果では、経営者がAIについて曖昧に語る会社ほど、社員がAIを使う時間が短くなっていました。一方で、販売員のやる気は仕事の分かりやすさで決まるという古典的な研究があります。成果は意志よりも置かれた状況で決まる、というダックワース教授の話もあります。どちらも、道具が変わっても人が動く原理は変わらないことを思い出させます。MITの実験の会議からは「報酬は最初の体験が習慣を作り、2回目の上乗せは残らない」という、販促の設計にそのまま使える知見も出ました。読む順番としては、まずAI時代の営業組織と販売員のやる気の4条件を読んで、自社の店舗を思い浮かべてください。そのあと、AIの語り方と幹部採用の話に進むのがおすすめです。なお今週は論文の本文が取得できなかったため、論文の欄はお休みです。</p>
+    <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/weekly-insight/2026-12-13.html" data-title="週次インサイト 2026-12-13" data-kind="insight" data-date="2026-12-13" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  </header>
+  <div class="picks">
+    <article class="pick">
+      <div class="n">1</div>
+      <h2>AI時代の営業組織は「採用・育成・定着」から作り直す</h2>
+      <div class="fig"><div class="fig-t">求人で増えた要件</div><div class="bars"><div class="brow"><div class="blab">AI活用力<span class="bnote">2022年比</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">11倍</span></div></div><div class="brow"><div class="blab">適応力<span class="bnote">2022年比</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:45.5%"></div></div><span class="bval">5倍</span></div></div><div class="brow"><div class="blab">粘り強さ・好奇心<span class="bnote">2022年比</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:27.3%"></div></div><span class="bval">3倍</span></div></div></div><div class="fig-c">棒が長いほど、求人で求められるようになった度合いが大きい</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>営業の会議でAIを話し合うと、話題は「どの業務を自動化するか」「どのエージェントを入れるか」に集中しがちです。人材については「新しいツールの研修をする」の一行で済まされてしまいます。</p><p>しかし研究では、同じ総コストなら、営業研修は報酬を上げるのと同じくらい成果を伸ばすことが分かっています。しかもAIが変えるのはツールだけではありません。営業担当が何をするか、他部門とどう組むか、どんな支援が必要かまで変わります。</p><p>AIエージェントが情報の検索・要約・文面作成を引き受けるほど、人間の仕事は「エージェントに何を頼み、返ってきたものをどう評価するか」に移ります。そのうえで、顧客の懸念を理解し、信頼を得る判断力が問われます。</p><h3 class="sh">筆者の立場と4つの優先事項</h3><p>筆者らは、B2B・B2Cの企業で15年以上、営業・マーケティングの近代化とAIの大規模な導入に関わってきました。その経験と既存の研究をもとに、次の4つを挙げています。</p><ul class="blist"><li>AIと一緒に働ける人を採る</li><li>エージェントを使って、平均的な営業担当の水準を引き上げる</li><li>複雑な商談に必要な力を伸ばす</li><li>成果を出す人に、会社に残る理由を与える</li></ul><h3 class="sh">数字で分かっていること</h3><ul class="blist"><li>求人で「AI活用力」を求めるものは2022年から約11倍、「適応力」は5倍、「粘り強さ・好奇心」は約3倍に増えた</li><li>経験の浅い人を採った研究では、経験者との給与差で追加研修の費用をまかなえた。4年目には、離職を考慮した成果でも経験者を上回った</li><li>従業員の信頼づくりに投資する企業は、売上が10%以上伸びる確率がほぼ2倍</li><li>典型的な変革で直接関わる従業員は2%。最も成果の高い企業は21〜30%を巻き込んでいる</li><li>高業績の企業は、AIを前提に業務の流れを作り直している割合が約3倍高い</li><li>AIコーチングを毎日の営業に取り入れた住宅メーカーでは、9週間で成約率が20%以上上がった（同社の報告）</li></ul><h3 class="sh">なぜそうなるのか</h3><p>新しく入った人ほど、AIエージェントを早く使いこなします。染みついたやり方がないので、試し、自分で作り、同僚に広めます。ある会社では、エージェントを使う前提で営業を学んだ新人が、数日で1か月分のノルマを達成しました。ツールを今までの習慣に組み込もうと苦戦していたベテランも、これに注目しました。</p><p>ただし落とし穴もあります。AIが肩代わりする下積みの作業は、若手が仕事を覚える場でもありました。人材部門の上級幹部の3分の1が、AIによって若手が基礎を学ぶ機会がすでに減ったと答えています。さらに、従業員の半数以上はフィードバックを年1回以下しか受けていないか、まったく受けていません。約4分の1は研修を一度も受けていません。</p><h3 class="sh">現場ではどう見えるか</h3><p>筆者らが勧めるのは、次の3点をはっきり決めることです。エージェントが担う工程、営業担当が持つ判断、エージェントから人に仕事を戻すタイミング。そして設計の最初から、現場の営業担当を参加させます。</p><p>育成は、同行での商談と定期的な案件の振り返りで行います。ベテランには「なぜそう判断したか」「AIの提案をどう確かめてから顧客に出したか」を言葉にしてもらいます。採用面接では現実的な場面を示し、AIの提案をどう評価するか、動く前に顧客に何を確かめるかを説明してもらいます。</p><p>たとえば店頭の販売員なら、AIが出した料金プランの提案をそのまま客に見せるのか。それとも家族構成や使い方を聞いてから直すのか。その一手間が評価の対象になる、ということです。</p><p>AIが成果の監視を引き受ける分、マネジャーは指導に時間を使えるようになります。1人のマネジャーが見る人数を減らして、コーチングを安定させた企業もあります。</p><h3 class="sh">別の見方と限界</h3><p>経験者のほうが早く戦力になるのは事実です。筆者らも、すぐ戦力になるかどうかに加えて「どこまで伸びるか」「どれだけ長く残るか」も比べるよう勧めています。立ち上がりの期間を待てない組織には、新人を採る戦略は向きません。</p><p>数字の多くはコンサル側の調査や企業の自己申告で、因果関係を確かめたものではありません。信頼への投資と売上の伸びの関係も、「業績が良い会社ほど信頼に投資する余裕がある」という逆向きの説明が成り立ちます。B2Bの大型商談を中心にした議論である点も、差し引いて読む必要があります。</p></div>
+      <a class="src" href="http://hbr.org/2026/12/is-your-sales-team-built-for-the-ai-era" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">2</div>
+      <h2>販売員のやる気を左右する4条件と「仕事の明確さ」</h2>
+      <div class="fig"><div class="fig-t">販売員のやる気の4要素</div><div class="rel"><div class="hub">販売員の意欲</div><div class="sats"><span class="sat">個性</span><span class="sat">能力に応じた報酬</span><span class="sat">仕事の明確さ</span><span class="sat">管理の質</span></div></div><div class="fig-c">4つの要素がそれぞれ独自に、販売員の働く時間を左右する</div></div>
+      <div class="sum"><h3 class="sh">何が問題だったのか</h3><p>同じくらいの意欲があり、同じ報酬体系で、同じ管理体制の下にいる2人の販売員でも、働きぶりがまるで違うことがあります。</p><p>この差について、マネジャーたちの考えは分かれてきました。 - 「優秀な販売員は生まれつき。だから採用がすべて」 - 「成果に見合うお金を払えば、やる気は出る」 - 「採用・報酬・管理を一体で整えなければ駄目」 これ以外に何が効くのかは、長いあいだ議論が続いていました。</p><h3 class="sh">どう調べたか</h3><p>著者らは業界大手の4社を調べました。業務機器の2社（ミニコンピュータと事務機）と、国内外の航空貨物の2社です。固定給だけの会社が各業界に1社、能率給の会社が2社という組み合わせでした。</p><p>調べた要因は4つです。販売員の個性、能力に応じた報酬、仕事の明確さ、管理の質です。</p><ul class="blist"><li>68問の質問票を、各社の販売員200人以上に実施</li><li>販売員とマネジャーに深く聞き取り</li><li>各社2名の販売員に3日続けて同行し、得意先回りを観察</li><li>輸送会社1社では3週間あけて同じ調査を行い、回答の安定性を確認</li></ul><p>やる気の物差しは「販売とその関連活動に使った1週間の実働時間」です。夜間・週末の業務時間とは91%という高い相関があり、どちらを使っても同じ結果になるとされました。売上の増減は景気や販促にも左右されるため、主な指標にはしていません。</p><h3 class="sh">分かったこと</h3><p>4社のうち2社は販売の仕事が明確に整理されており、残る2社は整理されていませんでした。仕事が明確で、努力と成果が密接に結びついている会社ほど、販売員は長く働いていました。</p><p>残りの3つの要素も、それぞれ独自の効果を持つといいます。著者は、4要素の効き目の順位を知れば、やる気を最大限に引き出す販売の仕組みを設計できるとしています。ただし、取得できた範囲には、その順位も効果の大きさも含まれていません。</p><h3 class="sh">現場に置き換えると</h3><p>輸送サービスのように「何をすれば成果になるのか」があいまいになりがちな業界でもできることがある、と著者は述べています。会社が販売員に適切な成績報告を返す仕組みに切り替えることです。</p><p>店舗で言えば、今日の接客のどれが成約につながったのかが、本人に見えているかという問いになります。報酬を上げる前に、努力と結果のつながりを見せる余地がないかを点検する価値があります。</p><h3 class="sh">限界</h3><p>参考文献は1960〜70年代のもので、古典的な研究を載せ直したものとみられます。対象はB2Bの大手4社だけです。またやる気を労働時間で測っていますが、長く働くことと成果を出すことは同じとは限りません。その点も割り引いて読む必要があります。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14491" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">3</div>
+      <h2>経営者のAIの語り方で社員の活用度が変わる、最悪は曖昧さ</h2>
+      <div class="fig"><div class="fig-t">語り方が成果に届く道筋</div><div class="flow"><div class="step"><b>経営者の語り方</b><span>明確・希望・成長か、曖昧か</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>社員の受け止め</b><span>何をすべきかが分かる</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>AIの利用時間</b><span>曖昧だと1日最大1時間減</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>財務成果</b><span>曖昧だと目標未達が増える</span></div></div><div class="fig-c">左の語り方が、右の利用時間と成果に表れる</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>経営者はいま、AIが自社にとって何を意味するのかを社員に語っています。その語り方は人によって違います。 - 「正直、誰にも分からない」と率直に話す - 「AIは君の仕事も私の仕事も奪いに来る」と不安を共有する - 「AIは個人のスーパーパワーだ」と位置づける どれも一つの選択で、それぞれに結果が伴います。ただ、どの語り方が成果につながるのかは、事例頼みで実証されてきませんでした。</p><h3 class="sh">どう調べたか</h3><p>BCGの筆者らは、さまざまな企業・業界で働く米国の従業員1000人以上を調べました。数百の組織で見てきた社内向けのAIメッセージを8つのテーマに分け、語り方とAIの利用度・財務成果の関係を分析しました。</p><p>はっきりした語り方は5種類です。 - AIを使うのは業務上の「当然の期待」 - AIは生産性を上げる手段 - AIは競争上の脅威への対応策 - AIはキャリアを伸ばす道具 - AIはより質の高い仕事、より大きな意義への道 これに「経営陣が何も発信していない」「はっきり発信していない」「その他」の3つを加えています。</p><h3 class="sh">分かったこと</h3><ul class="blist"><li>明確さ・希望・成長を語る企業では、日々のAI利用度と、従業員が自己申告した財務成果の両方が高かった</li><li>不安や競争上の脅威を語る型は、市場で圧倒的に多い。しかしAIの活用度とも業績とも、意味のある関係はなかった</li><li>語り方が曖昧な組織は、財務目標を達成できない可能性が高かった。従業員のAI利用時間も1日あたり最大1時間少なかった</li></ul><h3 class="sh">どう読むか</h3><p>「分からない」と正直に言うことは、2010年代には美徳とされました。しかしこの調査では、曖昧さはリスクとして表れています。</p><p>朝礼で「AIはよく分からないが、各自うまく使って」と言う場合と比べてみてください。「この業務はAIで下書きし、浮いた時間を接客に回す」と言い切るほうが、実際に使われる可能性が高い、ということになります。</p><h3 class="sh">限界</h3><p>これは相関を見た調査です。語り方が利用度を高めたのか、AIを使いこなせている会社だから前向きに語れるのかは区別できません。財務成果も従業員の自己申告です。取得できた本文は、8テーマの効果の順位や業界別の傾向の手前で切れており、その中身は確認できていません。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14947" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">4</div>
+      <h2>幹部採用は多角的な照会で「行動の型」を確かめる</h2>
+      <div class="fig"><div class="fig-t">照会のやり方の違い</div><div class="cmp"><div class="col"><div class="ch">従来の照会</div><ul><li>最終段階で確認</li><li>候補者が選んだ推薦者</li><li>経歴の真偽を確認</li><li>一人の評価に左右される</li></ul></div><div class="col"><div class="ch">多角的な照会</div><ul><li>選考初期から並行</li><li>部下・顧客まで幅広く</li><li>行動の型を探す</li><li>独立した証言を突き合わせる</li></ul></div></div><div class="fig-c">右の列ほど、実際の行動の証拠が厚くなる</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>経営幹部の成否は、ハードスキルとソフトスキルの組み合わせで決まります。AIは多くの分野で人間より優れたハードスキルを持つようになりつつあります。そのぶん、判断力・好奇心・戦略眼・勇気・信頼といったソフトスキルの重みが増します。</p><p>ところがAIは、そのソフトスキルを見抜くことも難しくしています。 - 職務経歴書を、募集要件に合わせて細かく仕立てられる - 面接の想定問答をAIで練習できる - 適性検査を逆算して、望ましい性格を演じられる - 文章を磨き上げられる その結果、書類・面接・検査は、肝心な点の証拠になりにくくなりました。</p><h3 class="sh">照会も取りにくくなった</h3><p>本来いちばん頼りになるのは、一緒に働いた人の生の証言です。ところが、それも難しくなっています。訴訟を恐れて、在籍期間と役職しか答えないよう社員に指示する企業が増えました。会話が録音や文字起こしをされているかもしれない、という前提も、相手を慎重にさせています。</p><p>照会が最も必要なときに、最も取りにくい。この矛盾への対応として、取締役会・CEO・投資家の間で「フォレンジック・リファレンシング」が広がっているといいます。</p><h3 class="sh">手法の中身</h3><p>候補者と直接働いた人から、時期・状況・上下関係を変えて、それぞれ独立に証言を集め、突き合わせる体系的な手続きです。目的は経歴の真偽確認ではありません。リーダーとしての行動、判断、誠実さ、組織への影響に、繰り返し表れる「型」を見ることです。</p><p>噂集めや非公式な裏取りの電話とは違います。仮説を立てたうえで、複数の独立した直接の証言に共通するパターンを探します。一つだけの逸話や評判話には頼りません。</p><p>筆者らは要点を「いつ聞くか」「誰に聞くか」「何を聞くか」「誰が聞くか」の4つに整理しています。</p><ul class="blist"><li>いつ：最終候補の段階では、面接官も取締役会も候補者に気持ちが傾いており、早く決めたい圧力もある。照会は選考の初期から面接と並行して始める。どの候補を優先するかの判断にも使える</li><li>誰に：候補者が選んだ推薦者、人材紹介会社が数本かける電話、取締役の知り合い、という普通の組み合わせは、範囲が場当たり的で偏りやすい。元上司・同僚・直属の部下・共同創業者・取締役・投資家・顧客・金融機関・規制当局・外部の助言者まで、立場の違う人に体系的に聞く</li></ul><p>目的は数を集めることではなく、独立した複数の視点を突き合わせることです。なお取得できた本文は「何を聞くか」「誰が聞くか」の手前で切れています。</p><h3 class="sh">具体例</h3><p>上場しているホテル・観光関連企業のCEO選考で、ある有力な取締役が旧友に電話しました。旧友は10年前に候補者の会社で取締役を務めていました。当時、候補者はまだ経営陣に入っておらず、旧友はCEOには早いと見ていました。取締役会はこの評価をもとに、彼女を候補から外す方向に傾きました。</p><p>しかし並行して行った多角的な照会では、その後の10年で身につけた能力とリーダーとしての特性が、一貫したパターンとして浮かび上がりました。数十人の直接の証言が、彼女が適任だと示していました。取締役会は、古い一人だけの評価を割り引いて彼女を選びました。在任中、業績は同業他社と市場全体を大きく上回りました。</p><p>筆者らは、投資の失敗の原因として、事業の見立ての誤りよりも、リーダーの評価と判断の誤りを多く見てきたと述べています。</p><p>中小企業なら、店長やエリアマネジャーを外から招く場面に置き換えられます。前の職場の上司1人に聞くだけでなく、部下だった人や取引先など立場の違う複数の人に、追い込まれたときにどう動いたかを聞く、という発想です。</p><h3 class="sh">限界と別の見方</h3><p>数十人に話を聞くには手間と費用がかかります。主に大企業の経営者選考向けの手法です。成功例は筆者らの経験談で、比較して検証されたものではありません。本人の同意やプライバシーの扱いを誤れば、評判話を集めるのと変わらなくなる危険もあります。</p></div>
+      <a class="src" href="http://hbr.org/2026/12/use-forensic-referencing-to-hire-the-right-leader" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">5</div>
+      <h2>成果は意志より状況で決まる、ダックワースの環境設計</h2>
+      <div class="fig"><div class="fig-t">何に働きかけるか</div><div class="mtx"><div class="ylab top">行動</div><div class="grid"><div class="mcell"><b>演じる</b><span>悲観していても会議では笑顔</span></div><div class="mcell"><b>場を選ぶ</b><span>自信が出る相手・仕事を選ぶ</span></div><div class="mcell"><b>言い聞かせる</b><span>成長志向を持とうと念じる</span></div><div class="mcell"><b>人を頼る</b><span>励ましてくれる人に連絡</span></div></div><div class="ylab bot">考え方</div><div class="xlabs"><span>内面（意志）</span><span>外部（状況）</span></div></div><div class="fig-c">右側（状況を変える）ほど効果が大きい、というのが教授の主張</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>目標を達成するには、強い意志と「やり抜く力（グリット）」が必要だと言われてきました。しかし、自分の内面を力ずくで変えようとするほど消耗し、燃え尽きる人が後を絶ちません。背景には、成果を左右する環境や「状況」の影響を軽く見る誤解があります。</p><p>『やり抜く力』の著者、ペンシルバニア大学のアンジェラ・ダックワース教授は、グリットを研究してきました。その後、グリットを発揮して成功できるかどうかは、置かれた状況や自分で選んだ状況に大きく左右されることを突き止めました。新著『Situated』（未訳）の刊行に合わせたHBRのインタビューで語っています。</p><h3 class="sh">主張の中身</h3><p>内面の情熱や粘り強さは、思っている以上に外の状況と結びついています。意図・態度・感情・行動の多くは、誰と一緒にいるか、何に囲まれているかという、人や物の環境によって引き起こされています。</p><p>これは、内面が大事だということと矛盾しません。ただ、状況によって人はより情熱的に、より粘り強くなれます。努力が実を結ぶ可能性も上がります。リーダーにとっての状況には、職場環境・人間関係・チームや組織の文化が含まれ、その多くは自分で変えられるといいます。</p><h3 class="sh">変え方の比較</h3><p>考え方や行動を直接変えることもできます。しかし最も効果が大きいのは、まず状況を変えることだと教授は言います。</p><ul class="blist"><li>考え方を直接変える：「成長志向を持とう」「楽観的になろう」と自分に言い聞かせる</li><li>行動を直接変える：「悲観的だが、会議中は笑顔でいよう」</li><li>状況を変える：不機嫌なときは「誰と、どんな仕事を、どんな環境でしているとき、自分は明るく自信を持てるか」を考える</li><li>「自分は実力不足だ」という感覚（インポスター症候群）があるときは、自分に言い聞かせるより「あなたならできる」と言ってくれる指導役に連絡する</li></ul><h3 class="sh">どう読むか</h3><p>部下の意欲を「本人のやる気の問題」と片付ける前に、誰と組ませ、どんな場に置いているかを見直す、という読み方ができます。</p><h3 class="sh">限界</h3><p>これはインタビュー記事で、データや実験の詳細は示されていません。リーダーが「意志力が足りないのか、状況の問題か」をどう見分けるかという核心部分は、取得できた本文の手前で切れています。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14945" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">6</div>
+      <h2>実験の新知見、報酬は初回が効き、波及は情報になる</h2>
+      <div class="fig"><div class="fig-t">実験の常識と新知見</div><div class="cmp"><div class="col"><div class="ch">従来の常識</div><ul><li>繰り返せば習慣になる</li><li>波及は消すべき雑音</li><li>AIで被験者を代替できる</li><li>本人は好みを分かっている</li></ul></div><div class="col"><div class="ch">研究が示すこと</div><ul><li>初回の体験が効く</li><li>波及を測ると標本2〜3倍</li><li>AIは偏りの補正が要る</li><li>設定の3分の1がずれ</li></ul></div></div><div class="fig-c">左の思い込みを、右の知見で見直す</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>新しい施策が効いたかを確かめるには、実験が欠かせません。しかし現場では、データが足りない、効果がほかの客に波及して測れない、長い目で見た影響が分からない、といった壁にぶつかります。</p><p>2026年11月13〜14日、MITでデジタル実験の会議「CODE@MIT」が開かれ、研究者と実務家がこうした課題を持ち寄りました。主な知見を5つ紹介します。</p><h3 class="sh">①AIは被験者の代わりになるか</h3><p>ワシントン大学セントルイスのデニス・チャン氏は、実験1回分のデータすらないとき、AIによる「合成被験者」が役立つ可能性を論じました。ただし「AIは人間と違い、回答が強く偏ることがある」と言います。</p><p>例に挙げたのは、製品の仕様の組み合わせをランダムに変えて選ばせ、作る前にどの機能が重要かを判断する調査です。「車の試作1台目ができた時点で、たぶん10億ドルはもう使ってしまっている」。AIの偏りをどう補正するかは、まだ解けていない課題だといいます。</p><h3 class="sh">②報酬は1回目が効く</h3><p>シカゴ大学のデイモン・ジョーンズ氏は、5000人弱の従業員を対象にした職場での研究を紹介しました。毎年ランダムに選んだ人に、健康診断を受けたら現金を出すと提案しました。 - 1年目に報酬を提示された人は、翌年以降も受診に戻りやすかった - 2年目の報酬はその年の受診を押し上げたが、翌年には効果が残らなかった - 「大事なのは2回目より最初の体験だ」とジョーンズ氏は言う 繰り返せば習慣になる、という考え方に疑問を投げかける結果です。</p><h3 class="sh">③波及効果を情報として測る</h3><p>ブラウン大学のピーター・ハル氏は「波及」を取り上げました。ある客や商品への施策が、ほかの客や商品にも影響することです。普通の実験は、この影響を平均してならしてしまいます。</p><p>ハル氏は、波及を測りやすくなるように施策を割り当てる設計を示しました。シミュレーションでは、実質的なサンプル数が2倍、場合によっては3倍になりました。代わりに直接の効果の推定精度はやや落ちます。しかし直接の効果はふつう十分に測れているので、大きな問題ではないといいます。</p><h3 class="sh">④変わり続ける製品をどう測るか</h3><p>マイクロソフトとGitHub、Spotify、Netflix、OpenAIの担当者による討論もありました。AIエージェントのおかげで、技術者でないチームも実験を回せるようになりました。その一方で、AIが書いた長い分析をデータ担当者が確かめる負担は増えています。</p><ul class="blist"><li>Netflixのウィンストン・チョウ氏：短期の代わりの指標が、継続率や売上などの長期の成果にどうつながるかを示す枠組みが、本当の効果と雑音を見分けるのに役立った</li><li>本番前の事前評価は、弱い案を早く落とせる。ただし少人数の好みに偏りやすく、継続率など長期の行動を見逃す</li><li>エージェントは新しい案を出すより、問題を見つけるほうが得意。最終判断は人が持つ（OpenAIのジェシー・リー氏）</li></ul><h3 class="sh">⑤人は広告の個人化を望んでいるか</h3><p>ハーバード大学のキアラ・ファロナート氏は、2025年の広告費が1.14兆ドルにのぼる一方で、消費者が広告の個人化をどれだけ評価しているかは分かっていないと指摘しました。</p><p>広告設定の体験をランダムに変える実地実験では、いまの設定の3分の1が、十分な情報を持った本人が選ぶはずのものとずれていました。ずれの約半分は切り替えの手間、残りの約半分は経験不足で説明できるといいます。</p><h3 class="sh">具体的な場面と限界</h3><p>②を店舗に置き換えると、次のような仮説になります。初回来店の特典はその後の再来店につながるが、2回目以降に特典を重ねても、定着への上乗せは小さいかもしれない。ただし元の研究は健康診断の受診についてのもので、買い物の行動にそのまま当てはまる保証はありません。</p><p>どれも会議での発表の要約で、論文の詳しい数値や条件は示されていません。①の補正方法や③の設計の具体的な中身は、今後の研究を待つ段階です。</p></div>
+      <a class="src" href="https://ide.mit.edu/insights/codemit-2026-five-takeaways-on-the-future-of-digital-experimentation/" target="_blank" rel="noopener">MIT IDE ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">7</div>
+      <h2>画期的な新商品が失敗する理由、初期客と主流客は別物</h2>
+      <div class="fig"><div class="fig-t">初期の客と主流の客</div><div class="cmp"><div class="col"><div class="ch">初期の客</div><ul><li>試作品でも試す</li><li>足りない機能を自分で補う</li><li>自分で設置もいとわない</li></ul></div><div class="col"><div class="ch">主流の客</div><ul><li>今の使い方を乱さない</li><li>似た立場の推薦が要る</li><li>すぐ使える形を求める</li></ul></div></div><div class="fig-c">左で売れても、右の条件を満たさなければ広がらない</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>既存の市場に向けた「改良版」の商品は、業界を問わず約60%が成功します。この率は30年間ほとんど変わっていません。一方、既存の解決策とは違う画期的な商品は70〜90%が失敗するという研究があります（ハーバード大学工学部）。別の調査では、88%の企業が画期的なイノベーションの成果に不満を持ち、「非常に満足」と答えた企業は1社もありませんでした。</p><p>筆者らの言う画期的な商品とは、顧客が行動・技能・仕事の手順を変える必要があるものです。しかも顧客の側に、性能やリスク、元が取れるかを判断する信頼できる基準がほとんどありません。ネットにつながる家庭用の防犯カメラやオーツミルク、いまの多くのAIアプリがこれに当たります。</p><h3 class="sh">売り方が2点変わる</h3><ul class="blist"><li>どこから始めるか：いろいろな市場に使えると考えがちだが、まず差し迫った問題を抱える特定の顧客層に絞る。一つの層で首位を取れば、そこから素早く広げられる</li><li>営業に何が求められるか：買い手にとって導入は一つのプロジェクトになる。実績のあるやり方から資源を移すよう社内を説得し、慣れない商品を仕事に組み込まなければならない。営業はその仕事を支える必要がある</li></ul><h3 class="sh">誤り1：初期の客を「市場全体」と取り違える</h3><p>新しい物を早く試す初期の客は、機能が足りない試作段階の商品でも、自分で補って使います。主流の客は違います。今の使い方を乱さずに動くことを求めます。自分と似た立場の人の推薦を欲しがり、初期の客の評判は信用しません。</p><p>スマート温度調節器のNestは、2011年の発売時にドライバーとネジを同梱し、自分で取り付ける方式でした。初期の客はむしろそれを楽しみました。しかし主流の客は取り付けを嫌がり、同社は結局、外部の設置業者の網を作ることになりました。</p><p>AIも同じ段階にあります。NBERが経営幹部9000人を調べた調査では、AIによる労働生産性の向上は過去3年で0.2%にとどまります。一方、医療では普及が進んでいます。</p><ul class="blist"><li>放射線科医の推定30〜40%がAIを診療の流れに組み込み、異常の指摘や緊急の症例の優先づけに使っている</li><li>追加の受診で見つかった乳がんの31〜50%は、より良い方法があれば早く見つけられたとする研究がある</li><li>歯科では、複数の医院をまとめる組織が先に導入し、データを共有して道具を改善した。AI画像を使うと、患者が治療を受け入れる率が30%上がったと報告されている。保険会社も請求の手間が減るため導入を支持した</li></ul><p>歯科の例は、初期の試作から主流の利用に移るための周りの仕組みがそろっていたことを示しています。</p><h3 class="sh">解き方：必要最小限の「そのまま使える商品」</h3><p>主流の市場に移るには、手を加えずにすぐ使える商品が必要です。ただし完璧である必要はありません。機能を足すのではなく、狙う客にとっての「買う決め手」を満たす、いちばん簡単な形を作ります。</p><p>機能追加の会議は発売を遅らせます。費用を回収するのに必要な販売数も増えます。それがさらに機能を足す動機になる、という悪循環です。B2Bでは、商品が複雑になるほど購入に関わる人が増え、反対される機会も増えます。</p><p>むしろ機能を削ることが成功の鍵になる場合も多くあります。飲食店予約のOpenTableは、当初ほぼすべての消費者と飲食店を対象にしていました。倒産寸前で特定の地域の高級店に絞り込み、主要な予約サービスになりました。</p><h3 class="sh">場面と限界</h3><p>たとえば新しいサービスを店頭で売り出すとき、最初に飛びつく客の反応を、全体の需要と読み違えないように使えます。</p><p>取得できた本文は、4つの誤りのうち最初の1つ（と機能を増やしすぎる話）で切れており、残りは確認できていません。成功率・失敗率は複数の研究からの引用で、商品の種類や「失敗」の定義がそろっているわけではありません。</p></div>
+      <a class="src" href="http://hbr.org/2026/12/4-mistakes-to-avoid-when-launching-a-breakthrough-product" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+  </div>
+  
+  <footer>
+    コンサルティングファーム・ビジネススクール・調査機関の19ソースから、
+    直近7日の公開分を収集し日本語に要約したもの。判断の前に各出典を確認してください。
+  </footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
