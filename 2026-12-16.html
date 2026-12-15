@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週のインサイト 2026-12-16</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+  }
+  :root[data-theme="dark"]{
+    --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+    --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+  }
+  /* Phone-first. Body text sits at 16px (never below -- iOS zooms on focus under 16px and
+     small type is the main complaint on a handset), the column is capped just above a
+     comfortable measure, and side padding stays generous so text never touches the edge. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;
+    padding:1.5rem 1.15rem 4rem;min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.5rem}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);
+    text-transform:uppercase;margin:0 0 .5rem}
+  h1{font-size:1.4rem;font-weight:700;letter-spacing:-.01em;line-height:1.45;
+    margin:0;text-wrap:balance}
+  .lede{font-size:1rem;color:var(--muted);margin:1.1rem 0 0;line-height:1.95}
+  .picks{display:flex;flex-direction:column;gap:1.15rem}
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.2rem 1.1rem;position:relative}
+  .n{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:.35rem}
+  .pick h2{font-size:1.12rem;font-weight:700;line-height:1.6;margin:0 0 .7rem;
+    letter-spacing:-.005em;text-wrap:balance}
+  /* No justify: on a narrow screen it opens rivers of white space between Japanese runs. */
+  .sum{font-size:1rem;color:var(--ink)}
+  .sum p{margin:0 0 .95rem}
+  .sum p:last-child{margin-bottom:0}
+  .sum .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;
+    flex-direction:column;gap:.5rem}
+  /* 本文中の小見出し: 長い解説を拾い読みできるようにする */
+  .sum .sh{font-size:.94rem;font-weight:700;color:var(--ink);margin:1.5rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sum .sh:first-child{margin-top:0}
+  .sum .blist li{position:relative;padding-left:1.1rem;line-height:1.85}
+  .sum .blist li::before{content:"";position:absolute;left:.2rem;top:.75em;
+    width:.32rem;height:.32rem;border-radius:50%;background:var(--accent)}
+  /* 図解の崩れ防止: 長い語も枠内で折り返し、幅が足りなければ横スクロールさせる */
+  .fig *{overflow-wrap:anywhere;word-break:normal;min-width:0}
+  /* 図解: CSS で組む（SVGだと縮小して読めなくなる）。縦積みなので幅の狭い画面でも崩れない */
+  .fig{margin:.9rem 0 1rem;padding:.9rem .85rem;border:1px solid var(--line);
+    border-radius:12px;background:var(--ground)}
+  .fig-t{font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--accent);
+    margin-bottom:.7rem}
+  .fig-c{font-size:.78rem;color:var(--muted);margin-top:.7rem;line-height:1.7}
+  .flow{display:flex;flex-direction:column;align-items:stretch;gap:.3rem}
+  .flow .step{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .7rem;text-align:center}
+  .flow .step b{display:block;font-size:.9rem;font-weight:700}
+  .flow .step span{display:block;font-size:.78rem;color:var(--muted);margin-top:.15rem;
+    line-height:1.6}
+  .flow .arr{text-align:center;color:var(--accent);font-size:.9rem;line-height:1}
+  /* 2x2 マトリクス: 経営フレームの定番。軸ラベルを外側に置いて象限を読ませる */
+  .mtx{display:flex;flex-direction:column;gap:.3rem}
+  .mtx .ylab{font-size:.72rem;color:var(--muted);text-align:center}
+  .mtx .grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+  .mtx .mcell{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .6rem;min-height:3.6rem;display:flex;flex-direction:column;
+    justify-content:center}
+  .mtx .mcell.empty{background:transparent;border-style:dashed;opacity:.5}
+  .mtx .mcell b{font-size:.86rem;font-weight:700;line-height:1.5}
+  .mtx .mcell span{font-size:.76rem;color:var(--muted);margin-top:.2rem;line-height:1.55}
+  .mtx .xlabs{display:flex;justify-content:space-between;font-size:.72rem;
+    color:var(--muted);padding:0 .2rem}
+  /* 横棒: 研究の効果量・前後差を数字で見せる */
+  .bars{display:flex;flex-direction:column;gap:.5rem}
+  .brow{display:flex;flex-direction:column;gap:.2rem}
+  .blab{font-size:.84rem;font-weight:600}
+  .blab .bnote{font-weight:400;color:var(--muted);font-size:.76rem;margin-left:.4rem}
+  /* grid: the bar track takes the leftover width and the number never wraps under it.
+     A percentage width inside a flex row was being resolved against the wrong box, which is
+     what made the bars overflow on a phone. */
+  .btrack{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.55rem;
+    align-items:center}
+  .bwrap{background:var(--line);border-radius:5px;height:1.35rem;overflow:hidden;width:100%}
+  .bbar{height:100%;background:var(--accent);border-radius:5px;opacity:.9}
+  .bval{font-size:.82rem;font-weight:700;color:var(--accent);
+    font-variant-numeric:tabular-nums}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+  .cmp .col{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .65rem}
+  .cmp .ch{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;
+    padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  .cmp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+  .cmp li{font-size:.86rem;line-height:1.6;padding-left:.75rem;position:relative}
+  .cmp li::before{content:"・";position:absolute;left:0;color:var(--faint)}
+  .rel{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+  .rel .hub{background:var(--accent);color:var(--card);border-radius:999px;
+    padding:.5rem 1.1rem;font-size:.9rem;font-weight:700}
+  .rel .sats{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+  .rel .sat{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:.35rem .75rem;font-size:.84rem}
+  @media (max-width:380px){ .cmp{grid-template-columns:1fr} }
+  /* Tap target: a bare inline link is hard to hit on a phone, so give it real height. */
+  .src{display:inline-block;margin-top:1rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  /* 今週の論文: 定義リストで「問い／検証／結果／含意／留意」を固定の型に見せる */
+  .papers{margin-top:2.2rem}
+  .sec{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:0 0 .9rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.1rem 1.05rem;margin-bottom:1rem}
+  .paper h3{font-size:1.02rem;font-weight:700;line-height:1.6;margin:0 0 .3rem;
+    text-wrap:balance}
+  .paper .auth{font-size:.78rem;color:var(--faint);margin-bottom:.75rem}
+  .paper dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);
+    gap:.5rem .8rem;align-items:start}
+  .paper dt{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.08em;
+    padding-top:.15rem;white-space:nowrap}
+  .paper dd{margin:0;font-size:.9rem;line-height:1.8;text-align:justify}
+  .paper .finds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+    gap:.35rem}
+  .paper .finds li{position:relative;padding-left:1rem;line-height:1.75}
+  .paper .finds li::before{content:"";position:absolute;left:.2rem;top:.72em;width:.3rem;
+    height:.3rem;border-radius:50%;background:var(--accent)}
+  @media (max-width:420px){ .paper dl{grid-template-columns:1fr;gap:.15rem .8rem}
+    .paper dt{margin-top:.5rem} }
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <header>
+    <p class="eyebrow">Weekly Insight</p>
+    <h1>今週のインサイト <span style="color:var(--faint);font-weight:500">2026-12-16</span></h1>
+    <p class="lede">今週の論考に共通するのは、「AIを入れた後、人と組織に何が起きるか」という問いです。去年までの議論は、AIで個人の作業をどれだけ速くできるかが中心でした。今週は視点が変わっています。同僚ではなくAIに聞くことでチームの信頼が2割落ちるという調査がありました。社員の声の要約をAIに任せると、少数の重い声が消えるという検証もありました。AIを理由に人を減らすか育て直すかを比べた事例もあり、関心は「チーム」と「組織としての判断」に移っています。共通する教訓は、AIが得意なことよりも、AIが失敗した場所や人間関係の隙間にこそ、経営が手を入れる余地があるという点です。一方で、社長が突然いなくなったときの後継の決め方という論考も入れました。AIとは関係ありませんが、平時にしか準備できないテーマです。読む順は、まずチームの結束の話で全体像をつかみ、次に再訓練の事例と社員の声の扱い方で打ち手を考えてください。そのうえでAIを小さく試す手順を読み、最後に緊急時の後継の話を年末の宿題として読んでいただければと思います。</p>
+    <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/weekly-insight/2026-12-16.html" data-title="週次インサイト 2026-12-16" data-kind="insight" data-date="2026-12-16" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  </header>
+  <div class="picks">
+    <article class="pick">
+      <div class="n">1</div>
+      <h2>同僚よりAIに聞くチームは、信頼と連携が2割落ちる</h2>
+      <div class="fig"><div class="fig-t">AI代替チームの低下幅</div><div class="bars"><div class="brow"><div class="blab">チームの連携<span class="bnote">低下幅</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">22.3%</span></div></div><div class="brow"><div class="blab">互いへの信頼<span class="bnote">低下幅</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:98.2%"></div></div><span class="bval">21.9%</span></div></div></div><div class="fig-c">同僚をAIで置き換えるのが常態化したチームでは、連携も信頼も2割強下がる</div></div>
+      <div class="sum"><h3 class="sh">チームを動かすのは「誰が何を知っているか」</h3><p>優れたチームでは、メンバーが互いの得意分野を知っています。社会心理学者の故ダニエル・ウェグナーは、これを「トランザクティブ・メモリー・システム」と呼びました。集団の中に「誰が何を知っているか」という共通理解ができ、各人がそれを頼りに仕事を調整する仕組みのことです。</p><p>典型例はF1のピットクルーです。右前輪の運搬、左後輪の交換と、役割が決まっています。人の作業を確かめ直す必要がありません。だから2秒足らずで連携が終わります。</p><p>そこに、いつでも対応でき、めったに反論しない「AIという同僚」が加わると何が起きるのか。これが本稿の問いです。これまで組織はAIを個人単位で導入し、成果も「何人が使えているか」で測ってきました。チームとしての協働がどう変わったかは、測られてきませんでした。</p><h3 class="sh">どう調べたか</h3><p>著者はベターアップ・ラボの研究者と、スタンフォード大学でコミュニケーション学を教える教授らです。</p><ul class="blist"><li>対象：米国の20以上の業種で働く、フルタイムのデスクワーカー</li><li>人数：1033人</li><li>条件：メンバー構成が変わらないプロジェクトチームに属している人</li></ul><p>AIの使い方と、チーム内の専門性・信頼・連携の感じ方との関係を調べました。</p><h3 class="sh">分かったこと：良い面と悪い面が同時に出る</h3><ul class="blist"><li>AIを使う人ほど、また自分のチームがAIを使っていると感じる人ほど、メンバーそれぞれに独自の専門知識があると感じていた</li><li>一方で、同僚ではなくAIに頼るほど、互いへの信頼と連携は失われていた</li><li>同僚をAIで置き換えることが当たり前になったチームでは、連携が22.3%、信頼が21.9%低下していた</li><li>専門性についての認識はほぼ全項目で上がったが、「誰が何を知っているか」の把握だけは逆の動きをした</li></ul><p>著者はこの状態を「リレーションスリッピング（関係性の低下）」と名付けました。メンバーが互いの代わりにAIを使うことで、仕事上の関係が弱っていく現象です。</p><h3 class="sh">なぜそうなるのか</h3><p>代償は2つあります。1つ目は認知の面です。AIの出力をそのまま写した仕事は、それが誰の知識なのかが見えにくくなります。見かけの専門性と、知識の持ち主とが切り離されてしまいます。</p><p>2つ目は感情の面です。同僚と話すはずだった時間がAIに吸い取られ、信頼が細っていきます。その結果、連携は重複作業や行き詰まりに変わり、信頼は疑心暗鬼や再確認に変わります。極端な場合、同僚の優れた答えよりもAIの劣った答えを選ぶ人まで出てきます。</p><p>著者は、AIそのものを責めるのは筋違いだと言います。原因は、人に聞く代わりにAIに聞くという私たちの判断にあります。その背景には次の3つがあります。個人の成果を重んじる評価の仕組み、心理的安全性の低さ、そして常に肯定してくれるAIの設計です。</p><h3 class="sh">現場で起きていること</h3><p>あるITコンサルタントはこう語っています。「仕事は楽になったが、同僚と話すことが減り、チームの一体感がなくなった」。</p><p>小売業の回答者はこう嘆いています。「何かが欠けていると分かっていても、AIの出力で満足してしまう。同僚との会話から生まれる新しい考えの機会が失われている」。</p><p>店舗で言えば、新人が料金プランや施術の判断を、先輩ではなくAIに聞く場面がこれに当たります。答えは速く出ます。しかし「この件はあの人に聞けばいい」という店内の地図が育ちません。</p><h3 class="sh">鵜呑みにしないための注意</h3><p>この調査は、米国のデスクワーカーの自己申告に基づいています。AIを使ったから信頼が落ちたのか、もともと信頼の薄いチームがAIに頼ったのか。因果の向きは、取得できた材料からは断定できません。接客中心の職種にそのまま当てはまるかも検証されていません。</p><p>原文が示している「4つの対応策」は、取得できた本文に含まれていませんでした。そのため、ここでは扱っていません。</p><p>（本文は途中までしか取得できず、対応策の部分は公開されている要旨の範囲でも書けていません）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/15065" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">2</div>
+      <h2>社員の声の要約はAIに任せるな――得意と苦手の線引き</h2>
+      <div class="fig"><div class="fig-t">AIと人の分担</div><div class="mtx"><div class="ylab top">問いが明確</div><div class="grid"><div class="mcell"><b>AIに任せる</b><span>統計・比較・例の抽出</span></div><div class="mcell"><b>人が抜き取り確認</b><span>欠損・引用を検証</span></div><div class="mcell"><b>AI案を人が検証</b><span>テーマ案を原文で確認</span></div><div class="mcell"><b>人が主導</b><span>優先順位と打ち手の決定</span></div></div><div class="ylab bot">解釈・判断が要る</div><div class="xlabs"><span>正誤を確かめられる</span><span>確かめにくい</span></div></div><div class="fig-c">左上ほどAIに任せてよく、右下ほど人が責任を持つ</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>人事部門には、社員調査、社内掲示板、全体会議、面談から大量の声が集まります。AIなら数千件のコメントを一瞬で要約できます。48人の人事責任者を対象にした市場調査でも、時間の節約や離職の抑制につながるという期待が目立ちました。</p><p>別の21人の人事幹部は、AIに最も任せたい仕事として次の3つを挙げました。コメントを読むこと、テーマを見つけること、経営向けの分かりやすい話にまとめることです。</p><p>ところが研究は、この直感が逆かもしれないと示しています。AIが得意なのは、問いが明確で、答えを確かめられる仕事です。社員の真意を読み取り、何が重要かを決め、打ち手を提案する仕事では、出来が安定しません。人事は、AIが最も苦手な部分を任せようとしている可能性があります。</p><h3 class="sh">どう調べたか</h3><p>調査はPYX Labsが実施しました。社員の声を集めるツールを提供するPerceptyx社が資金を出しています。</p><ul class="blist"><li>データ：社員1万7500人分の匿名化された調査結果</li><li>課題：人事担当者が日常的に行う分析をまねた84のタスク</li><li>合格の基準：同じタスクを人間の専門家が行ったときの出来</li><li>対象：2026年7月に7つのAIモデル、9月にさらに13モデルを追加</li></ul><p>タスクは2種類です。1つは、正誤がはっきりする定量の問いです。たとえば「業界水準を上回る設問はどれで、どれだけ上回っているか」といったものです。もう1つは、自由記述のコメントを読んでテーマを見つけ、結論や提言を出す問いです。</p><h3 class="sh">分かったこと</h3><ul class="blist"><li>9月時点で、9つのモデルが総合79〜83%の得点だった。7月の最高76%から改善している</li><li>調査結果と業務知識を組み合わせて結論を出す「統合」タスクでは、得点が14〜86%と大きくばらついた</li><li>すべてのモデルが、少なくとも1回は根拠を超えた主張をしていた</li></ul><p>定義が明確で人が確認できる仕事なら、AIで時間を節約できます。しかし、経営向けの説得力ある物語にまとめる仕事は、まだ当てにできません。</p><h3 class="sh">なぜ苦手なのか</h3><p>「もっとコミュニケーションが必要」というコメントで考えてみます。組織再編の後で、自分の役割が曖昧なのかもしれません。経営が説明なしに決定を下ろしてくるのかもしれません。経営の言葉をもう信じていないのかもしれません。</p><p>3つとも「コミュニケーションの問題」に分類するのは簡単です。しかし社員がどれを言っているのかは、組織の文脈を知らなければ分かりません。</p><p>育成の例もあります。昇進基準を明確にしてほしい人、上司に異動を阻まれている人、挑戦の機会が公平に配られているか疑う人。3人とも「育成機会への要望」とまとめられます。しかし研修を増やしても、どれも解決しません。</p><p>さらにAIは、件数の多い話題を前面に出します。少数でも深刻な訴えや意見の食い違いは、経営者の目に届く前に消えてしまうことがあります。結果として、報告は速くできても、間違った打ち手につながります。</p><h3 class="sh">分担のしかた</h3><ul class="blist"><li>AIに任せる：記述統計、属性ごとの比較、ベンチマークとの照合、コメント例の抽出、異常値の指摘</li><li>人が確認する：担当者を名指しで決め、正確さ・欠損・比較対象・引用を抜き取りで確かめる。重要な結果は出典までたどれるようにする</li><li>人が主導する：解釈、優先順位づけ、打ち手の決定</li></ul><p>AIにテーマ案や別の解釈の下書きを出させるのは構いません。ただし担当者が原文にあたり、頻度は低くても重い声がないかを探します。打ち手ごとに、課題・対応・責任者・進捗の測り方を決めます。</p><p>手を打たないと決めた場合は、その理由を説明します。自分の声がどう生かされたのかが見えないと、社員は次から本音を書かなくなるからです。</p><p>たとえば店舗の多い会社なら、スタッフアンケートの集計や店舗間の比較はAIに任せられます。自由記述は店長と一緒に原文を読む。この分け方がそのまま使えます。</p><h3 class="sh">限界</h3><p>資金を出しているのは社員の声を集めるツールの会社で、利害関係がありえます。またAIモデルの改善は速く、ここでの得点はすぐに古くなります。それでも「確かめられる仕事」と「解釈が要る仕事」を分けて考える枠組みは、来年も使えます。</p></div>
+      <a class="src" href="http://hbr.org/2026/12/when-ai-is-and-isnt-the-right-tool-for-understanding-employee-feedback" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">3</div>
+      <h2>AIで人を減らすか育て直すか――イケア運営会社の8500人再訓練</h2>
+      <div class="fig"><div class="fig-t">弱点から事業を作る</div><div class="flow"><div class="step"><b>ボットを導入</b><span>問い合わせを自動で処理</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>解けない問いを分析</b><span>中身はデザインの相談</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>8500人を再訓練</b><span>遠隔の販売アドバイザーへ</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>新しい販売経路</b><span>年15〜20%成長</span></div></div><div class="fig-c">機械が失敗した場所を起点に、人の仕事を作り直していく流れ</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>HBRが1000人を超える経営者に行った調査では、企業はAIの「実績」ではなく「可能性」を理由に人員を削減していました。成果を見てから減らすのではなく、先回りして減らしているのです。</p><p>対照的な2社があります。米国のフィンテック企業Blockは、2026年2月に従業員の約40%を削減しました。1万人超から6000人未満へ、一夜にして減らしたのです。CEOのジャック・ドーシーは株主への手紙で、「はるかに小さなチームが、我々の作るツールを使えば、より多くの仕事をより良くこなせる」と書きました。</p><h3 class="sh">イケアの運営会社がしたこと</h3><p>もう1社はIngka Groupです。イケア最大のフランチャイズ企業で、イケア店舗の大半を運営しています。同社のAIチャットボット「Billie」は、増え続ける問い合わせを処理できるようになり、数百万単位のコストを浮かせました。</p><p>浮いた分を利益にして、コールセンターの要員を手放すこともできました。しかしIngkaは、ボットが解決できなかった問い合わせのほうを調べました。中身は組み立ての不具合や配送ミスではありませんでした。客が求めていたのはデザインの相談だったのです。</p><ul class="blist"><li>数年のうちに、コールセンター要員8500人を再訓練した</li><li>定型外の問い合わせ対応と、遠隔でのインテリアデザイン販売アドバイザーに転換させた</li><li>この販売経路は年15〜20%成長し、イケアで最も伸びている販売チャネルになった</li></ul><p>著者はこれを「チャットボットの弱点から10億ユーロ規模の事業を育てた」と表現しています。</p><h3 class="sh">なぜうまくいったのか</h3><p>発想の向きが違いました。多くの会社は、機械が得意なことを見て人を減らします。Ingkaは、機械が失敗したことが何を示しているかを見ました。そこに、人がまだ価値を生める場所の地図がありました。</p><p>既存の社員には業務の知識があります。新しく採用する人より、スタートの時点で先を行っています。著者が「ほとんど誰も真似していない」と強調するのはこの点です。</p><h3 class="sh">判断のための4つの手順</h3><p>著者で組織文化コンサルタントのスザンヌ・メイは、先回りで人を減らす前に次の4つを勧めています。</p><ul class="blist"><li>出口ではなく天井を見る：機械によって浮かび上がった、判断の要る仕事や例外を特定し、人をそこへ再訓練する</li><li>機械にできないことを掘る：人への引き継ぎ、途中で放置された買い物かご、「確認してまいります」の瞬間は、人が価値を生む場所の地図になる。多くの会社はこれを効率化で消してしまい、何を消したかに気づかない</li><li>足すか引くかを選ぶ：今の組織が何に報いているかを先に問う。AIはそれを拡大するだけで、良くはしない</li><li>覚悟があるときだけ先回りで削減する：効率化を見込んだ削減は賭けである。結果が分かるのは人が去った後で、取り消しはできない</li></ul><h3 class="sh">場面に置き換えると</h3><p>携帯ショップでも、自動応答やAIが手続きの案内を引き受けるようになると、同じ分かれ道に立つことになります。そのときは、AIが答えられずに人へ回ってきた質問を記録してみてください。</p><p>そこに、プラン選びの相談や家族全員の見直しといった、人でなければ受けられない需要が隠れているかもしれません。人を減らすかどうかを決めるのは、その中身を見てからでも遅くありません。</p><h3 class="sh">単純な結論にしない</h3><p>Ingkaも、人を減らさなかったわけではありません。2026年には、需要の弱さと米国の関税を理由に、本社・管理部門の約1650人を削減しています。著者自身も、この話から単純な結論を引き出すべきではないと書いています。</p><p>また、これは1社の事例です。再訓練がどの会社でも同じ成長を生む保証はありません。Blockの削減が成功だったかどうかも、この記事の時点では示されていません。</p></div>
+      <a class="src" href="https://www.imd.org/ibyimd/brain-circuits/are-your-people-a-cost-to-cut-or-talent-to-invest-in/" target="_blank" rel="noopener">IMD ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">4</div>
+      <h2>AIは全社でも単発でもなく「業務の流れ」一つで試す</h2>
+      <div class="fig"><div class="fig-t">どの業務から試すか</div><div class="mtx"><div class="ylab top">価値が大きい</div><div class="grid"><div class="mcell"><b>土台を整える</b><span>価値大だが支援・データ不足</span></div><div class="mcell"><b>最初に試す</b><span>効果大・データも整う</span></div><div class="mcell"><b>見送る</b><span>価値も実現性も低い</span></div><div class="mcell"><b>後回し</b><span>手軽だが効果が見えにくい</span></div></div><div class="ylab bot">価値が小さい</div><div class="xlabs"><span>実現しにくい</span><span>実現しやすい</span></div></div><div class="fig-c">右上の領域から業務の流れを1つ選び、パイロットにする</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>AIの導入は各分野で進んでいます。しかしオーストラリアの非営利・公益系の組織では、測れるほどの成果を出したところは少数です。職員一人ひとりはAIを試しているのに、組織の成果にはつながっていません。</p><p>こうした組織は人も時間も限られています。増え続けるAIツールを比べて評価する余裕もありません。AIの導入そのものが、少ない人手にとって新たな負担になりかねません。</p><p>世界全体で見ても、AIの「高成果組織」は約6%にとどまります。ここでの高成果組織とは、利益（EBIT）の5%以上をAIによるものとする組織です。マッキンゼーの調査では、成果を出している組織はツールを入れるのではなく、業務の流れそのものを作り直していました。</p><h3 class="sh">「領域」と「業務の流れ」を分ける</h3><p>記事は2つの単位を区別しています。</p><ul class="blist"><li>領域：関連する活動・データ・判断・関係者が集まって成果を生む、広い仕事のまとまり。財務、マーケティング、資金集め、報告、新規の受け入れ手続きなど</li><li>業務の流れ：領域の中で、活動・判断・引き継ぎ・データ・道具が連なる、より狭い単位</li></ul><p>全社で一斉に導入すると、変化の負荷が大きすぎます。逆に単発の使い道だけでは効果が狭すぎて、意味のあるデータも、広める勢いも生まれません。領域を選ぶのは、その中間をとる方法です。</p><h3 class="sh">選び方の手順</h3><ul class="blist"><li>まず、組織が価値を生んでいる領域、資源を最も使っている領域、摩擦が最も大きい領域を洗い出す</li><li>次に、価値（使命への効果、効果が出る速さ）と実現性（経営陣の後押し、データの準備状況）で領域に順位をつける</li><li>優先する領域の中から、変化が目に見え、役に立ち、実行できる業務の流れを1つだけ選ぶ</li></ul><p>良いパイロットには3つの条件があります。関わる人に改善が見えること。他のチームが応用できる教訓を生むだけの大きさがあること。手持ちの時間と人員で終えられるほど狭いこと。参加者や依存関係が多すぎると、調整だけで行き詰まります。</p><h3 class="sh">6つの視点で流れを書き出す</h3><p>選んだ流れを、最初から最後まで書き出します。</p><ul class="blist"><li>活動：顧客に接する手順と、接しない手順</li><li>関係者：各手順に誰が関わり、どんな役割か</li><li>データと道具：データはどこにあり、信頼でき、安全に扱えるか。抜けや重複はないか</li><li>時間：どの手順に最も職員の時間がかかっているか</li><li>困りごと：繰り返しが多い、不満がたまる、価値の低い部分はどこか。意思疎通が途切れるのはどこか</li><li>リスク：顧客の機微な情報などに、どんな安全策と閲覧権限が必要か</li></ul><p>書き出す作業そのものが、仕事が実際にどう回っているかを全員で確認する場になります。複雑な流れなら、何回かに分けて行います。</p><h3 class="sh">誰を巻き込むか</h3><p>影響を受ける職員を、書き出しの作業に必ず入れます。そうすると現状についての情報の質が上がり、新しい設計にも職員の声が入ります。チーム外の人を、あえて反対意見を言う役として加える組織もあります。</p><p>職員がAIに抱く期待や不安はさまざまです。そこで記事は、話し合いを「評価」ではなく「学習」の場として位置づけ、心理的安全性をつくるよう勧めています。</p><h3 class="sh">場面に置き換えると</h3><p>美容室なら「顧客対応」が領域で、その中の「来店後の再来店案内」が1つの業務の流れになります。携帯ショップなら「契約手続き」の中の「来店前の必要書類の案内」といった単位です。</p><p>誰が何分かけているか、どこで客とのやり取りが途切れているかを、スタッフと一緒に書き出すところから始めます。ツール選びは、その後で構いません。</p><h3 class="sh">限界</h3><p>これはオーストラリアの非営利組織に向けた実務の指針で、実験で効果を確かめたものではありません。営利の小規模事業でも手順は使えますが、「使命への効果」という物差しは、売上や来店頻度に置き換えて読む必要があります。パイロットの設計や効果の測り方の部分は、取得できた本文に含まれていませんでした。</p><p>（本文は途中までしか取得できず、パイロットの設計以降は書けていません）</p></div>
+      <a class="src" href="https://www.mckinsey.com/au/our-insights/ai-in-the-australian-for-purpose-sector-how-to-pilot-safely" target="_blank" rel="noopener">McKinsey ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">5</div>
+      <h2>社長が突然いなくなったら――緊急の後継には「手堅い人」</h2>
+      <div class="fig"><div class="fig-t">長期と緊急の継承計画</div><div class="cmp"><div class="col"><div class="ch">長期の継承計画</div><ul><li>次の章を率いるのは誰か</li><li>後継者をどう育てるか</li><li>将来の担い手を選ぶ</li></ul></div><div class="col"><div class="ch">緊急の継承計画</div><ul><li>明日の朝に舵を取るのは誰か</li><li>長期の後継まで会社を安定</li><li>財務・業務の手堅い人</li></ul></div></div><div class="fig-c">同じ「後継」でも、問いと人選の基準がまったく違う</div></div>
+      <div class="sum"><h3 class="sh">何が問題か</h3><p>経営トップが突然いなくなると、取締役会は数カ月ではなく数日で次の指揮官を決めなければなりません。コンサルティング会社ghSMARTが調査会社ESGAUGEのデータを分析しました。それによると、2021〜2025年のCEO交代のうち11%以上が計画外の退任でした。</p><p>直近の例はエヌビディアです。2026年11月12日、創業から33年間CEOを務めてきたジェンスン・フアンの辞任が発表されました。後継計画を立てるのを避けてきたことで知られる人物です（11月23日に復帰）。取締役会は一夜にして、「明日の朝、誰が会社を率いるのか」という問いに直面しました。</p><h3 class="sh">過去の例</h3><ul class="blist"><li>2019年、マクドナルドは従業員との関係を理由にCEOを解任し、同じ日に後任を任命した</li><li>その数週間後、ボーイングは737 MAXの墜落事故をめぐる危機の中でCEOを更迭した</li><li>2025年、テクノロジー企業アストロノマーのCEOは、ロックバンドのライブ中に大型スクリーンに映った数秒の映像が原因で職を失った</li></ul><p>どの場合も、猶予は数日しかありませんでした。</p><h3 class="sh">2つの教訓</h3><p>ghSMARTは、大企業から新興企業、家族経営の会社まで、数千社の取締役会に助言してきました。その経験から、緊急の交代について2つの教訓を挙げています。</p><ul class="blist"><li>将来の長期政権を担わせるつもりで育ててきた人を、暫定のトップに据えないほうがよい</li><li>当座のリーダーには手堅い人を選ぶ。財務や業務執行の幹部、過去に経営経験のある取締役などである</li></ul><h3 class="sh">なぜ分けて考えるのか</h3><p>長期の計画と緊急の計画では、問いが違います。長期の計画は「誰が会社を次の章へ導けるか」「その人材を育てるために何をしているか」を問います。</p><p>緊急の計画は「誰が明日の朝に舵を取り、長期の後継者が就任するまで会社を安定させられるか」を問います。必要なのは将来の構想ではなく、目の前の混乱を収めることです。だから人選の基準も変わります。</p><h3 class="sh">緊急の計画に必要なもの</h3><p>どちらの計画も、業績が安定し、トップが健康な平時に立てておくべきだとしています。緊急の計画には次の条件があります。</p><ul class="blist"><li>文書になっていること</li><li>常に更新されていること</li><li>取締役会が主導して決めること</li><li>誰が暫定のトップを担うかを明記すること</li><li>指揮命令系統をはっきりさせること</li><li>従業員・投資家・顧客への伝え方を決めておくこと</li></ul><p>こうした計画がないと、市場の信頼を失い、業務が混乱し、人材が流出する恐れがあります。コンサルティング会社パール・マイヤーの2025年のデータでは、上場企業121社のうち60%が長期と緊急の両方の計画を持っていると答えました。</p><h3 class="sh">場面に置き換えると</h3><p>オーナー経営の会社には、取締役会が代わりに判断してくれる仕組みがありません。オーナー自身が平時に決めておくしかありません。</p><p>たとえば明日入院したとします。誰が支払いを承認するのか。誰が取引先や金融機関に連絡するのか。誰が各店の店長に指示を出すのか。将来の後継者候補ではなく、数字と現場を回せる人を暫定役として書いておく。これがこの記事から引き出せる示唆です。</p><h3 class="sh">限界</h3><p>示されているのは助言会社の経験則です。暫定トップの選び方によって業績がどう違ったかを比べた研究ではありません。また、上場企業の取締役会を前提にしています。株主・経営・現場の判断が一人に集中しているオーナー企業とは、条件が違います。</p><p>原文が挙げる「取締役会が事前に答えるべき5つの問い」は、取得できた本文に含まれていませんでした。</p><p>（本文は途中までしか取得できず、5つの問いの部分は書けていません）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/15247" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">6</div>
+      <h2>改革を臨界点まで運ぶ「ティッピング・ポイント型」の指導力</h2>
+      <div class="fig"><div class="fig-t">改革が成るまで</div><div class="flow"><div class="step"><b>改革に着手</b><span>多くは道半ばで頓挫</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>エネルギーを結集</b><span>人々の力を改革へ向ける</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>臨界点を超える</b><span>ついに改革が成る</span></div></div><div class="fig-c">左から右へ、人の力を集めて臨界点を越えさせる流れ</div></div>
+      <div class="sum"><h3 class="sh">何が語られているか</h3><p>ニューヨークは安全な街に変わりました。多くの人はこれをルドルフ・ジュリアーニの功績と見ています。しかしこの論考は、真のリーダーはウィリアム・ブラットンだったと位置づけています。</p><h3 class="sh">中心となる考え方</h3><p>ブラットンのやり方は「ティッピング・ポイント・リーダーシップ」と呼ばれます。要旨によると、その骨格は次のとおりです。</p><ul class="blist"><li>人々のエネルギーを改革へと結集させる</li><li>その力を積み上げ、ついには臨界点を超えさせる</li><li>多くの改革が道半ばで頓挫するなかで、最後までやり切る</li></ul><p>論考は、ブラットンのアプローチに改革を成功させる方程式を探っています。</p><h3 class="sh">読むときの視点</h3><p>この枠組みが目を向けるのは、計画の良し悪しよりも、人の力をどう集め、どこで臨界点を越えさせるかという点です。具体的な手順や事例の中身は要旨には書かれていないため、ここでは触れていません。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/12356" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+  </div>
+  <section class="papers"><h2 class="sec">今週の論文</h2>
+    <article class="paper">
+      <h3>同じ業界・同じ職種でも在宅勤務を出す会社と出さない会社は大きく分かれる</h3>
+      <div class="auth">Stephen Hansen, Peter John Lambert, Nicholas Bloom, Steven J. Davis, Yabra Muvdi, Raffaella Sadun, Bledi Taska</div>
+      <dl>
+        <dt>問い</dt><dd>パンデミックをきっかけに在宅勤務は広がりました。しかし、その後どれだけ定着したのか、職種や会社によってどう違うのかは、正確に測られてきませんでした。求人票には「週何日在宅可」といった条件が書かれますが、表現がまちまちです。単語の辞書で拾う従来の方法では、精度に限界がありました。本研究は、求人票を大規模言語モデルで読み分け、在宅勤務の提供がどこで、どの程度広がったのかを測ることを問いにしています。</dd>
+        <dt>検証</dt><dd>研究チームは大規模言語モデルを独自に微調整し、人間が分類した3万件のデータで学習と評価を行いました。そのモデルを、英語圏5カ国（米国、オーストラリア、カナダ、ニュージーランド、英国）の約6億件の求人票に当てはめました。期間は2019年から2026年です。判定したのは、新しく採用される人が少なくとも週1日は在宅で働けると、求人票に示されているかどうかです。モデルの分類精度は98%でした。辞書を使う方法を大きく上回り、最先端のAIモデルと同等以上の性能を、はるかに低いコストで出しています。</dd>
+        <dt>結果</dt><dd><ul class="finds"><li>米国では、週1日以上の在宅勤務を認める求人の割合が、2019年から2026年にかけて3倍超に増えました。パンデミック後に元に戻ったわけではなく、変化は定着しています。</li><li>オーストラリア、カナダ、ニュージーランド、英国では、同じ割合が5倍以上に増えました。米国より伸びが大きく、国によって広がり方に差があります。</li><li>在宅勤務の広がり方は一様ではありません。都市の間でも、同じ都市の中でも違いがあります。業種、職種、企業によっても大きくばらつきます。</li><li>同じ業種で、同じ職種の人材を奪い合っている企業どうしを比べても、在宅勤務を明示する求人の割合には大きな差がありました。在宅勤務を出すかどうかは仕事の性質だけでは決まらず、企業ごとの選択に左右される面が大きいことを示しています。</li><li>人間が3万件を分類したデータで微調整したモデルは、98%の精度を出しました。最先端のモデルに匹敵する性能を、わずかなコストで実現しています。大量の文書を分類するには、汎用の大型モデルを使うより、目的に合わせて微調整したモデルが使えることを示した結果でもあります。</li></ul></dd>
+        <dt>含意</dt><dd>同じ職種・同じ業界でも、在宅勤務を提示するかどうかには企業ごとに大きな差があります。つまり働き方の柔軟さは、職種で決まる「動かせない条件」ではなく、採用競争で各社が選べる手段の一つになっています。店舗勤務のように在宅にできない職種でも、本部や事務部門の求人では、条件の示し方が競合との差になりうる可能性があります。また、人間が数万件にラベルを付けてモデルを微調整する手法は、求人票に限らず、顧客の声や社内文書の分類にも応用できる考え方です。</dd>
+        <dt>留意</dt><dd>求人票に書かれた「在宅可」は提示された条件にすぎず、採用後に実際どれだけ在宅で働いているかとは一致しない可能性があります。対象は英語圏の5カ国で、日本の労働市場で同じ傾向が見られるかは分かりません。今回は要旨だけを材料にしており、業種別・職種別の具体的な数値は確認できていません。</dd>
+      </dl>
+      <a class="src" href="https://discovery.ucl.ac.uk/id/eprint/10234119/" target="_blank" rel="noopener">論文1 ↗</a>
+    </article></section>
+  <footer>
+    コンサルティングファーム・ビジネススクール・調査機関の19ソースから、
+    直近7日の公開分を収集し日本語に要約したもの。判断の前に各出典を確認してください。
+  </footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
