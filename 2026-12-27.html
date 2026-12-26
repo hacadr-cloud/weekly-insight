@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週のインサイト 2026-12-27</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+  }
+  :root[data-theme="dark"]{
+    --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+    --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+  }
+  /* Phone-first. Body text sits at 16px (never below -- iOS zooms on focus under 16px and
+     small type is the main complaint on a handset), the column is capped just above a
+     comfortable measure, and side padding stays generous so text never touches the edge. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;
+    padding:1.5rem 1.15rem 4rem;min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.5rem}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);
+    text-transform:uppercase;margin:0 0 .5rem}
+  h1{font-size:1.4rem;font-weight:700;letter-spacing:-.01em;line-height:1.45;
+    margin:0;text-wrap:balance}
+  .lede{font-size:1rem;color:var(--muted);margin:1.1rem 0 0;line-height:1.95}
+  .picks{display:flex;flex-direction:column;gap:1.15rem}
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.2rem 1.1rem;position:relative}
+  .n{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:.35rem}
+  .pick h2{font-size:1.12rem;font-weight:700;line-height:1.6;margin:0 0 .7rem;
+    letter-spacing:-.005em;text-wrap:balance}
+  /* No justify: on a narrow screen it opens rivers of white space between Japanese runs. */
+  .sum{font-size:1rem;color:var(--ink)}
+  .sum p{margin:0 0 .95rem}
+  .sum p:last-child{margin-bottom:0}
+  .sum .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;
+    flex-direction:column;gap:.5rem}
+  /* 本文中の小見出し: 長い解説を拾い読みできるようにする */
+  .sum .sh{font-size:.94rem;font-weight:700;color:var(--ink);margin:1.5rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sum .sh:first-child{margin-top:0}
+  .sum .blist li{position:relative;padding-left:1.1rem;line-height:1.85}
+  .sum .blist li::before{content:"";position:absolute;left:.2rem;top:.75em;
+    width:.32rem;height:.32rem;border-radius:50%;background:var(--accent)}
+  /* 図解の崩れ防止: 長い語も枠内で折り返し、幅が足りなければ横スクロールさせる */
+  .fig *{overflow-wrap:anywhere;word-break:normal;min-width:0}
+  /* 図解: CSS で組む（SVGだと縮小して読めなくなる）。縦積みなので幅の狭い画面でも崩れない */
+  .fig{margin:.9rem 0 1rem;padding:.9rem .85rem;border:1px solid var(--line);
+    border-radius:12px;background:var(--ground)}
+  .fig-t{font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--accent);
+    margin-bottom:.7rem}
+  .fig-c{font-size:.78rem;color:var(--muted);margin-top:.7rem;line-height:1.7}
+  .flow{display:flex;flex-direction:column;align-items:stretch;gap:.3rem}
+  .flow .step{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .7rem;text-align:center}
+  .flow .step b{display:block;font-size:.9rem;font-weight:700}
+  .flow .step span{display:block;font-size:.78rem;color:var(--muted);margin-top:.15rem;
+    line-height:1.6}
+  .flow .arr{text-align:center;color:var(--accent);font-size:.9rem;line-height:1}
+  /* 2x2 マトリクス: 経営フレームの定番。軸ラベルを外側に置いて象限を読ませる */
+  .mtx{display:flex;flex-direction:column;gap:.3rem}
+  .mtx .ylab{font-size:.72rem;color:var(--muted);text-align:center}
+  .mtx .grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+  .mtx .mcell{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .6rem;min-height:3.6rem;display:flex;flex-direction:column;
+    justify-content:center}
+  .mtx .mcell.empty{background:transparent;border-style:dashed;opacity:.5}
+  .mtx .mcell b{font-size:.86rem;font-weight:700;line-height:1.5}
+  .mtx .mcell span{font-size:.76rem;color:var(--muted);margin-top:.2rem;line-height:1.55}
+  .mtx .xlabs{display:flex;justify-content:space-between;font-size:.72rem;
+    color:var(--muted);padding:0 .2rem}
+  /* 横棒: 研究の効果量・前後差を数字で見せる */
+  .bars{display:flex;flex-direction:column;gap:.5rem}
+  .brow{display:flex;flex-direction:column;gap:.2rem}
+  .blab{font-size:.84rem;font-weight:600}
+  .blab .bnote{font-weight:400;color:var(--muted);font-size:.76rem;margin-left:.4rem}
+  /* grid: the bar track takes the leftover width and the number never wraps under it.
+     A percentage width inside a flex row was being resolved against the wrong box, which is
+     what made the bars overflow on a phone. */
+  .btrack{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.55rem;
+    align-items:center}
+  .bwrap{background:var(--line);border-radius:5px;height:1.35rem;overflow:hidden;width:100%}
+  .bbar{height:100%;background:var(--accent);border-radius:5px;opacity:.9}
+  .bval{font-size:.82rem;font-weight:700;color:var(--accent);
+    font-variant-numeric:tabular-nums}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+  .cmp .col{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .65rem}
+  .cmp .ch{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;
+    padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  .cmp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+  .cmp li{font-size:.86rem;line-height:1.6;padding-left:.75rem;position:relative}
+  .cmp li::before{content:"・";position:absolute;left:0;color:var(--faint)}
+  .rel{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+  .rel .hub{background:var(--accent);color:var(--card);border-radius:999px;
+    padding:.5rem 1.1rem;font-size:.9rem;font-weight:700}
+  .rel .sats{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+  .rel .sat{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:.35rem .75rem;font-size:.84rem}
+  @media (max-width:380px){ .cmp{grid-template-columns:1fr} }
+  /* Tap target: a bare inline link is hard to hit on a phone, so give it real height. */
+  .src{display:inline-block;margin-top:1rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  /* 今週の論文: 定義リストで「問い／検証／結果／含意／留意」を固定の型に見せる */
+  .papers{margin-top:2.2rem}
+  .sec{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:0 0 .9rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.1rem 1.05rem;margin-bottom:1rem}
+  .paper h3{font-size:1.02rem;font-weight:700;line-height:1.6;margin:0 0 .3rem;
+    text-wrap:balance}
+  .paper .auth{font-size:.78rem;color:var(--faint);margin-bottom:.75rem}
+  .paper dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);
+    gap:.5rem .8rem;align-items:start}
+  .paper dt{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.08em;
+    padding-top:.15rem;white-space:nowrap}
+  .paper dd{margin:0;font-size:.9rem;line-height:1.8;text-align:justify}
+  .paper .finds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+    gap:.35rem}
+  .paper .finds li{position:relative;padding-left:1rem;line-height:1.75}
+  .paper .finds li::before{content:"";position:absolute;left:.2rem;top:.72em;width:.3rem;
+    height:.3rem;border-radius:50%;background:var(--accent)}
+  @media (max-width:420px){ .paper dl{grid-template-columns:1fr;gap:.15rem .8rem}
+    .paper dt{margin-top:.5rem} }
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <header>
+    <p class="eyebrow">Weekly Insight</p>
+    <h1>今週のインサイト <span style="color:var(--faint);font-weight:500">2026-12-27</span></h1>
+    <p class="lede">年の瀬の一週間、お疲れさまでした。今週の論考に通じるのは、「良いと信じられている打ち手を、目的と根拠に戻って点検する」という姿勢です。社会貢献は業績に効くのか。言い切る広告は本当に強いのか。既存客への売り込みは信頼を育てているのか。いずれも、続けている習慣を一度止めて考える材料になります。去年からの変化を断言できるほどの材料はありませんが、AIについては、便利さより「考える過程が縮むこと」を案じる声が目に留まりました。読む順は、まずチェスのポルガー氏の対談をおすすめします。間違えた後にどう立て直すかという話で、本文も最も厚く紹介できました。次に倉庫業務の古典で測り方の基本を押さえ、休み方の記事で年末年始の過ごし方を考えてみてください。残りは短いので、気になる見出しからどうぞ。なお、今週は有料記事や閲覧制限が多く、要旨や冒頭だけから書いた記事には末尾にその旨を記しました。学術論文は中身を確認できなかったため、紹介を見送っています。</p>
+    <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/weekly-insight/2026-12-27.html" data-title="週次インサイト 2026-12-27" data-kind="insight" data-date="2026-12-27" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  </header>
+  <div class="picks">
+    <article class="pick">
+      <div class="n">1</div>
+      <h2>悪手の後にどう立て直すか　チェス名人に学ぶ判断の技術</h2>
+      <div class="fig"><div class="fig-t">負け方で変える対応</div><div class="cmp"><div class="col"><div class="ch">相手が上だった</div><ul><li>相手の手が良かった</li><li>相手が上だと認める</li><li>力をつける課題と見る</li></ul></div><div class="col"><div class="ch">避けられたミス</div><ul><li>不要なミスで負けた</li><li>別の話として消化する</li><li>ミスの原因を探る</li></ul></div></div><div class="fig-c">同じ負けでも、原因が違えば次の一手が変わる。</div></div>
+      <div class="sum"><h3 class="sh">完璧な判断は続かない</h3><p>経営の判断は、一度で終わりません。小さな決定が続き、途中で必ず間違いが混じります。問題は、間違えた後に何をするかです。</p><p>スイスのビジネススクールIMDのアリソン・マイスター氏が、チェスのグランドマスター、ユディット・ポルガー氏に話を聞きました。ポルガー氏は12歳のとき、姉妹とともにハンガリー代表としてチェス五輪の団体金メダルを獲得した人物です。</p><p>本人は「完璧な対局をするわけではない」と認めています。38手、42手、65手と続く対局には、必ず良い手を指すべき要所があります。一方で、最善でない手が混じってもよい余地もあります。</p><h3 class="sh">準備は、未知に集中するためにある</h3><p>ポルガー氏は対局日の午前中を準備に使います。確認するのは次の点です。</p><ul class="blist"><li>相手が好む陣形</li><li>相手が指したがる序盤の手</li><li>相手の棋風</li><li>それに応じた自分の序盤の手順</li></ul><p>序盤の数手は、準備した通りに進む定型です。しかし中盤に入ると、本人の言葉では「ジャングルに一人でいる」状態になります。危険がどこから来るのかを、自分で感じ取るしかありません。</p><p>過去の対局から型は学べます。それでも必ず新しい局面が出てきます。そこで頼るのが、直感と時間配分です。</p><p>予想できる判断を先に片づけておく。そうすれば、予想できない判断に頭を使えます。準備の価値は、未来を当てることではなく、集中力を残すことにあります。</p><h3 class="sh">集中し続けないという工夫</h3><p>長い対局の間、ポルガー氏は常に集中しているわけではありません。相手が考えている間に席を立ち、ほかの対局を眺めることもあります。頭の中に音楽が流れていることもあるそうです。</p><p>本人はこれを飛行機の操縦士に例えます。操縦士は飛んでいるが、ずっと操縦しているわけではない、という話です。</p><p>席を立つことには、心理戦の意味もあります。相手が「彼女は自分が優勢だと思っている」と受け取るかもしれないからです。</p><h3 class="sh">負け方を2種類に分ける</h3><p>負けたときの振り返り方も具体的です。ポルガー氏は、負けをひとまとめにしません。</p><ul class="blist"><li>相手がずっと良い手を指した負け：「相手が上だった」と受け止める</li><li>まったく不要なミスによる負け：別の話として、違う形で消化する</li></ul><p>両者を混ぜると、対策を誤ります。実力差で負けたのに不注意を責めても、力はつきません。避けられたミスを「相手が強かった」で済ませれば、同じことが起きます。</p><p>例えば、競合店に客を取られた場面を考えてみます。相手の品ぞろえや立地が上だったのか。それとも、自店の案内漏れや欠品が原因だったのか。同じ売上減でも、次に打つ手は変わります。</p><h3 class="sh">反省は対局の後でする</h3><p>もう一つの要点は、反省の時期です。集中が切れ、最善でない手が続くことがあります。10手ほど進んで、優位が消えていたと気づくこともあります。</p><p>そのときポルガー氏は、自分を責めません。それは別の機会に扱います。対局中は目の前の局面に集中し、そこから得られる最大の結果を狙います。</p><p>繁忙期の最中に販促の失敗が分かった場面なら、こうなります。その日は、残った在庫と人員で何ができるかだけを考える。誰の判断が悪かったかは、終わってから検証する。順番を分けるだけで、傷は広がりにくくなります。</p><p>ただし、反省を省くわけではありません。ポルガー氏は、うまくいかないときは何かを変える合図かもしれず、自己批判が必要だとも話しています。後に回すことと、うやむやにすることは違います。</p><h3 class="sh">リーダーへの助言と、AIへの懸念</h3><p>リーダーに向けた助言は次の通りです。</p><ul class="blist"><li>常に鍛え続け、変化に備える</li><li>新しい動きと競争相手を追う</li><li>同時に、自分は良いことをしているという芯の自信を持つ</li><li>自分の重要さは、立場が下の人と同じ程度だと考える</li><li>最大限やっているのだから、重圧をかけすぎない</li></ul><p>AIについては、懸念を語っています。質問すればすぐ答えが返る一方で、考える過程が縮み、消えつつあるという指摘です。人はその過程を通じて成長します。</p><p>ポルガー氏自身もAIを使います。ただし、批判的に見て、質問することを心がけています。大事なのは良い問いを立てる力だといいます。「今の楽な道は、長い目で見れば難しい道だ」という言葉が印象的です。</p><h3 class="sh">どこまで当てはまるか</h3><p>これは一人の名人の経験談で、実験やデータで検証した研究ではありません。その点は割り引いて読む必要があります。</p><p>チェスと経営の違いもあります。チェスは規則が決まり、盤面がすべて見え、勝敗も明確です。経営では相手の手が見えず、負けた理由も一つに絞れないことが多いでしょう。</p><p>それでも、準備で集中力を残すこと、負け方を分けること、反省の時期をずらすことは、規則の違いに左右されにくい習慣です。</p></div>
+      <a class="src" href="https://www.imd.org/ibyimd/videos/the-interview/judit-polgar-on-recovering-from-a-wrong-move/" target="_blank" rel="noopener">IMD ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">2</div>
+      <h2>倉庫の生産性は小さな改善の積み重ねで上がる</h2>
+      <div class="fig"><div class="fig-t">保管が占める割合</div><div class="bars"><div class="brow"><div class="blab">建物面積に占める保管<span class="bnote">30〜35の上限</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">35%</span></div></div><div class="brow"><div class="blab">売上高に占める倉庫費<span class="bnote">6〜8の上限</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:22.9%"></div></div><span class="bval">8%</span></div></div></div><div class="fig-c">1970年代の米国製造業の値で、2本は分母が異なるため、それぞれの重さとして読む。</div></div>
+      <div class="sum"><h3 class="sh">なぜ倉庫に注目するのか</h3><p>物を保管する仕事は、昔からあるありふれた業務です。だからこそ、改善の対象から漏れやすい面があります。</p><p>著者は、米国の倉庫会社の会長と、オハイオ州立大学の物流担当教授です。二人は、倉庫を「生産性向上の成果が大きく、しかも取り組みやすい分野」と位置づけます。</p><p>先にお断りすると、本文の統計は1970年代の米国のものです。数字は今の相場ではなく、考え方を理解する材料として読んでください。</p><h3 class="sh">著者が挙げる3つの根拠</h3><ul class="blist"><li>場所：製造業では、建物面積の30〜35％が原材料や完成品の保管に使われている</li><li>費用：メーカーの倉庫関連コストは、売上高の6〜8％を占める</li><li>測りやすさ：作業量が倉庫ごとに大きく違い、標準を当てはめると改善の効果が期待できる</li></ul><p>背景には費用の上昇がありました。米国の倉庫料は、1975年半ばから1979年半ばの間に平均80％上がっています。金利も高くなり、今ある空間を有効に使う必要が増しました。</p><p>倉庫は人手に頼る仕事なので、賃金の上昇も直接響きます。このため著者は、作業する人の生産性向上が最大の焦点になるとみています。</p><h3 class="sh">「生産性」を3つに分けて測る</h3><p>この論考で長く使えるのは、測り方の整理です。生産性という言葉は、人によって指すものが違います。著者は、1978年の物流分野の研究から3つの定義を引いています。</p><ul class="blist"><li>生産性：投入に対する産出の比率。例は、1労働時間当たりの取扱い個数</li><li>活用度：全能力のうち、使われている割合。例は、倉庫容積の使用率</li><li>業績：標準値と実際の産出との比率。例は、標準の取扱い個数と実際の個数の対比</li></ul><p>3つを分けると、問題の場所が見えます。作業は速いのに棚が空いているなら、課題は活用度です。棚は埋まっているのに出荷が遅いなら、作業の側を疑います。</p><p>店舗のバックヤードでも、同じ見方ができます。端末の箱や販促物を探す時間が長いのか。棚の上が空いたままなのか。人によって作業量が大きく違うのか。「倉庫が使いにくい」という不満を、3つの問いに分解できます。</p><h3 class="sh">重点となる4つの方法</h3><p>著者は改善法を10種類挙げ、特に重要なものとして次の4つを示しています。</p><ul class="blist"><li>移動距離を短くする</li><li>取扱品目のロット単位の平均規模を大きくする</li><li>倉庫内で、行きも帰りも荷を積んで走る割合を増やす</li><li>空間の利用率を高める</li></ul><p>3つ目は、台車の走行をできるだけ往復とも積載状態にするという基本的な対策です。4つ目には、上部の遊びスペースの活用が含まれます。どれも、無駄な動きと空いた場所を減らす発想です。</p><h3 class="sh">機械を入れても、ずさんさは消えない</h3><p>著者は技術の役割を認めています。論考では倉庫の自動化も扱います。ただし、技術が進んでも倉庫の基本的な機能は変わらないと釘を刺します。</p><p>新しいデータ処理の仕組みを入れても、ずさんな情報の扱いはなくなりません。自動で荷を出し入れする機械を入れても、汚い倉庫がきれいになるわけではありません。</p><p>合理化は、ふつうは小さな改善の積み重ねで達成される。これが著者の基本姿勢です。</p><h3 class="sh">読むときの注意</h3><p>数字は古く、主に米国の製造業を前提にしています。小売やサービス業の保管費が、同じ比率になるとは限りません。</p><p>確認できた範囲では、4つの方法の具体的な手順や効果の大きさまでは分かりません。まず3つの指標で現状を測るところまでが、確実に持ち帰れる内容です。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14502" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">3</div>
+      <h2>上司は不調を明かしてよいのか　信頼と休み方の研究</h2>
+      <div class="fig"><div class="fig-t">不調の開示と信頼</div><div class="cmp"><div class="col"><div class="ch">よくある思い込み</div><ul><li>明かすと頼りなく見える</li><li>信頼には全部話すべき</li><li>休みは失った時間</li></ul></div><div class="col"><div class="ch">研究者の見方</div><ul><li>信頼が増す場合がある</li><li>話しすぎなくてよい</li><li>休みは無駄ではない</li></ul></div></div><div class="fig-c">左の思い込みを右の見方と照らす。開示の効果は実績あるリーダーについての示唆。</div></div>
+      <div class="sum"><h3 class="sh">弱さを見せると、信頼は下がるのか</h3><p>一年を振り返る時期です。成果は語っても、自分が苦しかったことはなかなか話せません。燃え尽きかけた経験を明かせば、「この人に任せて大丈夫か」と疑われそうだからです。</p><p>IMDのポッドキャストで、この問いが取り上げられました。話し手は、感情心理学を専門とする上級行動科学者のネレ・ダエル氏です。聞き手はハナ・ミラノフ教授です。</p><h3 class="sh">新しい研究が示唆すること</h3><p>ダエル氏の新しい研究は、通説とは違う結果を示唆しています。</p><ul class="blist"><li>実績のあるリーダーが心の不調を明かすと、より信頼できる人に見えることがある</li><li>そのとき、有能さの評価は下がらない</li><li>信頼を得るために、何でも話す必要はない</li></ul><p>注意したいのは「実績のあるリーダー」という条件です。就任したばかりの店長や、評価が固まっていない管理職にも当てはまるとは、紹介文からは言えません。</p><h3 class="sh">予算を増やしても、疲れは減らない</h3><p>もう一つの話題は、職場の健康施策の矛盾です。企業はかつてないほど費用をかけています。それでも利用は低調で、人々は疲れたままです。</p><p>ダエル氏は、管理職がこの隙間の真ん中にいるとみます。管理職は、過重な負担を生む側であると同時に、その被害を受ける側でもあります。</p><p>例えば、欠員の穴を自分で埋め続ける店長がいるとします。本人は限界に近い。その焦りが、急なシフト変更や強い口調になってスタッフに伝わる。こうした場面では、相談窓口を増やすだけでは負担の元が残ります。</p><p>さらに、上に立つ人の燃え尽きは、静かな疲労の形をとることが少ないといいます。「元気がない」という目印だけでは、見逃すおそれがあります。</p><h3 class="sh">休むことは、失った時間ではない</h3><p>番組では、科学的な裏づけのある回復の方法も扱われます。紹介文から読み取れる要点は次の通りです。</p><ul class="blist"><li>仕事から心理的に離れる</li><li>休暇が終わった後も成果を支える習慣をつくる</li><li>健康であることと、幸せであることを同じものと考えない</li><li>成果を出す人ほど、休みとの付き合い方を見直す</li></ul><p>体が休んでいても、頭が売上の数字や連絡の通知を追っていれば、仕事から離れたことにはなりません。ダエル氏は休みについて「失われた時間ではない」と述べています。</p><h3 class="sh">判断するときの注意</h3><p>確認できたのは番組の紹介文までです。研究の対象人数、調べ方、効果の大きさは分かりません。</p><p>「明かせば信頼される」と単純に受け取るのは早計です。誰が、どの立場で、どこまで話すかによって、結果は変わり得ます。打ち明けることを部下や管理職に求める根拠にもなりません。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://www.imd.org/ibyimd/podcasts/what-matters-most/the-business-case-for-switching-off/" target="_blank" rel="noopener">IMD ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">4</div>
+      <h2>心理的安全性は手段　創造性は目的から生まれる</h2>
+      <div class="fig"><div class="fig-t">創造性が生まれる順</div><div class="flow"><div class="step"><b>姿が見えるまで待つ</b><span>未熟なまま進めない</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>目的に共感する</b><span>これがやりたいと思う</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>力が集まる</b><span>心理的安全性が支える</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>創造性が開く</b><span>良いものづくりに向かう</span></div></div><div class="fig-c">左から順に進み、心理的安全性は目的に力を集めるための支えになる。</div></div>
+      <div class="sum"><h3 class="sh">手段が目的になっていないか</h3><p>「心理的安全性」という言葉は、職場でよく聞かれるようになりました。しかし、本来の意味が履き違えられている例が多いと、この記事は問題を提起します。</p><p>語り手は、独立研究者の山口周氏です。ピクサーを率いたエド・キャットムル氏の著書『新・ピクサー流 創造するちから』を題材に話しています。</p><p>記事の要旨は明快です。心理的安全性は、目的に向けて一人ひとりのエネルギーを引き出すために必要なものです。それ自体を目的にすると、見出しが指摘するように、健全な対立まで避けることになりかねません。</p><h3 class="sh">目的がなければ、力は集まらない</h3><p>山口氏は、創造性には人のエネルギーの集中が要ると説明します。その核になるのは、次のような思いです。</p><ul class="blist"><li>これはたしかに面白い</li><li>これがやりたい</li><li>これができたらすごい</li></ul><p>目的は崇高でなくてもかまいません。ただし、目的のないところに創造性が花開くことはない、と山口氏は言い切ります。共感できる目的があって初めて、力が集まるという順番です。</p><p>例えば「何でも意見を言ってください」とだけ伝える会議を考えてみます。何のための意見かが決まっていなければ、反対意見は個人への批判に聞こえます。「初めて来た客が迷わない店にする」と決まっていれば、反対意見も目的のための材料になります。</p><h3 class="sh">姿が見えるまで待つ</h3><p>山口氏が著書で感心したのは、時間のかけ方です。ピクサーでは、作りたい映画の姿がはっきりするまでに、数カ月から、場合によっては数年をかけるといいます。</p><p>もっと効率化できると思う人もいるでしょう。しかし山口氏は、ここが肝心だとみます。何をおいても作りたいという姿が見える前に進めると、未熟なまま世に出してしまうからです。</p><h3 class="sh">性善説と、人の弱さへの理解</h3><p>キャットムル氏の人間観も紹介されています。人を信じて経営しながら、人の弱さもよく知っているという点です。</p><ul class="blist"><li>嘘で自分を守ろうとする</li><li>アイデアを自慢したくなる</li><li>自分の貢献を主張したくなる</li></ul><p>こうした面を承知したうえで、それでも個々の創造性を信じて育てようとする。山口氏は、この成熟した姿勢が、心理的安全性への細やかな配慮につながったとみています。</p><h3 class="sh">別の見方と限界</h3><p>これは一冊の本をめぐる対談で、効果を測った調査ではありません。ピクサーは映画会社です。数年待つという進め方を、日々の売上で動く事業にそのまま移すのは難しいでしょう。</p><p>また、確認できた範囲には、健全な対立をどう起こすかという具体策は出てきません。持ち帰れるのは、「安全な職場か」の前に「何のための安全か」を問う、という順番です。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/15320" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">5</div>
+      <h2>社会貢献は業績に効くのか　「善行は報われる」を疑う</h2>
+      <div class="fig"><div class="fig-t">倫理的な市場の小ささ</div><div class="bars"><div class="brow"><div class="blab">フェアトレード珈琲<span class="bnote">1%未満</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:50.0%"></div></div><span class="bval">1%</span></div></div><div class="brow"><div class="blab">社会的責任投信<span class="bnote">2%足らず</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">2%</span></div></div></div><div class="fig-c">値はいずれも上限で、米国の各市場に占める割合はごく小さい。</div></div>
+      <div class="sum"><h3 class="sh">「良いことをすれば儲かる」への疑問</h3><p>社会に良いことをすれば、業績にも返ってくる。企業の社会的責任（CSR）をめぐって、よく語られる考え方です。</p><p>企業倫理を専門とするカリフォルニア大学バークレー校の特別教授は、この主張の根拠は乏しいと論じます。要旨によれば、CSRに熱心な企業とそうでない企業の業績に、差は見られません。</p><h3 class="sh">著者が挙げる証拠</h3><ul class="blist"><li>大半の消費者は、商品を誰がどこでどう作ったかを知らず、関心もない</li><li>米国で最も倫理的とされるフェアトレード・コーヒーの市場シェアは1％に満たない</li><li>他ブランドへの不買運動や抗議が、その売上げや株価を押し上げた事実はない</li><li>社会的責任を掲げる投資信託は、米国の投信残高の2％足らずにとどまる</li><li>企業財務を見る証券アナリストは、社会や環境の実績にほとんど触れない</li></ul><h3 class="sh">なぜ効果が見えにくいのか</h3><p>著者は、CSRに関係するリスクや利益があること自体は認めています。ただし、本業や戦略のリスクと機会に比べると、一般には取るに足らないものと見なされていると説明します。</p><p>買い物の場面を思い浮かべると分かりやすいでしょう。「環境に配慮した店」と掲げても、多くの客がまず見るのが価格や使いやすさなら、売上げは動きにくくなります。</p><h3 class="sh">結論を広げすぎない</h3><p>この議論は「社会貢献をやめるべきだ」という話ではありません。言えるのは、業績向上を当然の見返りとして期待する根拠が弱い、ということです。</p><p>市場の数字は米国のもので、時点も本文の公開部分には書かれていません。消費者の意識や投資の状況は、その後変わっている可能性があります。採用や地域との関係への効果も、読めた範囲では触れられていません。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14623" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">6</div>
+      <h2>言い切らない表現が、かえって説得力を増すことがある</h2>
+      <div class="fig"><div class="fig-t">断定と控えめの対比</div><div class="cmp"><div class="col"><div class="ch">従来の常識</div><ul><li>言い切るほど強い</li><li>迷いは弱さに見える</li></ul></div><div class="col"><div class="ch">記事が示すこと</div><ul><li>控えめが効く場合がある</li><li>470万件の評価を分析</li></ul></div></div><div class="fig-c">右は「場合がある」という話で、条件は要旨からは分からない。</div></div>
+      <div class="sum"><h3 class="sh">強く言うほど売れる、とは限らない</h3><p>広告や売り場の言葉は、「必ず」「最高」と言い切るほうが強いと思われがちです。ハーバード・ビジネス・レビューの記事は、その逆が起こる場合を取り上げています。</p><p>見出しが伝えるのは、断定を避けた控えめな表現が、マーケティングの言葉の説得力を高めることがある、という点です。根拠は、アマゾンの商品レビュー470万件の分析です。</p><h3 class="sh">言い方の違い</h3><p>研究で使われた文例は確認できません。違いをつかむために、編集者が作った例を挙げます。</p><ul class="blist"><li>言い切る：「この機種なら必ず満足できます」</li><li>控えめに言う：「写真をよく撮る方には、合うと思います」</li></ul><h3 class="sh">まだ分からないこと</h3><ul class="blist"><li>どんな商品や場面で効くのか</li><li>説得力を何で測ったのか</li><li>効果がどれほど大きいのか</li></ul><p>見出しは「どういうときに」という書き方で、いつでも効くとは述べていません。また、レビューの分析結果が、店頭の接客や値札にも当てはまるかは別の問題です。広告文を一斉に書き換えるより、二通りの文面を小さく試して比べるほうが安全です。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://hbr.org/2026/12/when-hedging-makes-marketing-language-more-persuasive" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">7</div>
+      <h2>既存客への売り込みをやめ、購入後の困りごとを解く</h2>
+      <div class="fig"><div class="fig-t">購入後の接し方</div><div class="flow"><div class="step"><b>購入</b><span>契約や導入が終わる</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>困りごとの発生</b><span>使う段階で課題が出る</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>解決を手伝う</b><span>売り込みより先に行う</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>信頼を守る</b><span>関係のすり減りを防ぐ</span></div></div><div class="fig-c">購入の後に売り込みではなく手助けを置くのが、この記事の提案。</div></div>
+      <div class="sum"><h3 class="sh">売り込みが信頼をすり減らす</h3><p>法人向けの営業では、新しい契約を取るための手法が、顧客の信頼を損なっている。ハーバード・ビジネス・レビューの記事は、そう問題を提起しています。</p><p>要旨の提案は2つです。</p><ul class="blist"><li>やめること：既存客に営業の売り込みを送る</li><li>始めること：購入後に生じる課題の解決を助ける</li></ul><h3 class="sh">どういう場面の話か</h3><p>例えば、法人でまとめて回線や端末を契約した取引先を考えてみます。先方が設定や社内への案内で困っている時期に、追加契約の提案ばかりが届く。売り手には熱心な営業でも、買い手には「売った後は見てくれない」と映りかねません。</p><p>連絡の中身を変えるなら、次のような問いが起点になります。</p><ul class="blist"><li>導入した後、どこで手が止まっているか</li><li>使われていない機能や契約はないか</li><li>問い合わせ先は分かっているか</li></ul><p>この場面と問いは、編集者が要旨をもとに補ったものです。</p><h3 class="sh">判断するときの注意</h3><p>要旨からは、調査の方法も、信頼や売上げへの効果の大きさも分かりません。個人客にも同じことが言えるかは不明です。追加提案を一切やめるべきか、困りごとを解いた後なら許されるのかも、確認できていません。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://hbr.org/2026/12/the-b2b-acquisition-tactics-fraying-customer-trust" target="_blank" rel="noopener">HBR ↗</a>
+    </article>
+  </div>
+  
+  <footer>
+    コンサルティングファーム・ビジネススクール・調査機関の19ソースから、
+    直近7日の公開分を収集し日本語に要約したもの。判断の前に各出典を確認してください。
+  </footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>

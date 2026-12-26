@@ -91,6 +91,9 @@
                section:"レポートの節", article:"参照記事"};
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  // F20: only http(s) may become an href (a javascript: url saved earlier must not run on click).
+  function safeHref(u){ u = String(u == null ? "" : u).replace(/[\u0000-\u001f\u007f]/g, "").trim();
+    return /^https?:\/\//i.test(u) ? u : "#"; }
   window.renderFavs = function(){
     var list = window.favStore.load(), box = document.getElementById("list");
     if (!list.length){
@@ -111,7 +114,7 @@
     order.forEach(function(k){
       html += '<div class="grp"><h2>' + esc(LABEL[k] || k) + ' (' + groups[k].length + ')</h2><ul>';
       groups[k].forEach(function(x){
-        html += '<li><a href="' + esc(x.url) + '">' + esc(x.title)
+        html += '<li><a href="' + esc(safeHref(x.url)) + '">' + esc(x.title)
              + '<span class="m">' + esc(x.date || "") + (x.date && x.saved ? " ・ " : "")
              + (x.saved ? "保存 " + esc(x.saved) : "") + '</span></a>'
              + '<button class="rm" data-url="' + esc(x.url) + '" '
