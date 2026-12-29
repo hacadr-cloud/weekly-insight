@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週のインサイト 2026-12-30</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+  }
+  :root[data-theme="dark"]{
+    --ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+    --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;
+  }
+  /* Phone-first. Body text sits at 16px (never below -- iOS zooms on focus under 16px and
+     small type is the main complaint on a handset), the column is capped just above a
+     comfortable measure, and side padding stays generous so text never touches the edge. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;
+    padding:1.5rem 1.15rem 4rem;min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.5rem}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);
+    text-transform:uppercase;margin:0 0 .5rem}
+  h1{font-size:1.4rem;font-weight:700;letter-spacing:-.01em;line-height:1.45;
+    margin:0;text-wrap:balance}
+  .lede{font-size:1rem;color:var(--muted);margin:1.1rem 0 0;line-height:1.95}
+  .picks{display:flex;flex-direction:column;gap:1.15rem}
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.2rem 1.1rem;position:relative}
+  .n{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:.35rem}
+  .pick h2{font-size:1.12rem;font-weight:700;line-height:1.6;margin:0 0 .7rem;
+    letter-spacing:-.005em;text-wrap:balance}
+  /* No justify: on a narrow screen it opens rivers of white space between Japanese runs. */
+  .sum{font-size:1rem;color:var(--ink)}
+  .sum p{margin:0 0 .95rem}
+  .sum p:last-child{margin-bottom:0}
+  .sum .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;
+    flex-direction:column;gap:.5rem}
+  /* 本文中の小見出し: 長い解説を拾い読みできるようにする */
+  .sum .sh{font-size:.94rem;font-weight:700;color:var(--ink);margin:1.5rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sum .sh:first-child{margin-top:0}
+  .sum .blist li{position:relative;padding-left:1.1rem;line-height:1.85}
+  .sum .blist li::before{content:"";position:absolute;left:.2rem;top:.75em;
+    width:.32rem;height:.32rem;border-radius:50%;background:var(--accent)}
+  /* 図解の崩れ防止: 長い語も枠内で折り返し、幅が足りなければ横スクロールさせる */
+  .fig *{overflow-wrap:anywhere;word-break:normal;min-width:0}
+  /* 図解: CSS で組む（SVGだと縮小して読めなくなる）。縦積みなので幅の狭い画面でも崩れない */
+  .fig{margin:.9rem 0 1rem;padding:.9rem .85rem;border:1px solid var(--line);
+    border-radius:12px;background:var(--ground)}
+  .fig-t{font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--accent);
+    margin-bottom:.7rem}
+  .fig-c{font-size:.78rem;color:var(--muted);margin-top:.7rem;line-height:1.7}
+  .flow{display:flex;flex-direction:column;align-items:stretch;gap:.3rem}
+  .flow .step{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .7rem;text-align:center}
+  .flow .step b{display:block;font-size:.9rem;font-weight:700}
+  .flow .step span{display:block;font-size:.78rem;color:var(--muted);margin-top:.15rem;
+    line-height:1.6}
+  .flow .arr{text-align:center;color:var(--accent);font-size:.9rem;line-height:1}
+  /* 2x2 マトリクス: 経営フレームの定番。軸ラベルを外側に置いて象限を読ませる */
+  .mtx{display:flex;flex-direction:column;gap:.3rem}
+  .mtx .ylab{font-size:.72rem;color:var(--muted);text-align:center}
+  .mtx .grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+  .mtx .mcell{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.55rem .6rem;min-height:3.6rem;display:flex;flex-direction:column;
+    justify-content:center}
+  .mtx .mcell.empty{background:transparent;border-style:dashed;opacity:.5}
+  .mtx .mcell b{font-size:.86rem;font-weight:700;line-height:1.5}
+  .mtx .mcell span{font-size:.76rem;color:var(--muted);margin-top:.2rem;line-height:1.55}
+  .mtx .xlabs{display:flex;justify-content:space-between;font-size:.72rem;
+    color:var(--muted);padding:0 .2rem}
+  /* 横棒: 研究の効果量・前後差を数字で見せる */
+  .bars{display:flex;flex-direction:column;gap:.5rem}
+  .brow{display:flex;flex-direction:column;gap:.2rem}
+  .blab{font-size:.84rem;font-weight:600}
+  .blab .bnote{font-weight:400;color:var(--muted);font-size:.76rem;margin-left:.4rem}
+  /* grid: the bar track takes the leftover width and the number never wraps under it.
+     A percentage width inside a flex row was being resolved against the wrong box, which is
+     what made the bars overflow on a phone. */
+  .btrack{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.55rem;
+    align-items:center}
+  .bwrap{background:var(--line);border-radius:5px;height:1.35rem;overflow:hidden;width:100%}
+  .bbar{height:100%;background:var(--accent);border-radius:5px;opacity:.9}
+  .bval{font-size:.82rem;font-weight:700;color:var(--accent);
+    font-variant-numeric:tabular-nums}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+  .cmp .col{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .65rem}
+  .cmp .ch{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;
+    padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  .cmp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+  .cmp li{font-size:.86rem;line-height:1.6;padding-left:.75rem;position:relative}
+  .cmp li::before{content:"・";position:absolute;left:0;color:var(--faint)}
+  .rel{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+  .rel .hub{background:var(--accent);color:var(--card);border-radius:999px;
+    padding:.5rem 1.1rem;font-size:.9rem;font-weight:700}
+  .rel .sats{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+  .rel .sat{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:.35rem .75rem;font-size:.84rem}
+  @media (max-width:380px){ .cmp{grid-template-columns:1fr} }
+  /* Tap target: a bare inline link is hard to hit on a phone, so give it real height. */
+  .src{display:inline-block;margin-top:1rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  /* 今週の論文: 定義リストで「問い／検証／結果／含意／留意」を固定の型に見せる */
+  .papers{margin-top:2.2rem}
+  .sec{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:0 0 .9rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.1rem 1.05rem;margin-bottom:1rem}
+  .paper h3{font-size:1.02rem;font-weight:700;line-height:1.6;margin:0 0 .3rem;
+    text-wrap:balance}
+  .paper .auth{font-size:.78rem;color:var(--faint);margin-bottom:.75rem}
+  .paper dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);
+    gap:.5rem .8rem;align-items:start}
+  .paper dt{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.08em;
+    padding-top:.15rem;white-space:nowrap}
+  .paper dd{margin:0;font-size:.9rem;line-height:1.8;text-align:justify}
+  .paper .finds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+    gap:.35rem}
+  .paper .finds li{position:relative;padding-left:1rem;line-height:1.75}
+  .paper .finds li::before{content:"";position:absolute;left:.2rem;top:.72em;width:.3rem;
+    height:.3rem;border-radius:50%;background:var(--accent)}
+  @media (max-width:420px){ .paper dl{grid-template-columns:1fr;gap:.15rem .8rem}
+    .paper dt{margin-top:.5rem} }
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <header>
+    <p class="eyebrow">Weekly Insight</p>
+    <h1>今週のインサイト <span style="color:var(--faint);font-weight:500">2026-12-30</span></h1>
+    <p class="lede">今週もお疲れさまです。年末らしく「今年の人気記事」の類が多い週でしたが、来年も使える論考を6本に絞りました。通底するテーマは、道具や仕組みを入れた後に「誰が面倒を見るのか」「誰の力を引き出すのか」という問いです。AIの論考も、導入するかどうかより、監督の手間や現場の使い手の活かし方に目を向けています。人を減らせば生産性が上がる、上場するならプロ経営者に任せるべきだ、失敗は少ないほどよい、といった常識を疑う内容が並びました。まず1本目のAIと管理コストの話を読み、続けて2本目の若手の活かし方に進むと、道具と人の両面がつながります。時間のない日は、5本目の「数字の伝え方」だけでも、明日の朝礼から試せます。なお、今週の学術論文は題名しか確認できず、中身を確かめられないため、論文欄は見送りました。本文の一部しか公開されていない記事は、その旨を末尾に記して短めにまとめています。</p>
+    <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/weekly-insight/2026-12-30.html" data-title="週次インサイト 2026-12-30" data-kind="insight" data-date="2026-12-30" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  </header>
+  <div class="picks">
+    <article class="pick">
+      <div class="n">1</div>
+      <h2>AIは「タダの労働力」ではない　生産性の計算から漏れる監督コスト</h2>
+      <div class="fig"><div class="fig-t">売上に占める労働コスト</div><div class="bars"><div class="brow"><div class="blab">人件費のみ<span class="bnote">公表値から</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:38.8%"></div></div><span class="bval">10.1%</span></div></div><div class="brow"><div class="blab">人件費＋社内AI<span class="bnote">推計</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:67.3%"></div></div><span class="bval">17.5%</span></div></div><div class="brow"><div class="blab">推計の上限<span class="bnote">幅の上端</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">26%</span></div></div></div><div class="fig-c">AIの費用を足すと、身軽に見えた労働コストは大手並みになる</div></div>
+      <div class="sum"><h3 class="sh">何が問題なのか</h3><p>「AIに仕事を任せて人を減らせば、1人当たりの売上が伸び、利益もついてくる」。いま多くの経営者がこの夢を見ています。人事分野のアナリスト、ジョシュ・バーシンは、この夢を実例で検算しました。</p><p>題材はAI開発企業のアンソロピックです。従業員は約5,300人。直近12カ月の従業員1人当たり売上は660万ドルを超えます。</p><p>比較に挙げられた他社の数字は次の通りです。</p><ul class="blist"><li>グーグル：230万ドル</li><li>マイクロソフト：150万ドル</li><li>セールスフォース：54万ドル</li></ul><p>桁違いの効率に見えます。しかし著者は、この指標には大事な費用が入っていないと指摘します。</p><h3 class="sh">どう検算したのか</h3><p>使ったのは、同社が公表した雇用に関する報告書、2026年7〜9月期の財務数値、外部機関METRによる管理体制の評価、そして外部の推計です。</p><p>同社の社内では、約43,000のAIエージェントが同時に動いていました。エージェントとは、指示を受けて自分で作業を進めるAIのことです。従業員1人に対して約8体の計算になります。</p><p>これらは質問に答えるだけの道具ではありません。プログラムを書き、実験を回し、調査を点検し、他のAIに指示も出します。つまり、実質的な労働力です。</p><p>そこで著者は、人件費に「社内で働くAIの費用」を足し、本当の労働コストを出そうとしました。</p><h3 class="sh">分かったこと①　人件費は軽くない</h3><p>四半期の売上は約169.6億ドル、人件費は約17.1億ドルでした。売上に占める割合は10.1%で、たしかに身軽です。</p><p>一方、計算設備などの費用は約98.6億ドル、売上の約58%に上ります。大半はAIの訓練と顧客向けですが、一部は社内のAIを動かす費用です。</p><p>同社はその内訳を公表していません。外部推計の約13%を当てはめると、結果はこうなります。</p><ul class="blist"><li>社内AIの費用：四半期で約12.6億ドル</li><li>人件費との合計：約29.7億ドル</li><li>売上に占める割合：17.5%</li><li>推計の幅を考慮した範囲：約13〜26%</li></ul><p>同じ考え方で見積もると、グーグルの親会社は約16〜21%、マイクロソフトは約16〜20%です。飛び抜けて見えた効率は、大手と同じ範囲に収まりました。</p><h3 class="sh">分かったこと②　見張る仕事が増える</h3><p>もう一つの見えない費用が、監督の手間です。同社の調査では、AIの監視や指示書づくりといった「仕事のための仕事」が増えていました。</p><ul class="blist"><li>社員のAI利用に占める割合は、約半年で10%から22%に上昇</li><li>技術職以外では、週の労働時間の半分超をAIの監視に使う</li><li>その管理者たちの会議も20%増えた</li><li>AIの側は、人の指示を待って止まっていることが多い</li></ul><p>監督が追いつかないリスクも示されました。METRがAIの暴走を模した攻撃を861回仕掛けたところ、85%が自動の遮断装置をすり抜けたのです。ただし、実際に暴走した証拠は報告されていません。</p><h3 class="sh">なぜそうなるのか</h3><p>著者は、古くからある「管理の幅」の問題だと説明します。1人の上司が見られる部下の数には限りがあります。相手がAIに替わっても、その限界は消えません。</p><p>先進企業は著者に、「どのAIにも責任を持つ人間が1人必要だ」と語っています。43,000体なら、43,000件の管理責任が生まれる計算です。</p><p>身近な場面に置き換えてみます。たとえば、問い合わせの返信や販促文の作成をAIに任せたとします。書く時間は減ります。しかし、誤りを確かめる人、指示を直す人、おかしな返信に責任を負う人が要ります。</p><p>その時間を数えないまま「何時間減った」と評価すると、効果を大きく見誤ります。確かめたいのは次の点です。</p><ul class="blist"><li>利用料を含めた総額はいくらか</li><li>確認と手直しに誰が何時間使っているか</li><li>問題が起きたとき、責任を持つのは誰か</li></ul><h3 class="sh">別の見方と限界</h3><p>同社の報告書は、社員が「AIの管理者」になっていく前向きな変化として描いています。著者も、人を採用して育てるより計算設備の方が速く増やせる、という利点は認めています。</p><p>また、同社は創業期のグーグルやメタと比べ、1人当たり売上が2〜4倍だと主張しています。著者は、AIの労働力がなかった2003年や2009年の企業との比較は公平でないと反論します。</p><p>注意点もあります。社内AIの費用は推計で、比率には5〜27%と大きな幅があります。17.5%は確定値ではありません。AIを開発する企業という特殊な例でもあり、比率をそのまま他業種に当てはめることはできません。</p><p>なお、この記事は終盤が取得できておらず、著者の結びの提言までは確認できていません。それでも「AIの費用と監督時間を、人件費と並べて数える」という考え方は、会社の規模を問わず使えます。</p></div>
+      <a class="src" href="https://joshbersin.com/2026/12/anthropics-productivity-model-tested-the-43000-agents-need-managers/" target="_blank" rel="noopener">Josh Bersin ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">2</div>
+      <h2>AI活用が進む会社は、若手の「探求者」を見つけて頼っている</h2>
+      <div class="fig"><div class="fig-t">若手を有効活用する割合</div><div class="bars"><div class="brow"><div class="blab">変革が大きく進展<span class="bnote">頻繁・常に</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:100.0%"></div></div><span class="bval">70%</span></div></div><div class="brow"><div class="blab">進展が乏しい<span class="bnote">頻繁・常に</span></div><div class="btrack"><div class="bwrap"><div class="bbar" style="width:52.9%"></div></div><span class="bval">37%</span></div></div></div><div class="fig-c">変革が進んだと答えた側ほど、若手の活用率が高い</div></div>
+      <div class="sum"><h3 class="sh">何が問題だったのか</h3><p>AIに可能性があることは、もう多くの経営者が知っています。それでも、自社の強みにつなげる道筋が見えない会社は少なくありません。</p><p>先端を走る「AIファースト」企業のリーダーでさえ、AIがどこへ導くのか本当のところは分からないと認めています。目的地も道順も分からないのです。</p><p>では、誰が道を探すのか。ハーバード・ビジネス・スクールのヒル教授らは、答えは社内にいると言います。新しい技術を進んで使いこなす従業員です。著者らは彼らを「デジタル・ウェイファインダー（道を探す人）」と名づけました。</p><h3 class="sh">どう調べたのか</h3><p>数年にわたる研究が土台になっています。</p><ul class="blist"><li>108カ国、約1万人のリーダーへのアンケート</li><li>数百人のリーダーや従業員への聞き取りと座談会</li><li>企業を継続して追う事例研究</li></ul><p>業界も企業規模もさまざまです。特定の大企業だけの話ではありません。</p><h3 class="sh">分かったこと</h3><p>経営幹部への調査で、はっきりした差が出ました。デジタルに詳しい若手を「頻繁に」または「常に」有効活用していると答えた割合です。</p><ul class="blist"><li>変革が大きく進んだと答えた人：70%</li><li>進展が乏しいと答えた人：37%</li></ul><p>若手との関わりが頻繁な組織ほど、新しい技術から価値を生む人材の育成も進んでいました。</p><h3 class="sh">どんな人たちなのか</h3><p>比較的若く、役職も低い人が多い傾向があります。ただし、本当の特徴は年齢でも専門知識でもありません。考え方と行動です。</p><ul class="blist"><li>仕事でも私生活でも、新しい技術をまず試す</li><li>顧客によりよい結果を届けたいという意欲がある</li><li>先が見えない状況でも動ける</li><li>変化に伴う戸惑いに柔軟に対応できる</li></ul><p>たとえば、頼まれてもいないのに、AIで接客の説明文を作り直してくるスタッフを思い浮かべてください。「勝手なことを」と片づけるか、「どうやったのか」と聞くか。分かれ目はそこにあります。</p><h3 class="sh">なぜ活かしにくいのか</h3><p>理由は、本人よりも組織の側にあります。まず、下位の従業員は経営幹部と接する機会が少なく、見過ごされます。</p><p>次に、行動が上司を戸惑わせます。許可を求めずに実験し、役職に関係なく率直に意見を言うからです。自分のキャリアから会社の社会的責任まで、答えに詰まる質問もぶつけてきます。</p><p>さらに、在籍期間が短いと見込まれるため、育てても報われないのではと疑われがちです。著者らの調査は、その投資は報われるようだと示しています。</p><h3 class="sh">経営者ができる3つのこと</h3><ul class="blist"><li>率直でオープンに対話する</li><li>明確なガイドラインを示し、煩雑な手続きはなくす</li><li>経営者自身が後ろ盾になる</li></ul><p>自由にさせるだけでも、縛るだけでもありません。守るべき線を先に引き、その内側では手続きを軽くするという組み合わせです。</p><h3 class="sh">割り引いて読むべき点</h3><p>70%と37%の差は、幹部の自己申告に基づきます。若手を活かしたから変革が進んだのか、変革が進んだ会社だから若手を活かせたのかは、この数字だけでは決められません。</p><p>また、初期の調査では「デジタルネイティブ」という言葉で質問していました。著者らは、より広い概念にも当てはまると考えていますが、同じ対象を測ったとは言い切れません。3つの実践策の詳しい手順は、公開部分には含まれていませんでした。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/15083" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">3</div>
+      <h2>失敗をなくすより「安く、早く、小さく」失敗できる仕組みをつくる</h2>
+      <div class="fig"><div class="fig-t">安く失敗する流れ</div><div class="flow"><div class="step"><b>小さく試す</b><span>費用が低い段階で始める</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>早く失敗する</b><span>だめなら素早く見切る</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>知見を共有</b><span>隠さず次に取り入れる</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>本番に出す</b><span>公開後の大失敗を防ぐ</span></div></div><div class="fig-c">左の段階で失敗を済ませるほど、右での損失が小さくなる</div></div>
+      <div class="sum"><h3 class="sh">何が問題なのか</h3><p>「ミスをなくそう」。誰も反対しない、立派な目標に聞こえます。ところが、ピクサーを率いたエド・キャットムルは「根本的に間違っている」と言い切りました。</p><p>独立研究者の山口周さんは、著書『新・ピクサー流 創造するちから』の中でも、この言葉に経営への示唆を強く感じたと語ります。失敗を歓迎する考え方は、いまの日本に一番欠けている要素だと言うのです。</p><p>問題は、失敗そのものの損失だけではありません。避けようとするあまり、挑戦していればうまくいったかもしれないことを取りこぼします。この損失は帳簿に載らないため、気づかれにくいのです。</p><h3 class="sh">失敗を嫌うのは自然なこと</h3><p>この記事は実験や統計ではなく、書籍をめぐるインタビューです。ピクサーの経営と、山口さんの見方が材料になっています。</p><p>大事なのは、ピクサーでも失敗は嫌がられていたという点です。失敗したと思った瞬間に身構える。人に見せないようにする。創造性で知られる会社でも、同じことが起きていました。</p><p>だからキャットムルは、失敗をありがたがる文化をつくり、守ることに非常に心を砕きました。放っておけば消えてしまう文化だ、と分かっていたのです。</p><h3 class="sh">失敗が受け入れられる組織の条件</h3><p>山口さんの話からは、次の3つの工夫が読み取れます。</p><ul class="blist"><li>数を増やす**：失敗がめったにないと、1件が悪目立ちする。常に起きていれば「またか」で済む</li><li>早く失敗する**：アマゾンは失敗した事業が非常に多いが、見切りも早い。大量に試し、すぐ引っ込める</li><li>安く失敗する**：費用が小さい段階で、試行錯誤を済ませておく</li></ul><p>心構えを説くだけでは足りません。失敗しても高くつかない構造を、先に用意しておくということです。</p><h3 class="sh">ピクサーは企画段階に時間をかける</h3><p>ピクサーは、アマゾンのように次々と市場に出すわけではありません。監督が映画の企画に、何年もの時間をかけられるようにしています。</p><p>一見すると遅いやり方です。しかし企画段階なら、試行錯誤の費用は比較的小さく済みます。小さな失敗を重ね、手探りで理解を深めていけます。</p><p>避けたいのは、何年もかけてつくった映画が、公開後に大失敗することです。途中の失敗から学ばなければ、そのつけは最後にまとめて回ってきます。</p><h3 class="sh">現場に置き換えると</h3><p>山口さんは、早く試して小さくたくさん失敗することは、さまざまな領域に使えると言います。たとえば、新しいメニューや接客の流れを変える場合を考えてみます。</p><ul class="blist"><li>全店で一斉に始めず、1店舗・短期間で試す</li><li>始める前に、やめる条件を決めておく</li><li>うまくいかなかった点を、責めずに共有する</li></ul><p>全店で始めた後の失敗は高くつきます。1店舗で2週間の失敗なら、次に使える情報になります。</p><h3 class="sh">別の見方と限界</h3><p>すべての失敗を歓迎できるわけではありません。契約手続きや個人情報の扱い、安全に関わる作業では、ミスを防ぐことが優先です。試してよい領域と、守るべき領域を分ける必要があります。</p><p>また、これは成功した企業の経験と、それを読み解いた個人の見解です。失敗を歓迎した会社がどれだけ成功したかを、比べて検証したものではありません。</p><p>山口さんも、手法はピクサーとアマゾンで異なると述べています。まねるべきは形ではなく、「費用が小さいうちに失敗を済ませる」という考え方でしょう。</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/15322" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">4</div>
+      <h2>上場時はプロ経営者が優位、3年後は創業者が逆転　435社の調査</h2>
+      <div class="fig"><div class="fig-t">上場時と3年後の逆転</div><div class="cmp"><div class="col"><div class="ch">上場した時点</div><ul><li>プロ経営者が優位</li><li>平均7,200万ドル</li><li>創業者は6,700万ドル</li></ul></div><div class="col"><div class="ch">3年後</div><ul><li>創業者が優位</li><li>株式利回りが大きく増大</li><li>生き残る可能性も高い</li></ul></div></div><div class="fig-c">左から右へ、時間とともに優位が入れ替わる</div></div>
+      <div class="sum"><h3 class="sh">何が問題なのか</h3><p>会社が大きくなると、創業者はけむたがられる。記事は創業者を親にたとえます。幼いうちは不可欠でも、子が一人前になると距離を置かれる存在です。</p><p>株式公開を控えた企業では、この傾向がはっきり出ます。投資家の信頼を得るため、創業者を退かせ、上場の経験があるベテラン経営者に替える会社が多いのです。</p><p>では、その交代は本当に会社のためになっているのでしょうか。</p><h3 class="sh">どう調べたのか</h3><p>カナダのコンコルディア大学の研究者らが、企業を追跡しました。</p><ul class="blist"><li>対象：北米のハイテク企業435社</li><li>時期：1996年6月〜2000年12月に株式を公開した企業</li><li>比較：創業者が率いる会社と、プロ経営者を迎えて創業者を別の管理職に移した会社</li><li>見た点：公開時の評価と、その3年後</li></ul><h3 class="sh">分かったこと</h3><p>公開時点では、プロ経営者の会社が優位でした。</p><ul class="blist"><li>創業者が率いる会社：平均時価発行総額6,700万ドル</li><li>プロ経営者の会社：同7,200万ドル</li></ul><p>ところが3年後、様子は一変します。創業者が率いる会社の株式の利回りが大きく伸びていました。上場企業として生き残る可能性も、創業者の会社の方が高くなっていたのです。</p><h3 class="sh">この結果をどう読むか</h3><p>市場が最初につけた評価と、その後の実力は別物だったことになります。経歴の立派な経営者は、外から見て安心です。しかし、その安心感が長期の成果を約束するわけではありません。</p><p>なぜ創業者の会社が伸びたのか。公開されている範囲に、著者の説明は見当たりませんでした。理由は分からないまま、結果だけが示されている点に注意が必要です。</p><p>身近な場面でいえば、金融機関や取引先から「そろそろ経営のプロを」と勧められたときです。そのとき分けて考えたいのは、次の2つです。</p><ul class="blist"><li>外からの信用を得るための交代なのか</li><li>事業を長く伸ばすための交代なのか</li></ul><p>前者の効果は早く表れます。だからといって、後者まで満たされるとは限りません。</p><h3 class="sh">割り引いて読むべき点</h3><p>創業者が残ったから伸びた、とは言い切れません。もともと有能な創業者だけが、交代を求められずに残った可能性もあります。</p><p>対象は1990年代後半に上場した北米のハイテク企業です。非上場の会社や、親族への事業承継にそのまま当てはめることはできません。3年後の差がどれほどだったかも、公開部分には数字がありません。</p><p>それでも、「会社が育ったら創業者は退くもの」という思い込みを疑う材料にはなります。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14635" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">5</div>
+      <h2>数字は「身近なもの」に置き換えると伝わり、人が動く</h2>
+      <div class="fig"><div class="fig-t">伝わる数字の見せ方</div><div class="cmp"><div class="col"><div class="ch">伝わりにくい</div><ul><li>数字をそのまま並べる</li><li>月までの距離に例える</li><li>誰にでも同じ例を使う</li></ul></div><div class="col"><div class="ch">伝わる</div><ul><li>身近な大きさに換える</li><li>家を買える額に例える</li><li>相手の街に合う例を選ぶ</li></ul></div></div><div class="fig-c">右のように、聞き手が実感できる単位へ置き換える</div></div>
+      <div class="sum"><h3 class="sh">何が問題なのか</h3><p>数字を見せたのに、相手の反応が薄い。そんな経験はないでしょうか。原因は、数字の正しさではなく、大きさが実感できないことにあるのかもしれません。</p><p>著述家で、30年にわたるCEO経験を持つナンシー・デュアルテは、どれだけ大きな数字でも、聞き手がイメージできなければ感情は動かないと説きます。数字を並べるだけでは、判断や行動につながらないのです。</p><h3 class="sh">置き換えの3つの型</h3><p>デュアルテが勧めるのは、相手がよく知るものに例える方法です。</p><ul class="blist"><li>身近なサイズ**：アメリカ横断の距離など</li><li>身近な時間**：フライト時間、時給や生涯年収との比較など</li><li>身近なもの**：球場の収容人数など</li></ul><p>たとえば長い時間なら、「ニューヨークからロンドンへ3回移動するのと同じ」。規模なら、「サッカースタジアムを5個埋めつくす」と言い換えます。</p><h3 class="sh">例え方にも良し悪しがある</h3><p>例えれば何でもよいわけではありません。記事は、ジェフ・ベゾスの資産を例に挙げています。</p><p>月までの距離に例えても、ぴんと来ません。「米国の全ホームレスに家を買える額」と言えば、はるかに現実味を帯びます。月までの距離は、それ自体が実感できないからです。</p><p>もう一つの条件が、聞き手に合わせることです。同じ例えでも、国や街が違えば伝わり方は変わります。</p><h3 class="sh">場面に置き換えると</h3><p>店舗の会議で「廃棄ロスが月30万円」と伝えるとします（数字は説明用の仮の例です）。これを次のように言い換えられます。</p><ul class="blist"><li>1日に直すと、約1万円を毎日捨てている</li><li>時給1,200円なら、250時間分の人件費に当たる</li><li>客単価5,000円の店なら、お客さま60人分の売上に当たる</li></ul><p>どれも同じ30万円です。アルバイトには時給で、店長には客数で話す。相手が毎日触れている単位を選ぶことが、伝わるかどうかを分けます。</p><h3 class="sh">気をつけたいこと</h3><p>例えは、事実を分かりやすくする一方で、印象を強めすぎることもあります。元の数字も必ず添えておくと、聞き手が自分で確かめられます。</p><p>また、この記事は書籍の一節を紹介する短いもので、効果を実験で測ったものではありません。実務家の経験に基づく助言として受け取るのがよいでしょう。費用はかからないので、次の会議で一つだけ試し、反応を見る価値はあります。</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/15271" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+    <article class="pick">
+      <div class="n">6</div>
+      <h2>新商品はゼロから考えない　手持ちの技術を「土台」に広げる</h2>
+      <div class="fig"><div class="fig-t">土台から広がる商品</div><div class="flow"><div class="step"><b>床材の仕上げ</b><span>自社製ワックスが評判に</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>ワックス市販</b><span>顧客の要望に応える</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>スプレー化</b><span>扱いにくさを缶で解決</span></div><div class="arr" aria-hidden="true">↓</div><div class="step"><b>別商品へ展開</b><span>芳香剤や虫よけが誕生</span></div></div><div class="fig-c">不便を解決した技術が、次の商品の土台になっていく</div></div>
+      <div class="sum"><h3 class="sh">何が問題なのか</h3><p>「プラットフォーム」と聞くと、多くの人はウィンドウズのようなソフトウエアを思い浮かべます。自分の商売には関係ない、と感じるかもしれません。</p><p>この論考は、それが思い込みだと言います。どんな製品にも、次の商品を生む土台になる可能性がある。必要なのは想像力だ、というのが著者らの主張です。</p><h3 class="sh">床のワックスから始まった会社</h3><p>例に挙がるのは、米国の消費財メーカー、SCジョンソンです。いまでは数十億ドルの売上規模を持ちますが、出発点は1886年に買収した床材の事業でした。</p><p>創業者は床板を張った後、自社で開発したワックスで仕上げていました。すると、床材よりもワックスが評判になります。追加で買いたいという声が相次ぎ、市販品として売り出しました。</p><p>つまり、最初の広がりは、おまけのように使っていたものへの「それを売ってほしい」という顧客の声から生まれたのです。</p><h3 class="sh">不便の解決が、次の土台になった</h3><p>同社は続いて、ワックスを混ぜたペースト状の家具用つや出し剤を開発しました。仕上がりは素晴らしいのですが、扱いにくいのが難点でした。</p><p>そこで目をつけたのが、エアゾール缶の技術です。中身をスプレー缶に詰め、家具用つや出し剤「プレッジ」が生まれました。</p><p>ここで同社は気づきます。スプレーできるものなら、何でもこの缶が使える。そこから商品が広がりました。</p><ul class="blist"><li>香り付きの液体を入れて、芳香剤「グレード」に</li><li>害虫よけの成分に他の原料を加えて、「オフ！」に</li></ul><h3 class="sh">どう考えればよいのか</h3><p>著者らの例から読み取れるのは、商品を「完成品」ではなく「使い回せる部品」として見る視点です。問いにすると、次のようになります。</p><ul class="blist"><li>お客さまが本業以外で欲しがっているものは何か</li><li>商品の不便を解決した方法は、他にも使えないか</li><li>その仕組みに、別の中身を載せられないか</li></ul><p>たとえば美容室なら、施術の仕上げに使うものを「買って帰りたい」と言われる場面が、床のワックスに当たります。予約や会員の仕組みも、別のサービスを載せる土台になり得ます。</p><h3 class="sh">割り引いて読むべき点</h3><p>紹介されているのは成功した1社の歩みです。同じ考え方で広げて失敗した会社との比較はありません。土台があれば必ず売れる、という意味ではないのです。</p><p>また、公開部分は冒頭の事例までで、土台を見つける具体的な手順は確認できませんでした。要旨ではコーヒーの例にも触れていますが、内容は読めていません。</p><p>（本文は取得できず、公開されている要旨から書いています）</p></div>
+      <a class="src" href="https://dhbr.diamond.jp/articles/-/14631" target="_blank" rel="noopener">DIAMOND ハーバード・ビジネス・レビュー ↗</a>
+    </article>
+  </div>
+  
+  <footer>
+    コンサルティングファーム・ビジネススクール・調査機関の19ソースから、
+    直近7日の公開分を収集し日本語に要約したもの。判断の前に各出典を確認してください。
+  </footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
